@@ -116,19 +116,18 @@ To describe how thermal fluctuation produce critical bubbles and how those bubbl
 
 
 \subsection{Dynamics of the scalar}
-The scalar field that we wrote down previously is interacting with a heat bath of plasma.
-The scalar $\phi$ is part of an open subsystem of a larger closed system, consisting of the plasma
+The scalar field that we wrote down previously interacting with a heat bath of plasma, consisting of quarks, gluons, photons, neutrinos, or even other particles we haven't found yet.
+It is thus part of an open subsystem of a larger closed system, consisting of the plasma:
 \begin{equation}
-H_{tot} = H_{\phi} + H_{plasma} + H_{int}
+H_{tot} = H_{\phi} + H_{plasma} + H_{int}.
 \end{equation}
 Hamilton's equations then give
 \begin{equation}
-\dot\pi = \nabla^2\phi-V'_{bare}(\phi)-\frac{\delta H_{int}}{\delta\phi}
+\dot\pi = \nabla^2\phi-V'_{bare}(\phi)-\frac{\delta H_{int}}{\delta\phi},
 \end{equation}
-Where the last term contains interactions between the plasma and the scalar.
-The plasma consists of quarks, gluons, photons, neutrino, etc.
-They can kick the scalar field around, in random directions, and can cause it to lose energy.
-We consider the $\frac{\delta H}{\delta \phi}$ term as giving rise to an effective random kick $\xi$ and dissipation $\gamma\pi$ in the equation of motion, this gives the Langevin equation \cite{Borrill:1996uq}
+where the last term contains interactions between the plasma and the scalar.
+In the absence of a precise knowledge of the interactions between the scalar and the plasms $\frac{\delta H_{int}}{\delta \phi}$, we can postulate that the plasma can kick the scalar field around, in random directions, and can cause it to lose energy. 
+In the Langevin dynamics formalism \cite{Borrill:1996uq}, these effects can be modeled with an effective random kick $\xi$ and dissipation $\gamma\pi$ in the equation of motion:
 \begin{equation}
 \dot\pi = \nabla^2\phi-V'-\gamma\pi+\xi,\quad
 \pi=\dot\phi
@@ -164,9 +163,9 @@ The noise strength depends on the temperature and damping coefficient, while the
 
 \subsection{Completion Time}
 We now consider the time required for the transition to complete, assuming new bubbles spawn independently at some constant Poisson rate $\Gamma$ per unit volume per unit time.
-As we have seen earlier, once bubbles reach the critical radius $R_c$, they will keep growing due to $\frac{d\Delta F}{dR}<0$. 
-The damping force $\dot \pi = ...-\gamma \pi$ will let the bubble's growth to reach some terminal growth rate $r_*$.
-We will assume that bubbles grow at this rate, thus the volume at time $t$ of a bubble formed at time $t'$ is 
+As we have seen earlier, once bubbles reach the critical radius $R_c$, they will keep growing since $\frac{d\Delta F}{dR}<0$. 
+The damping force $\dot \pi = ...-\gamma \pi$ will lead the bubble's growth to reach some terminal growth rate $r_*$.
+Assuming that the bubbles' growth can largely be described by such a terminal growth rate $r_*$, the volume at time $t$ of a bubble formed at time $t'$ is 
 \begin{equation}
 Vol(t,t_0)=\frac{\Omega_d}{d}
 \left[r_*(t-t')
@@ -223,20 +222,20 @@ Let us consider a  $\phi^4$ example
 \begin{equation}
 V(\phi) = \frac{m^2}{2}\phi^2 + \frac{\lambda}{4}\phi^4
 \end{equation}
-at some momentum cutoff $\Lambda$.
-We split $\phi$ into $\phi =\phi_<(q\le\Lambda) + \phi_>(\Lambda < q \le \Lambda_{\rm UV} )$, and let us compute the effective potential by integrating out modes above $\Lambda$:
+at some momentum cutoff $\Lambda_{\rm UV}$.
+We split $\phi$ into $\phi =\varphi(q\le\Lambda) + \chi(\Lambda < q \le \Lambda_{\rm UV} )$, and let us compute the effective potential by integrating out modes above $\Lambda$:
 \begin{equation}
-V_{\rm eff}(\phi_>) \equiv \langle V(\phi_<+\phi_>)\rangle_{\Lambda < q \le \Lambda_{\rm UV}}.
+V_{\rm eff}(\varphi) \equiv \langle V(\varphi+\chi)\rangle_{\Lambda < q \le \Lambda_{\rm UV}}.
 \end{equation}
-Expanding the terms, under the assumption that $\phi_>$ fluctuations are centered at 0 and even, all odd powers cancel and we are left with
+Assuming the distribution of $\chi$ is symmetric about zero, all terms odd in $\chi$ vanish upon averaging, leaving
 \begin{equation}
-V_{\rm eff}(\phi_<)=c + \frac{1}{2}\left(m^2+3\lambda\langle\phi_>^2\rangle\right) \phi_<^2 + \frac{\lambda}{4}\phi_<^4,\quad
-c = \frac{m^2}{2}\langle\phi_>^2\rangle
-+\frac{\lambda}{4}\langle\phi_>^4\rangle.
+V_{\rm eff}(\varphi)=c + \frac{1}{2}\left(m^2+3\lambda\langle\chi^2\rangle\right) \varphi^2 + \frac{\lambda}{4}\varphi^4,\quad
+c = \frac{m^2}{2}\langle\chi^2\rangle
++\frac{\lambda}{4}\langle\chi^4\rangle.
 \end{equation}
 The constant term does not enter the equation of motion, thus the effect from eliminating short-wavelength fluctuation is a modification to $m^2$:
 \begin{equation}
-\delta m ^2 = 3\lambda \langle \phi_>^2\rangle.
+\delta m^2 = 3\lambda\langle\chi^2\rangle.
 \end{equation}
 When evolving the fields on the lattice, this is the more appropriate coupling to use in the equation of motion.
 
