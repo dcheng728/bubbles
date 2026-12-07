@@ -1,0 +1,396 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[margin=0.8in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage[english]{babel}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{refs.bib}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,      
+    urlcolor=blue,
+    citecolor=blue,
+}
+
+\title{Correlated Bubbles and \\Cosmic Phase Transition Completion Time}
+\author{Chang Cheng}
+\date{November 5 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+After inflation, the universe was a hot, dense plasma.
+A scalar field $\phi$ interacting with this plasma experiences some effective potential $V(\phi,T)$, which changes as the universe cools.
+This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential.
+However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
+A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to some region inside a bubble, the phase transition has completed.
+It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological detects \cite{rajantie2003phase}.
+
+Applications
+
+Inflation
+
+Bubble nucleation was used to end ``old" inflation [guth], but this has been replaced with new inflation which doesn't need bubbles.
+
+Electroweak
+
+
+QCD
+
+\section{The formation of bubbles}
+Why bubbles and how do they form in a 1st order phase transition?
+
+The Hamiltonian of a scalar field in $d$ spatial dimension and the corresponding Landau-Ginzburg free energy are
+\begin{equation}
+H=\int d^dx\left[
+\frac12\pi^2+\frac12 (\nabla\phi)^2+V(\phi)
+\right],\quad
+F[\phi] = \int d^dx
+\left[
+\frac12 (\nabla\phi)^2+V(\phi)
+\right].
+\end{equation}
+The Boltzmann weight is $P\propto e^{-H/T} = e^{-\int \pi^2/2T}e^{-F/T}$.
+The left factor is a Gaussian so $P\propto e^{-F/T}$.
+We are interested in the scenario where $V(\phi)$ has a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuu), and $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ is the energy difference.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/V_phi.png}
+    \caption{Enter Caption}
+    \label{fig:potential}
+\end{figure}
+Therefore the scalar may initialize at the stable equilibrium around the false vacuum.
+But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
+The probability of such a transition taking place within region $\Omega$ is proportional to $e^{-(V_{\text{barrier}}-V(\phi_f)) \text{Vol}(\Omega)/T}$ and thus is exponentially suppressed by the volume of the region.
+So we expect such transitions to occur in localized small parches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
+
+Suppose such a transition has taken place within a region $\Omega$.
+We can separate the space into three regions: $\Omega$ where $\phi(\Omega) = \phi_t$, the surrounding space filled with false vacuum $\phi_f$, and a shell $\partial \Omega$ which interpolates $\phi_t$ and $\phi_f$.
+The free energy of the three regions relative to all-false vacuum is given by
+\begin{equation}
+\Delta F[\Omega] = -\epsilon \text{Vol}(\Omega) + \sigma \text{Area}(\partial\Omega),\quad
+\sigma\equiv\int_{\phi_f}^{\phi_t}d\phi \sqrt{2(V(\phi)-V(\phi_f)},
+\end{equation}
+where $\sigma$ is the free energy per unit area of the shell.
+Here we are approximating it with a thin, flat, wall that separates $\phi_f, \phi_t$ on two sides.
+For a fixed volume of $\Omega$, $\text{Area}(\partial \Omega)$ is minimized when $\Omega$ is a $d-1$-sphere: the true-vacuum region forms a ``bubble".
+Letting $R$ be the radius of such a sphere, substituting the sphere's volume and area, we obtain
+\begin{equation}
+\Delta F(R)=-\epsilon\frac{\Omega_d}{d}R^d+\sigma\Omega_dR^{d-1}.
+\end{equation}
+We thus find a critical radius $R_c=(d-1)\sigma/\epsilon$, where $\Delta F$ reaches a local maximum $\Delta F(R_c) = \frac{\Omega_d}{d}\sigma R_c^{d-1}$.
+Bubbles of $R<R_c$ thus will shrink to lower $\Delta F$, and later vanish, while bubbles of $R > R_c$ can grow.
+Thus bubbles of size $R_c$ may persist and we will call bubbles of such a size critical bubble.
+
+Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maxmum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
+$\Delta F$ is the free-energy cost of reaching such a configuration from the all false-vacuum configuration.
+We can thus write
+\begin{equation}
+e^{-\left[F(\text{critical bubble}) - F(\text{all false vac.})\right]/T}
+=
+\frac{P[\text{critical bubble}]}{P[\text{all false vac.}]}
+=
+e^{-\Delta F(R_c)/T}.
+\end{equation}
+Thus the bubble formation rate per unit volume per unit time is given by
+\begin{equation}
+\Gamma = Ae^{-\Delta F(R_c)/T},    
+\end{equation}
+where $[A]=[\text{length}]^{-d-1}$.
+
+These considerations identify the free-energy barrier to nucleation.
+To describe how thermal fluctuation produce critical bubbles and how those bubbles evolve and their potential correlations, we now specify the fields' dynamics.
+
+
+\section{Dynamics}
+
+
+\subsection{Dynamics of the scalar}
+The scalar field that we wrote down previously is interacting with a heat bath of plasma.
+The scalar $\phi$ is part of an open subsystem of a larger closed system, consisting of the plasma
+\begin{equation}
+H_{tot} = H_{\phi} + H_{plasma} + H_{int}
+\end{equation}
+Hamilton's equations then give
+\begin{equation}
+\dot\pi = \nabla^2\phi-V'_{bare}(\phi)-\frac{\delta H_{int}}{\delta\phi}
+\end{equation}
+Where the last term contains interactions between the plasma and the scalar.
+The plasma consists of quarks, gluons, photons, neutrino, etc.
+They can kick the scalar field around, in random directions, and can cause it to lose energy.
+We consider the $\frac{\delta H}{\delta \phi}$ term as giving rise to an effective random kick $\xi$ and dissipation $\gamma\pi$ in the equation of motion, this gives the Langevin equation \cite{Borrill:1996uq}
+\begin{equation}
+\dot\pi = \nabla^2\phi-V'-\gamma\pi+\xi,\quad
+\pi=\dot\phi
+\label{eq:langevin-eq}
+\end{equation}
+\begin{equation}
+\langle\xi(x,t)\xi(x',t')\rangle
+=2\gamma T\delta^d(x-x')\delta(t-t').
+\end{equation}
+
+\subsection{Langevin Dynamics}
+We now provide some background on Langevin dynamics.
+
+The Langevin equation models the scalar field's interaction with the plasma through two additional terms in the equation for $\dot\pi$: a damping force $-\gamma\pi$ and a fluctuating force $\xi$.
+
+
+The damping force describes the dissipation of the scalar's energy into the plasma.
+The fluctuation $\xi$ term is a Gaussian random noise, which accounts for how the scalar particle may be kick by the plasma particles in random directions, due to thermal fluctuations.
+Therefore it has no spatial or temporal correlations.
+\begin{equation}
+\langle\xi(x,t)\rangle=0,\qquad
+\langle\xi(x,t)\xi(x',t')\rangle
+=2\gamma T\,\delta^d(x-x')\delta(t-t').
+\end{equation}
+The fluctuation--dissipation relation fixes the coefficient $2\gamma T$, which ensures that damping and noise together produce thermal equilibrium at temperature $T$.
+
+The strength of such a random kick is given by the determined by the temperature, as well as the \textbf{fluctuation-dissipation} relation, which fixes the coefficient $2\gamma T$.
+\url{https://web.stanford.edu/~peastman/statmech/friction.html}.
+
+
+Thermal fluctuations can therefore carry the field across the free-energy barrier between the false and true vacuum.
+The noise strength depends on the temperature and damping coefficient, while the free-energy barrier will control how rare these events are.
+
+\subsection{Completion Time}
+We now consider the time required for the transition to complete, assuming new bubbles spawn independently at some constant Poisson rate $\Gamma$ per unit volume per unit time.
+As we have seen earlier, once bubbles reach the critical radius $R_c$, they will keep growing due to $\frac{d\Delta F}{dR}<0$. 
+The damping force $\dot \pi = ...-\gamma \pi$ will let the bubble's growth to reach some terminal growth rate $r_*$.
+We will assume that bubbles grow at this rate, thus the volume at time $t$ of a bubble formed at time $t'$ is 
+\begin{equation}
+Vol(t,t_0)=\frac{\Omega_d}{d}
+\left[r_*(t-t')
+\right]^d.
+\end{equation}
+In this coarse model, we are allowing bubble overlapping, thus $N(t)$, the the expected number of bubbles that cover a spatial point at time $t$ can thus be written as
+\begin{equation}
+N(t) = \int_0^t dt' \frac{\Gamma\Omega_d}{d}[r_*(t-t')]^d
+=\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}.
+\end{equation}
+Therefore the expected fraction of space in false vacuum (not covered by any bubble) is
+\begin{equation}
+\exp [-N(t)] = \exp \left[-\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}\right].
+\end{equation}
+For our simulations we would like to measure the completion time, but the independent-bubble-spawning model would always predict infinity because of the exponential decay.
+Therefore we define the 99\% completion time $t_{99}$ as the amount of time it takes for 99\% of space to transition to the true vacuum.
+We thus have, from the independent nucleation model's prediction
+\begin{equation}
+t_{99}
+=
+\left[
+\frac{d(d+1)\ln 100}{\Omega_d\Gamma r_*^d}
+\right]^{1/(d+1)},\quad
+f(t_{99}) = 0.01.
+\end{equation}
+This is a very simple model of independent bubble nucleation.
+The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
+In a later section we will attempt to model the system's time-evolution with higher-fidelity via lattice simulations, and we will see how the 99\% completion time deviates from the coarse, independent-nucleation model's predictions.
+
+\section{Lattice Simulations}
+For complicated interactions we may not be able to evaluate all quantities of interested in analytically.
+This motivates lattice simulations, where continuous space is discretized into points on a lattice.
+For example, in 1d, we replace $x_i = ia$ where $i = 0,1,..., N-1$.
+This allows us to discretize the field configuration as well:  $\phi(x_i) = \phi_i$, $\pi(x_i) = \pi_i$.
+The gradients and Laplace operator are then written as
+\begin{equation}
+\nabla\phi_i = \frac{\phi_{i+1} - \phi_{i}}{a},\quad
+\nabla^2\phi_i = \frac{\phi_{i+1} - 2\phi_{i}+\phi_{i-1}}{a^2}.
+\end{equation}
+Then we can write the Langevin equation (eq.~\eqref{eq:langevin-eq}) as
+\begin{equation}
+\dot{\pi}_i
+=\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i,
+\end{equation}
+which informs us how to update $\pi_i$ at $t$ to $\pi_i$ at $t+d t$.
+
+But a lattice can not resolve field fluctuations of arbitrary wavelength.
+For any given plane wave, the most rapid fluctuation occurs when it reaches its peak at $x_i$ and trough at $x_{i+1}$: the shortest wavelength resolvable on a lattice of unit separation $a$ is $2a$, corresponding to a momentum cutoff of $\pi/a$.
+For an interactive theory (Lagrangian containing nonlinear terms), fluctuations of different wavelengths couple, meaning wavelengths shorter than the cutoff interact with the fields being simulated.
+This gives rise to an effective interaction/potential that they experience, in addition to the fluctuations within the cutoff interacting under the bare potential.
+This is where renormalization enters, and the effective potential at the lattice spacing is the more appropriate potential to evolve the field configurations with.
+
+Let us consider a  $\phi^4$ example
+\begin{equation}
+V(\phi) = \frac{m^2}{2}\phi^2 + \frac{\lambda}{4}\phi^4
+\end{equation}
+at some momentum cutoff $\Lambda$.
+We split $\phi$ into $\phi =\phi_<(q\le\Lambda) + \phi_>(\Lambda < q \le \Lambda_{\rm UV} )$, and let us compute the effective potential by integrating out modes above $\Lambda$:
+\begin{equation}
+V_{\rm eff}(\phi_>) \equiv \langle V(\phi_<+\phi_>)\rangle_{\Lambda < q \le \Lambda_{\rm UV}}.
+\end{equation}
+Expanding the terms, under the assumption that $\phi_>$ fluctuations are centered at 0 and even, all odd powers cancel and we are left with
+\begin{equation}
+V_{\rm eff}(\phi_<)=c + \frac{1}{2}\left(m^2+3\lambda\langle\phi_>^2\rangle\right) \phi_<^2 + \frac{\lambda}{4}\phi_<^4,\quad
+c = \frac{m^2}{2}\langle\phi_>^2\rangle
++\frac{\lambda}{4}\langle\phi_>^4\rangle.
+\end{equation}
+The constant term does not enter the equation of motion, thus the effect from eliminating short-wavelength fluctuation is a modification to $m^2$:
+\begin{equation}
+\delta m ^2 = 3\lambda \langle \phi_>^2\rangle.
+\end{equation}
+When evolving the fields on the lattice, this is the more appropriate coupling to use in the equation of motion.
+
+
+\section{Renormalization}
+
+We will work with the potential from \cite{pirvu2022bubble}:
+\begin{equation}
+V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
+\end{equation}
+For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/bubble-potential.png}
+    \caption{Scalar-field potential for $\lambda=1.5$, showing the metastable false vacuum at $\phi=\pi\phi_0$ and neighboring degenerate true vacua at $\phi=0$ and $\phi=2\pi\phi_0$. Drawn by GPT6.}
+    \label{fig:bubble-potential}
+\end{figure}
+Using trig identity this potential can be written as
+\begin{equation}
+V(\phi)
+=-A_1\cos\frac{\phi}{\phi_0}
+-A_2\cos\frac{2\phi}{\phi_0}
++\text{constant},
+\qquad
+A_1=V_0,\quad A_2=\frac{V_0\lambda^2}{4}.
+\end{equation}
+
+
+
+
+
+\begin{equation}
+V(\phi) = \frac{\lambda}{4}(\phi^2-v^2)^2-h\phi
+=\frac{t}{2}\phi^2+\frac{u}{4!}\phi^4-h\phi,\quad
+t=-\lambda\phi_0^2,u=6\lambda
+\end{equation}
+
+\begin{equation}
+\epsilon\approx 2h\phi_0,\quad
+\sigma = \frac{2\sqrt{2}}{3}\sqrt{\lambda}\phi_0^3.
+\end{equation}
+
+\begin{equation}
+Z = \int_{|q|<\Lambda} D\phi e^{-F_\Lambda /T},\quad
+\Lambda \sim \pi/dx
+\end{equation}
+
+We begin with
+\begin{equation}
+H = \int d^dx\left[
+\frac{1}{2}(\nabla m)^2+U(m)
+\right],\quad
+U=\frac{t}{2}m^2+\frac{u}{4!}m^4-hm,
+\end{equation}
+and we will consider a cutoff $|q|<\Lambda$.
+
+Coarse-grain by $b$: we split $m = \bar{m}(q<\Lambda/b) + \sigma(\Lambda/b<q<\Lambda)$
+
+\begin{equation}
+\delta V(\bar{m})=\frac{T}{2}\int_{\Lambda/b < |q|<\Lambda}
+\frac{d^dq}{(2\pi)^d}\ln (q^2 + V''(\bar{m})\approx 
+c \ln b \ln (1 + V''(\bar{m})).
+\end{equation}
+
+to quadratic order in $\sigma$, the shell sees $\bar{m}$ as roughly constant,so the integral is Gaussian with mass $U''(\bar{m})$, we find
+\begin{equation}
+U(\bar{m}) \to U(\bar{m}) + c\ln b\ln (1 + U''(\bar{m}),\quad
+c=\frac{T\Omega_d}{2(2\pi)^D}
+\end{equation}
+
+expanding the log to order $\bar{m}^4$, and matching to $\frac{t}{2}\bar{m}^2 + \frac{u}{4!}\bar{m}^4-h\bar{m}$, we find
+\begin{equation}
+t \to t+ c\ln b\frac{u}{1+t},\quad
+u\to u-3c \ln b \frac{u^2}{(1+t)^2},\quad
+h \to h.
+\end{equation}
+
+Rescale: with $x = bx'$
+
+\begin{equation}
+\int d^dx
+\left[
+\frac{1}{2}(\nabla\bar{m})^2 + U(\bar{m})
+\right]
+=\int d^dx'b^d
+\left[
+\frac{1}{2}b^{-2}(\nabla'\bar{m})^2+U(\bar{m})
+\right].
+\end{equation}
+
+Renormalize: $\bar{m} = b^{1-d/2}m'$, 
+
+\begin{equation}
+t'=b^2\left[
+t+c\ln b\frac{u}{1+t}
+\right],\quad
+u' = b^{4-d}\left[
+u-3c\ln b\frac{u^2}{(1+t)^2}
+\right],\quad
+h' = b^{(d+2)/2}h.
+\end{equation}
+
+Flow equations, with $b=e^l$
+\begin{equation}
+\frac{dt}{dl}=2t + \frac{cu}{1+t},\quad
+\frac{du}{dl} = (4-d)u-\frac{3cu^2}{(1+t)^2},\quad
+\frac{dh}{dl} = \frac{d+2}{2}h.
+\end{equation}
+
+
+\subsection{Fixed points}
+Gaussian: $t^*=u^*=0$. Linearize about WF:
+\begin{equation}
+y_t=2-\tfrac{\varepsilon}{3}\Rightarrow\nu=\tfrac12+\tfrac{\varepsilon}{12},\quad
+y_u=-\varepsilon\ (\text{irrelevant}),\quad y_h=\tfrac{d+2}{2}\ (\text{relevant}).
+\end{equation}
+
+set $dt/dl = du/dl=0$, with $\varepsilon=4-d$:
+
+\begin{equation}
+u^*=\frac{\varepsilon(1+t^*)^2}{3c},\quad
+t^* = -\frac{\varepsilon}{6+\varepsilon}.
+\end{equation}
+
+Flow diagram:
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/rg-flow.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{Lattice}
+\begin{equation}
+t_\Lambda = t - \frac{u}{2}\langle\phi^2\rangle_\Lambda,\qquad
+\langle\phi^2\rangle_\Lambda = T\int_{|q|<\Lambda}\frac{d^dq}{(2\pi)^d}\frac{1}{q^2+m^2}
+\quad(\log\text{-divergent in } d=2).
+\end{equation}
+
+\section{Simulations}
+\begin{itemize}
+    \item Lattice: space is replaced by a grid of points $dx$ apart, the field is stored as one number $\phi_i$ per grid point, and $\nabla^2\phi$ becomes a finite difference, for example $(\phi_{i+1}-2\phi_i+\phi_{i-1})/dx^2$ in 1d.
+    \item periodic: the edges wrap around, so the box has no walls.
+    \item Observables: bubble births, with an exclusion radius larger than the critical bubble, $\Gamma(t), and f(t)$, clustering $P_{obs}/P_{null}$, plus a positive control.
+\end{itemize}
+
+
+\section{Results}
+
+
+
+\printbibliography
+
+
+\end{document}

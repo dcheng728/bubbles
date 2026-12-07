@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[margin=0.8in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage[english]{babel}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{refs.bib}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,      
+    urlcolor=blue,
+    citecolor=blue,
+}
+
+\title{Correlated Bubbles and \\Cosmic Phase Transition Completion Time}
+\author{Chang Cheng}
+\date{November 5 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Background}
+After inflation, the universe was a hot, dense plasma.
+A scalar field $\phi$ interacting with this plasma experiences some effective potential $V(\phi,T)$, which changes as the universe cools.
+This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential.
+However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
+A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to some region inside a bubble, the phase transition has completed.
+It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological detects \cite{rajantie2003phase}.
+
+\section{Methodology}
+In this project, I will develop a statistical mechanical model of bubble nucleation, growth, and collision to investigate how spatial correlations between bubble nucleation events affect the completion time of a first-order phase transition.
+I will consider a scalar field $\phi$ on a 2d lattice, with the Landau-Ginzburg free-energy
+\begin{equation}
+F = \int d^2 x 
+\left[
+    \frac{\kappa}{2}(\nabla\phi)^2 + V(\phi)
+\right],\quad
+V(\phi) = \frac{\lambda}{4}(\phi^2 - v^2)^2 - h\phi.
+\end{equation}
+For sufficiently small $h>0$, the metastable vacuum is at $\approx -v$ and the true vacuum $\approx v$.
+The field will be initialized near the metastable vacuum and evolved using Langevin dynamics
+\begin{equation}
+    \frac{\partial \phi}{\partial t} = -\gamma \frac{\delta F}{\delta \phi} + \eta(\vec{x},t).
+\end{equation}
+A bubble is a region where the field has transitioned to the true vacuum, surrounded by the false vacuum.
+I will measure spatial correlations of the scalar field and bubble nucleation events, and investigate how they affect the time required for 99\% of the lattice to transition to the true vacuum.
+
+
+\section*{Acknowledgement}
+GPT 6 was used in exploring potential projects, literature review, polishing writing, and checking scientific accuracy of this report.
+I'm not yet familiar with Langevin dynamics, its inclusion was suggested by GPT 6. 
+I asked it to check the scientific accuracy and I plan to learn it over the project.
+
+\printbibliography
+
+
+\end{document}
