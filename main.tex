@@ -67,10 +67,10 @@ We are interested in the scenario where $V(\phi)$ has a local minimum $\phi_f$ (
     \caption{Enter Caption}
     \label{fig:potential}
 \end{figure}
-Therefore the scalar may initialize at the stable equilibrium around the false vacuum.
+Therefore the scalar may initialize near the metastable false vacuum.
 But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
-The probability of such a transition taking place within a region $\mathcal B$ is proportional to $e^{-(V_{\text{barrier}}-V(\phi_f)) \text{Vol}(\mathcal B)/T}$ and thus is exponentially suppressed by the volume of the region.
-So we expect such transitions to occur in localized small parches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
+Assuming that the energy from the gradient $(\nabla \phi)^2$ is small, a coherent thermal fluctuation to the top of the barrier within a region $\mathcal B$ has a relative Boltzmann weight $e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}$ and thus is exponentially suppressed by the volume of the region.
+So we expect such transitions to occur in localized small patches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
 
 Suppose such a transition has taken place within $\mathcal B$.
 The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a thin wall along the boundary $\partial\mathcal B$.
@@ -101,21 +101,18 @@ We thus find a critical radius $R_c=(d-1)\sigma/\epsilon$, where $\Delta F$ reac
 The critical bubble at $R=R_c$ is unstable.
 A slight increase in radius makes it grow, while a slight decrease makes it collapse.
 
-Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maxmum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
+Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maximum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
 $\Delta F$ is the free-energy cost of reaching such a configuration from the all false-vacuum configuration.
-We can thus write
+The ratio of Boltzmann weights is
 \begin{equation}
-e^{-\left[F(\text{critical bubble}) - F(\text{all false vac.})\right]/T}
-=
-\frac{P[\text{critical bubble}]}{P[\text{all false vac.}]}
-=
-e^{-\Delta F(R_c)/T}.
+\frac{e^{-F(\text{critical bubble})/T}}{e^{-F(\text{all false vac.})/T}}
+=e^{-\Delta F(R_c)/T}.
 \end{equation}
-Thus the bubble formation rate per unit volume per unit time is given by
+The bubble formation rate per unit volume per unit time is estimated as
 \begin{equation}
-\Gamma = Ae^{-\Delta F(R_c)/T},    
+\Gamma\simeq A e^{-\Delta F(R_c)/T},
 \end{equation}
-where $[A]=[\text{length}]^{-d-1}$.
+where $A$ is a prefactor with $[A]=[\text{length}]^{-d-1}$.
 
 These considerations identify the free-energy barrier to nucleation.
 To describe how thermal fluctuation produce critical bubbles and how those bubbles evolve and their potential correlations, we now specify the fields' dynamics.
