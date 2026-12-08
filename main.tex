@@ -383,8 +383,9 @@ Table~\ref{tab:run-settings} gives the proposed run settings.
         Potential parameters $\lambda$, $V_0/(\phi_0^2\mu^2)$ & $1.5$, $0.008$ \\
         Temperature $T/\phi_0^2$ & $1.4$ \\
         Damping $\gamma/\mu$ & $0.1$ \\
-        Independent runs & $64$ \\
-        Run duration $t_{\rm max}\mu$ & $5000$ \\
+        Independent runs & $32$ \\
+        Maximum time steps per run & $2400$ \\
+        Maximum run duration $t_{\rm max}\mu$ & $1440$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -404,6 +405,11 @@ We evolve each circle from rest with the same matched potential and damping as i
 We take $R_c$ as the smallest initial radius whose true-vacuum area at $300/\mu$ exceeds its area at both $0$ and $240/\mu$.
 We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
 A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.
+
+\paragraph{Completion time.}
+At each bubble check, we count a site as converted for the completion measurement if its field value lies between the two maxima of the lattice potential that bound a true vacuum.
+We record $t_{95}$ at the first check where at least $95\%$ of sites are converted and stop the run there.
+We report the fraction of runs that reach this threshold and record $t_{95}>t_{\rm max}$ for runs that reach the time limit first.
 
 \paragraph{Birth correlations.}
 We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
