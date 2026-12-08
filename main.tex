@@ -399,8 +399,11 @@ We vary the lattice spacing at fixed box size and check for new bubbles every $2
 We classify a site as true vacuum if $|\phi-\phi_t|\leq 0.1|\phi_t-\phi_f|$ for a true-vacuum value $\phi_t$, where $\phi_f$ is the initial false-vacuum value.
 We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
-We count it once, at the first saved time when its area exceeds $2A_c$, and use its centroid on the periodic lattice as the birth position.
-% Specify the true-vacuum threshold, any smoothing, the connectivity and tracking rules, and how the critical radius is obtained for these runs.
+To estimate $R_c$, we place a circle of true-vacuum sites in a grid filled with false vacuum and try several initial radii.
+We evolve each circle with the potential in Eq.~\eqref{eq:bubble-potential}, starting at rest and keeping damping on and thermal noise off, and check whether its true-vacuum area grows or disappears.
+For the detector, we choose $R_c$ as the smallest tested radius that grows on all three grids.
+We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
+A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.
 
 \paragraph{Birth correlations.}
 We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
