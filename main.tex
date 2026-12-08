@@ -181,19 +181,19 @@ Therefore the expected fraction of space in false vacuum (not covered by any bub
 \exp [-N(t)] = \exp \left[-\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}\right].
 \end{equation}
 For our simulations we would like to measure the completion time, but the independent-bubble-spawning model would always predict infinity because of the exponential decay.
-Therefore we define the 99\% completion time $t_{99}$ as the amount of time it takes for 99\% of space to transition to the true vacuum.
+Therefore we define the 95\% completion time $t_{95}$ as the first time at which 95\% of space has transitioned to the true vacuum.
 We thus have, from the independent nucleation model's prediction
 \begin{equation}
-t_{99}
+t_{95}
 =
 \left[
-\frac{d(d+1)\ln 100}{\Omega_d\Gamma r_*^d}
+\frac{d(d+1)\ln 20}{\Omega_d\Gamma r_*^d}
 \right]^{1/(d+1)},\quad
-f(t_{99}) = 0.01.
+f(t_{95}) = 0.05.
 \end{equation}
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
-In a later section we will attempt to model the system's time-evolution with higher-fidelity via lattice simulations, and we will see how the 99\% completion time deviates from the coarse, independent-nucleation model's predictions.
+We use lattice simulations to compare the measured 95\% completion time with the independent nucleation prediction.
 
 \section{Lattice Simulations}
 For complicated interactions we may not be able to evaluate all quantities of interested in analytically.
