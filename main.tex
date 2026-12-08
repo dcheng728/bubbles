@@ -69,20 +69,21 @@ We are interested in the scenario where $V(\phi)$ has a local minimum $\phi_f$ (
 \end{figure}
 Therefore the scalar may initialize at the stable equilibrium around the false vacuum.
 But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
-The probability of such a transition taking place within region $\Omega$ is proportional to $e^{-(V_{\text{barrier}}-V(\phi_f)) \text{Vol}(\Omega)/T}$ and thus is exponentially suppressed by the volume of the region.
+The probability of such a transition taking place within a region $\mathcal B$ is proportional to $e^{-(V_{\text{barrier}}-V(\phi_f)) \text{Vol}(\mathcal B)/T}$ and thus is exponentially suppressed by the volume of the region.
 So we expect such transitions to occur in localized small parches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
 
-Suppose such a transition has taken place within a region $\Omega$.
-We can separate the space into three regions: $\Omega$ where $\phi(\Omega) = \phi_t$, the surrounding space filled with false vacuum $\phi_f$, and a shell $\partial \Omega$ which interpolates $\phi_t$ and $\phi_f$.
+Suppose such a transition has taken place within $\mathcal B$.
+The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a thin wall along the boundary $\partial\mathcal B$.
 The free energy of the three regions relative to all-false vacuum is given by
 \begin{equation}
-\Delta F[\Omega] = -\epsilon \text{Vol}(\Omega) + \sigma \text{Area}(\partial\Omega),\quad
+\Delta F[\mathcal B] = -\epsilon \text{Vol}(\mathcal B) + \sigma \text{Area}(\partial\mathcal B),\quad
 \sigma\equiv\int_{\phi_f}^{\phi_t}d\phi \sqrt{2(V(\phi)-V(\phi_f)},
 \end{equation}
 where $\sigma$ is the free energy per unit area of the shell.
 Here we are approximating it with a thin, flat, wall that separates $\phi_f, \phi_t$ on two sides.
-For a fixed volume of $\Omega$, $\text{Area}(\partial \Omega)$ is minimized when $\Omega$ is a $d-1$-sphere: the true-vacuum region forms a ``bubble".
-Letting $R$ be the radius of such a sphere, substituting the sphere's volume and area, we obtain
+At fixed volume, the wall area $\text{Area}(\partial\mathcal B)$ is smallest when $\mathcal B$ is a $d$-dimensional ball.
+Let $R$ be its radius and $\Omega_d$ the surface area of the unit $(d-1)$-sphere.
+Substituting the volume of the ball and the area of its boundary gives
 \begin{equation}
 \Delta F(R)=-\epsilon\frac{\Omega_d}{d}R^d+\sigma\Omega_dR^{d-1}.
 \end{equation}
