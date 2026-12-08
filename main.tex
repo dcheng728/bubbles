@@ -256,7 +256,7 @@ This is the more appropriate mass to use in the equation of motion, for evolving
 
 \section{Renormalization}
 
-We use the scalar potential of Pîrvu, Braden, and Johnson \cite{pirvu2022bubble}.
+We use the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$.
 \begin{equation}
 \label{eq:bubble-potential}
 V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
@@ -343,7 +343,7 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
         \item For each bubble, pair it with every bubble born later in the same run.
         For each pair, measure the distance between their birth positions and the time between their births, then group pairs by distance $r$ and time difference $\tau$.
         For example, a pair might be 5 units apart and born 2 time units apart, so it contributes to the bin containing $r=5$ and $\tau=2$.
-        \item For each birth, draw $M$ random trial positions from the region where a bubble could have formed at that time.
+        \item For each birth, draw $M$ random trial positions from sites outside the true-vacuum patches at that time.
         Pair each trial position with every earlier birth and group these pairs into the same separation bins as the actual pairs.
         Divide each bin's random pair count by $M$ to obtain the random-placement reference count.
         \item Divide each observed pair count by the random-placement reference count to obtain $g(r,\tau)$.
@@ -357,14 +357,43 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
 
 \paragraph{Lattice and dynamics.}
 We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble}, given in Eq.~\eqref{eq:bubble-potential}, on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
-We discretize the spatial Laplacian with the four nearest neighbors and integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB scheme at time step $\Delta t$.
-% Add the lattice sizes, spacings, time steps, potential parameters, temperatures, and damping coefficients used in the reported runs.
+We discretize the spatial Laplacian with the four nearest neighbors and integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB\footnote{
+    BAOAB splits each Langevin time step into a half-step force kick (B), a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
+}
+scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
+Table~\ref{tab:run-settings} gives the proposed run settings.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Proposed run settings.
+    We use $\mu$ as our unit of inverse length.}
+    \label{tab:run-settings}
+    \begin{tabular}{lccc}
+        \toprule
+        Setting & Coarse & Medium & Fine \\
+        \midrule
+        \multicolumn{4}{l}{\textbf{Settings by resolution}} \\
+        Sites per side $N$ & $128$ & $256$ & $512$ \\
+        Lattice spacing $a\mu$ & $2$ & $1$ & $0.5$ \\
+        Time step $\Delta t\mu$ & $0.60$ & $0.30$ & $0.15$ \\
+        Time steps between bubble checks & $4$ & $8$ & $16$ \\
+        \midrule
+        \multicolumn{4}{l}{\textbf{Shared settings}} \\
+        Box side $L\mu$ & \multicolumn{3}{c}{$256$} \\
+        Potential parameters $\lambda$, $V_0/(\phi_0^2\mu^2)$ & \multicolumn{3}{c}{$1.5$, $0.008$} \\
+        Temperature $T/\phi_0^2$ & \multicolumn{3}{c}{$1.4$} \\
+        Damping $\gamma/\mu$ & \multicolumn{3}{c}{$0.1$} \\
+        Independent runs per configuration & \multicolumn{3}{c}{$64$} \\
+        Run duration $t_{\rm max}\mu$ & \multicolumn{3}{c}{$5000$} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \paragraph{Initialization and runs.}
 We draw the initial field fluctuations from the Gaussian thermal distribution of the quadratic theory about the false vacuum, using the lattice dispersion.
 These Gaussian distributions follow from the Boltzmann weight $e^{-H_0/T}$, where $H_0$ is the Hamiltonian expanded to quadratic order about the false vacuum.
 We draw the initial momenta independently from their thermal Gaussian distribution.
-% Add the number of independent runs per setting, their duration, and the interval between saved configurations.
+We vary the lattice spacing at fixed box size and check for new bubbles every $2.4/\mu$ units of simulated time at all three resolutions.
 
 \paragraph{Bubble identification.}
 At each saved configuration, we identify connected patches of true-vacuum sites.
