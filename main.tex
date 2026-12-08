@@ -256,7 +256,7 @@ This is the more appropriate mass to use in the equation of motion, for evolving
 
 \section{Renormalization}
 
-We will work with the potential from \cite{pirvu2022bubble}:
+We will work with the following potential from \cite{pirvu2022bubble}:
 \begin{equation}
 V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
 \end{equation}
@@ -284,135 +284,51 @@ V(\varphi+\chi)
 &\quad + \frac{\chi^2}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\chi^3).
 \end{aligned}
 \end{equation}
-As in the quartic example, we approximate the effective potential by averaging over centered Gaussian fast modes at fixed $\varphi$.
-Here $\langle\cdot\rangle_\chi$ denotes the average in a Gaussian reference theory for the periodic potential.
+As in the quartic example, we approximate the effective potential by averaging over zero-centered Gaussian fast modes at fixed $\varphi$:
 \begin{equation}
 \begin{aligned}
 V_{\rm eff}(\varphi) &\approx \langle V(\varphi+\chi)\rangle_\chi \\
-&= V(\varphi) + \frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\langle\chi^4\rangle_\chi).
+&= V(\varphi) + \frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\langle\chi^4\rangle_\chi),
 \end{aligned}
 \end{equation}
-
-
-
-
-
+which suggests
 \begin{equation}
-V(\phi) = \frac{\lambda}{4}(\phi^2-v^2)^2-h\phi
-=\frac{t}{2}\phi^2+\frac{u}{4!}\phi^4-h\phi,\quad
-t=-\lambda\phi_0^2,u=6\lambda
+\begin{aligned}
+A_{1,\rm eff} \approx A_1\left(1-\frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\right),\quad
+A_{2,\rm eff} \approx A_2\left(1-\frac{2\langle\chi^2\rangle_\chi}{\phi_0^2}\right).
+\end{aligned}
+\end{equation}
+It remains to compute $\langle\chi^2\rangle_\chi$.
+Recall the formula
+\begin{equation}
+\langle\chi^2\rangle_\chi
+\equiv
+\frac{\int \mathcal D\chi \chi(x)^2 e^{-F_0[\chi]/T}}
+{\int \mathcal D\chi e^{-F_0[\chi]/T}}
+=
+T\int_{\Lambda<|\mathbf q|\le\Lambda_{\rm UV}}
+\frac{d^d\mathbf q}{(2\pi)^d}
+\frac{1}{|\mathbf q|^2+m_f^2},
+\end{equation}
+where $m_f^2 = V'' |_{\pi \phi_0}$ is the effective mass squared of the fast modes at the false vacuum saddle.
+This can be turned into a radial integral in $d$ dimensions:
+\begin{equation}
+\langle\chi^2\rangle_\chi
+= \frac{T\Omega_d}{(2\pi)^d}
+\int_\Lambda^{\Lambda_{\rm UV}}
+\frac{q^{d-1}}{q^2+m_f^2}dq,
+\end{equation}
+Here $\Lambda=\Lambda_{\rm UV}e^{-\ell}$, where $\ell$.
+One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^{-\Delta\ell}$ and removes a shell with variance
+\begin{equation}
+\Delta\langle\chi^2\rangle_\chi
+= \frac{T\Omega_d}{(2\pi)^d}
+\int_{\Lambda e^{-\Delta\ell}}^\Lambda
+\frac{q^{d-1}}{q^2+m_f^2}dq
+\approx \frac{T\Omega_d}{(2\pi)^d}
+\frac{\Lambda^d}{\Lambda^2+m_f^2}\Delta\ell.
 \end{equation}
 
-\begin{equation}
-\epsilon\approx 2h\phi_0,\quad
-\sigma = \frac{2\sqrt{2}}{3}\sqrt{\lambda}\phi_0^3.
-\end{equation}
-
-\begin{equation}
-Z = \int_{|q|<\Lambda} D\phi e^{-F_\Lambda /T},\quad
-\Lambda \sim \pi/dx
-\end{equation}
-
-We begin with
-\begin{equation}
-H = \int d^dx\left[
-\frac{1}{2}(\nabla m)^2+U(m)
-\right],\quad
-U=\frac{t}{2}m^2+\frac{u}{4!}m^4-hm,
-\end{equation}
-and we will consider a cutoff $|q|<\Lambda$.
-
-Coarse-grain by $b$: we split $m = \bar{m}(q<\Lambda/b) + \sigma(\Lambda/b<q<\Lambda)$
-
-\begin{equation}
-\delta V(\bar{m})=\frac{T}{2}\int_{\Lambda/b < |q|<\Lambda}
-\frac{d^dq}{(2\pi)^d}\ln (q^2 + V''(\bar{m})\approx 
-c \ln b \ln (1 + V''(\bar{m})).
-\end{equation}
-
-to quadratic order in $\sigma$, the shell sees $\bar{m}$ as roughly constant,so the integral is Gaussian with mass $U''(\bar{m})$, we find
-\begin{equation}
-U(\bar{m}) \to U(\bar{m}) + c\ln b\ln (1 + U''(\bar{m}),\quad
-c=\frac{T\Omega_d}{2(2\pi)^D}
-\end{equation}
-
-expanding the log to order $\bar{m}^4$, and matching to $\frac{t}{2}\bar{m}^2 + \frac{u}{4!}\bar{m}^4-h\bar{m}$, we find
-\begin{equation}
-t \to t+ c\ln b\frac{u}{1+t},\quad
-u\to u-3c \ln b \frac{u^2}{(1+t)^2},\quad
-h \to h.
-\end{equation}
-
-Rescale: with $x = bx'$
-
-\begin{equation}
-\int d^dx
-\left[
-\frac{1}{2}(\nabla\bar{m})^2 + U(\bar{m})
-\right]
-=\int d^dx'b^d
-\left[
-\frac{1}{2}b^{-2}(\nabla'\bar{m})^2+U(\bar{m})
-\right].
-\end{equation}
-
-Renormalize: $\bar{m} = b^{1-d/2}m'$, 
-
-\begin{equation}
-t'=b^2\left[
-t+c\ln b\frac{u}{1+t}
-\right],\quad
-u' = b^{4-d}\left[
-u-3c\ln b\frac{u^2}{(1+t)^2}
-\right],\quad
-h' = b^{(d+2)/2}h.
-\end{equation}
-
-Flow equations, with $b=e^l$
-\begin{equation}
-\frac{dt}{dl}=2t + \frac{cu}{1+t},\quad
-\frac{du}{dl} = (4-d)u-\frac{3cu^2}{(1+t)^2},\quad
-\frac{dh}{dl} = \frac{d+2}{2}h.
-\end{equation}
-
-
-\subsection{Fixed points}
-Gaussian: $t^*=u^*=0$. Linearize about WF:
-\begin{equation}
-y_t=2-\tfrac{\varepsilon}{3}\Rightarrow\nu=\tfrac12+\tfrac{\varepsilon}{12},\quad
-y_u=-\varepsilon\ (\text{irrelevant}),\quad y_h=\tfrac{d+2}{2}\ (\text{relevant}).
-\end{equation}
-
-set $dt/dl = du/dl=0$, with $\varepsilon=4-d$:
-
-\begin{equation}
-u^*=\frac{\varepsilon(1+t^*)^2}{3c},\quad
-t^* = -\frac{\varepsilon}{6+\varepsilon}.
-\end{equation}
-
-Flow diagram:
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/rg-flow.png}
-    \caption{Enter Caption}
-    \label{fig:placeholder}
-\end{figure}
-
-
-\subsection{Lattice}
-\begin{equation}
-t_\Lambda = t - \frac{u}{2}\langle\phi^2\rangle_\Lambda,\qquad
-\langle\phi^2\rangle_\Lambda = T\int_{|q|<\Lambda}\frac{d^dq}{(2\pi)^d}\frac{1}{q^2+m^2}
-\quad(\log\text{-divergent in } d=2).
-\end{equation}
-
-\section{Simulations}
-\begin{itemize}
-    \item Lattice: space is replaced by a grid of points $dx$ apart, the field is stored as one number $\phi_i$ per grid point, and $\nabla^2\phi$ becomes a finite difference, for example $(\phi_{i+1}-2\phi_i+\phi_{i-1})/dx^2$ in 1d.
-    \item periodic: the edges wrap around, so the box has no walls.
-    \item Observables: bubble births, with an exclusion radius larger than the critical bubble, $\Gamma(t), and f(t)$, clustering $P_{obs}/P_{null}$, plus a positive control.
-\end{itemize}
 
 
 \section{Results}
