@@ -173,37 +173,34 @@ The noise strength depends on the temperature and damping coefficient, while the
 
 \subsection{Completion Time}
 We now consider the time required for the transition to complete, assuming new bubbles spawn independently at some constant Poisson rate $\Gamma$ per unit volume per unit time.
-As we have seen earlier, once bubbles reach the critical radius $R_c$, they will keep growing since $\frac{d\Delta F}{dR}<0$. 
-The damping force $\dot \pi = ...-\gamma \pi$ will lead the bubble's growth to reach some terminal growth rate $r_*$.
-Assuming that the bubbles' growth can largely be described by such a terminal growth rate $r_*$, the volume at time $t$ of a bubble formed at time $t'$ is 
+Above the critical radius $R_c$, the free energy decreases as the bubble grows.
+We approximate the growth by a constant wall speed $r_*$ and neglect the initial bubble radius, this is motivated by the damping force in the Langevin equation.
+The volume at time $t$ of a bubble formed at time $t'$ is then
 \begin{equation}
-Vol(t,t_0)=\frac{\Omega_d}{d}
-\left[r_*(t-t')
-\right]^d.
+\text{Vol}(t,t')=\frac{\Omega_d}{d}\left[R_0+r_*(t-t')\right]^d.
 \end{equation}
-In this coarse model, we are allowing bubble overlapping, thus $N(t)$, the the expected number of bubbles that cover a spatial point at time $t$ can thus be written as
+We allow bubbles to overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
 \begin{equation}
-N(t) = \int_0^t dt' \frac{\Gamma\Omega_d}{d}[r_*(t-t')]^d
-=\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}.
+N(t)=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'
+=\frac{\Gamma\Omega_d}{d(d+1)r_*}
+\left[(R_0+r_*t)^{d+1}-R_0^{d+1}\right].
 \end{equation}
-Therefore the expected fraction of space in false vacuum (not covered by any bubble) is
+We set $f_0$ to the mean fraction of sites counted as unconverted at initialization and apply the Poisson survival probability to that fraction:
 \begin{equation}
-\exp [-N(t)] = \exp \left[-\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}\right].
+f(t)=f_0\exp[-N(t)].
 \end{equation}
-For our simulations we would like to measure the completion time, but the independent-bubble-spawning model would always predict infinity because of the exponential decay.
-Therefore we define the 95\% completion time $t_{95}$ as the first time at which 95\% of space has transitioned to the true vacuum.
-We thus have, from the independent nucleation model's prediction
+We define $t_{95}$ as the first time at which at least 95\% of space has converted.
+For $f_0>0.05$, the independent nucleation model gives
 \begin{equation}
-t_{95}
-=
-\left[
-\frac{d(d+1)\ln 20}{\Omega_d\Gamma r_*^d}
-\right]^{1/(d+1)},\quad
-f(t_{95}) = 0.05.
+t_{95}=\frac{1}{r_*}\left[
+\left(R_0^{d+1}+\frac{d(d+1)r_*}{\Omega_d\Gamma}\ln\frac{f_0}{0.05}\right)^{1/(d+1)}-R_0
+\right].
 \end{equation}
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
-We use lattice simulations to compare the measured 95\% completion time with the independent nucleation prediction.
+We measure $\Gamma$ and $r_*$ in the lattice simulations and use them in the independent nucleation formula for $t_{95}$.
+We set $R_0=\sqrt{2}R_c$, the radius of a circle with the area threshold $2\pi R_c^2$ used to detect births in two dimensions.
+We then compare this prediction with $t_{95}$ measured directly in the simulations.
 
 \section{Lattice Simulations}
 For complicated interactions we may not be able to evaluate all quantities of interested in analytically.
