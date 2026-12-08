@@ -33,8 +33,8 @@ After inflation, the universe was a hot, dense plasma.
 A scalar field $\phi$ interacting with this plasma experiences some effective potential $V(\phi,T)$, which changes as the universe cools.
 This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential.
 However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
-A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to some region inside a bubble, the phase transition has completed.
-It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological detects \cite{rajantie2003phase}.
+A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to the true vacuum, the phase transition has completed.
+It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
 Applications
 
@@ -74,22 +74,32 @@ So we expect such transitions to occur in localized small parches of space: spon
 
 Suppose such a transition has taken place within $\mathcal B$.
 The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a thin wall along the boundary $\partial\mathcal B$.
-The free energy of the three regions relative to all-false vacuum is given by
+Relative to uniform false vacuum, converting the interior lowers the free energy by $\epsilon$ per unit volume, while the wall costs $\sigma$ per unit area:
 \begin{equation}
-\Delta F[\mathcal B] = -\epsilon \text{Vol}(\mathcal B) + \sigma \text{Area}(\partial\mathcal B),\quad
-\sigma\equiv\int_{\phi_f}^{\phi_t}d\phi \sqrt{2(V(\phi)-V(\phi_f)},
+\Delta F[\mathcal B]=-\epsilon \text{Vol}(\mathcal B)+\sigma \text{Area}(\partial\mathcal B).
 \end{equation}
-where $\sigma$ is the free energy per unit area of the shell.
-Here we are approximating it with a thin, flat, wall that separates $\phi_f, \phi_t$ on two sides.
-At fixed volume, the wall area $\text{Area}(\partial\mathcal B)$ is smallest when $\mathcal B$ is a $d$-dimensional ball.
-Let $R$ be its radius and $\Omega_d$ the surface area of the unit $(d-1)$-sphere.
+At fixed volume, only the wall area depends on the shape.
+Thus assuming constant free energy cost per unit area $\sigma$, the shape that minimizes the wall contribution to the free energy is a $d$-dimensional ball.
+This gives us ``bubbles.''
+
+To estimate the wall tension $\sigma$, we treat the wall as flat, so the field changes only in the perpendicular direction $z$.
+We use a reference potential $V_{\rm deg}$ whose two vacua $\phi_-$ and $\phi_+$ have equal energy, so the flat wall can be static.
+The wall cost per unit area is the gradient and excess potential energy added up across the wall:
+\begin{equation}
+\sigma=\int_{-\infty}^{\infty}dz\left[
+\frac12\left(\frac{d\phi}{dz}\right)^2
++V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-)
+\right].
+\end{equation}
+
+Let $R$ be the radius of the ball and $\Omega_d$ the surface area of the unit $(d-1)$-sphere.
 Substituting the volume of the ball and the area of its boundary gives
 \begin{equation}
 \Delta F(R)=-\epsilon\frac{\Omega_d}{d}R^d+\sigma\Omega_dR^{d-1}.
 \end{equation}
 We thus find a critical radius $R_c=(d-1)\sigma/\epsilon$, where $\Delta F$ reaches a local maximum $\Delta F(R_c) = \frac{\Omega_d}{d}\sigma R_c^{d-1}$.
-Bubbles of $R<R_c$ thus will shrink to lower $\Delta F$, and later vanish, while bubbles of $R > R_c$ can grow.
-Thus bubbles of size $R_c$ may persist and we will call bubbles of such a size critical bubble.
+The critical bubble at $R=R_c$ is unstable.
+A slight increase in radius makes it grow, while a slight decrease makes it collapse.
 
 Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maxmum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
 $\Delta F$ is the free-energy cost of reaching such a configuration from the all false-vacuum configuration.
