@@ -1,6 +1,6 @@
 {
     "latex-workshop.latex.outDir": "%DIR%/build",
     "workbench.editorAssociations": {
-        "*.tex": "latexVisualEditor.editor"
+        "*.tex": "default"
     }
 }
