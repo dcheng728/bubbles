@@ -399,9 +399,9 @@ We check for new bubbles every four time steps, at intervals of $2.4/\mu$.
 We classify a site as true vacuum if $|\phi-\phi_t|\leq 0.1|\phi_t-\phi_f|$ for a true-vacuum value $\phi_t$, where $\phi_f$ is the initial false-vacuum value.
 We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
-To estimate $R_c$, we place a circle of true-vacuum sites in a grid filled with false vacuum and try several initial radii.
-We evolve each circle with the potential in Eq.~\eqref{eq:bubble-potential}, starting at rest and keeping damping on and thermal noise off, and check whether its true-vacuum area grows or disappears.
-For the detector, we choose $R_c$ as the smallest tested radius that grows.
+To estimate $R_c$, we place a circle of true-vacuum sites on a grid filled with false vacuum and vary its initial radius from $4/\mu$ to $64/\mu$ in steps of $1/\mu$.
+We evolve each circle from rest with the same matched potential and damping as in the Langevin runs, with thermal noise turned off.
+We take $R_c$ as the smallest initial radius whose true-vacuum area at $300/\mu$ exceeds its area at both $0$ and $240/\mu$.
 We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
 A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.
 
