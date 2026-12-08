@@ -330,6 +330,27 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
 \frac{\Lambda^d}{\Lambda^2+m_f^2}\Delta\ell.
 \end{equation}
 
+\section{Simulation Methods}
+\label{sec:simulation-methods}
+
+\begin{itemize}
+    \item Evolve the scalar field on a square lattice with thermal fluctuations, using the potential in Eq.~\eqref{eq:bubble-potential} \cite{pirvu2022bubble}.
+    \item We define a bubble birth event as when a connected patch of true-vacuum sites first reaches an area greater than twice the critical area, $2A_c=2\pi R_c^2$.
+    We record the patch's centroid as its position and the time it first exceeds this area.
+    \item Measure whether births occur near earlier births more or less often than expected for independent nucleation using $g(r,\tau)$, where $r$ is their separation on the periodic lattice and $\tau$ is their time difference.
+    Estimate $g(r,\tau)$ by
+    \begin{itemize}
+        \item For each bubble, pair it with every bubble born later in the same run.
+        For each pair, measure the distance between their birth positions and the time between their births, then group pairs by distance $r$ and time difference $\tau$.
+        For example, a pair might be 5 units apart and born 2 time units apart, so it contributes to the bin containing $r=5$ and $\tau=2$.
+        \item For each birth, draw $M$ random trial positions from the region where a bubble could have formed at that time.
+        Pair each trial position with every earlier birth and group these pairs into the same separation bins as the actual pairs.
+        Divide each bin's random pair count by $M$ to obtain the random-placement reference count.
+        \item Divide each observed pair count by the random-placement reference count to obtain $g(r,\tau)$.
+        $g=1$ corresponds to independent nucleation.
+    \end{itemize}
+    \item Check the correlation analysis on synthetic independent and clustered birth data.
+\end{itemize}
 
 
 \section{Results}
