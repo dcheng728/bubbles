@@ -332,9 +332,89 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
 
 
 
+\subsection{Lattice lines of constant physics}
+
+We set the renormalization condition at the common scale $k_{\rm match}=0.2$ in simulation units.
+For each lattice spacing $a=\Delta x$, the bare potential $V_a^{\rm bare}$ should flow to the same $V_{k_{\rm match}}$ up to an additive constant.
+On the square lattice we order modes by their Laplacian eigenvalue $\kappa=\hat q^2$, with lattice dispersion and density of states per unit area
+\begin{equation}
+\begin{aligned}
+\hat q^2 &=\sum_{i=1}^{2}\frac{4}{a^2}\sin^2\left(\frac{q_i a}{2}\right),\\
+\rho_a(\kappa)&=\int_{\mathrm{BZ}}\frac{d^2\mathbf q}{(2\pi)^2}\delta(\kappa-\hat q^2).
+\end{aligned}
+\end{equation}
+Here the Brillouin zone is $[-\pi/a,\pi/a]^2$ and the largest eigenvalue is $8/a^2$.
+In the local potential approximation with fixed gradient coefficient, integrating a lattice shell gives the Wegner--Houghton flow \cite{carmona2000wegner}
+\begin{equation}
+\frac{\partial V_k(\phi)}{\partial(-\kappa)}
+=\frac{T}{2}\rho_a(\kappa)\ln\left(1+\frac{V_k''(\phi)}{\kappa}\right),
+\qquad k=\sqrt{\kappa}.
+\end{equation}
+We start at $\kappa=8/a^2$ with $V_a^{\rm bare}$ and stop at $\kappa=k_{\rm match}^2$.
+
+To choose the bare amplitudes, we take $V_{\rm phys}$ to be the potential in Eq.~\eqref{eq:bubble-potential} and use the Gaussian reference mass $m_f^2=V_{\rm phys}''(\pi\phi_0)=V_0(\lambda^2-1)/\phi_0^2$.
+Gaussian averaging attenuates each harmonic by $\exp[-n^2\sigma_a^2/(2\phi_0^2)]$, so inverting that attenuation gives the normal-ordering prescription \cite{coleman1975sinegordon}
+\begin{equation}
+\begin{aligned}
+A_n^{\rm bare}(a)&=A_n^{\rm phys}\exp\left(\frac{n^2\sigma_a^2}{2\phi_0^2}\right),\qquad n=1,2,\\
+\sigma_a^2&=\frac{T}{(Na)^2}\sum_{\mathbf q}\frac{1}{\hat q^2+m_f^2}.
+\end{aligned}
+\end{equation}
+This variance includes all modes of the periodic $N\times N$ lattice, so $V_{\rm phys}$ defines the Gaussian reference for choosing the bare couplings.
+The finite-$k$ matching condition is then tested with the nonlinear flow.
+
+We integrate the lattice flow with \texttt{rg/wh\_cos\_lattice.py} at $\bar T=T/\phi_0^2=1.4$ and evaluate the bounce action $S$ in $V_{k_{\rm match}}$, above the reported spinodal scale $k_{\rm sp}\simeq0.116$ for the normal-ordered runs.
+Table~\ref{tab:lattice-rg-matching} shows that $S/T$ varies by about $0.4\%$ and the false-vacuum curvatures agree at the tested spacings.
+With the unadjusted amplitudes $A_n^{\rm bare}=A_n^{\rm phys}$, the curvature at $\phi_f$ is negative in every case and the false-vacuum minimum is lost.
+\begin{table}[H]
+\centering
+\caption{Bounce action and false-vacuum curvature at $k_{\rm match}=0.2$ and $\bar T=1.4$.}
+\label{tab:lattice-rg-matching}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Normal ordered} & Unadjusted \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+$a$ & $S/T$ & $V_k''(\phi_f)$ & $V_k''(\phi_f)$ \\
+\midrule
+$2$   & $11.02$ & $0.01690$ & $-0.00045$ \\
+$1$   & $11.06$ & $0.01693$ & $-0.00148$ \\
+$0.5$ & $11.06$ & $0.01692$ & $-0.00215$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+This agreement supports approximate matching for the static quantities relevant to nucleation.
+The Langevin simulations use $V_a^{\rm bare}$ and measure the nucleation rate $\Gamma$ directly.
+
+\section{Simulation Methods}
+\label{sec:simulation-methods}
+
+\begin{itemize}
+    \item Evolve the scalar field on a square lattice with thermal fluctuations, using the potential in Eq.~\eqref{eq:bubble-potential} \cite{pirvu2022bubble}.
+    \item We define a bubble birth event as when a connected patch of true-vacuum sites first reaches an area greater than twice the critical area, $2A_c=2\pi R_c^2$.
+    We record the patch's centroid as its position and the time it first exceeds this area.
+    \item Measure whether births occur near earlier births more or less often than expected for independent nucleation using $g(r,\tau)$, where $r$ is their separation on the periodic lattice and $\tau$ is their time difference.
+    Estimate $g(r,\tau)$ by
+    \begin{itemize}
+        \item For each bubble, pair it with every bubble born later in the same run.
+        For each pair, measure the distance between their birth positions and the time between their births, then group pairs by distance $r$ and time difference $\tau$.
+        For example, a pair might be 5 units apart and born 2 time units apart, so it contributes to the bin containing $r=5$ and $\tau=2$.
+        \item For each birth, draw $M$ random trial positions from the region where a bubble could have formed at that time.
+        Pair each trial position with every earlier birth and group these pairs into the same separation bins as the actual pairs.
+        Divide each bin's random pair count by $M$ to obtain the random-placement reference count.
+        \item Divide each observed pair count by the random-placement reference count to obtain $g(r,\tau)$.
+        $g=1$ corresponds to independent nucleation.
+    \end{itemize}
+    \item Check the correlation analysis on synthetic independent and clustered birth data.
+\end{itemize}
+
 \section{Results}
 
 
+
+\section*{AI Statement}
+
+OpenAI's GPT-6 assisted with drafting and checking the analysis and generated the scalar-field potential figure.
+Anthropic's Claude wrote the lattice simulation and RG-check code.
 
 \printbibliography
 
