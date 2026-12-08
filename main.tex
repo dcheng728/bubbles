@@ -361,6 +361,9 @@ We discretize the spatial Laplacian with the four nearest neighbors and integrat
     BAOAB splits each Langevin time step into a half-step force kick (B), a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
 }
 scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
+For the thermal runs we set the potential at each spacing using Eq.~\eqref{eq:lattice-matching}.
+In the damping and noise step, we multiply the momentum at each site by $e^{-\gamma\Delta t}$ and add an independent Gaussian kick of mean zero and variance $(1-e^{-2\gamma\Delta t})T/a^2$.
+This choice of variance preserves the thermal momentum distribution at temperature $T$.
 Table~\ref{tab:run-settings} gives the proposed run settings.
 
 \begin{table}[htbp]
@@ -407,8 +410,9 @@ A patch that overlaps an already counted patch of the same vacuum in the previou
 
 \paragraph{Birth correlations.}
 We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
-For the reference counts, we sample $M$ trial sites uniformly from sites that fail the true-vacuum criterion at the recorded birth time and use the same bins as for the observed pairs.
-% Specify the bin widths, M, and the method for estimating statistical uncertainty.
+For each birth we sample $M=100$ sites uniformly with replacement from sites that fail the true-vacuum criterion at that time.
+We use bins of width $\Delta r=8/\mu$ and $\Delta\tau=24/\mu$ for both observed and reference pairs and leave $g(r,\tau)$ undefined in bins with zero reference counts.
+We resample whole runs with replacement $1000$ times and use the 2.5th and 97.5th percentiles of the defined bootstrap estimates as the uncertainty interval in each bin.
 
 \section{Results}
 
