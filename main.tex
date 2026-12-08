@@ -353,6 +353,30 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
 \end{itemize}
 
 
+\subsection{Implementation Details}
+
+\paragraph{Lattice and dynamics.}
+We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble}, given in Eq.~\eqref{eq:bubble-potential}, on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
+We discretize the spatial Laplacian with the four nearest neighbors and integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB scheme at time step $\Delta t$.
+% Add the lattice sizes, spacings, time steps, potential parameters, temperatures, and damping coefficients used in the reported runs.
+
+\paragraph{Initialization and runs.}
+We draw the initial field fluctuations from the Gaussian thermal distribution of the quadratic theory about the false vacuum, using the lattice dispersion.
+These Gaussian distributions follow from the Boltzmann weight $e^{-H_0/T}$, where $H_0$ is the Hamiltonian expanded to quadratic order about the false vacuum.
+We draw the initial momenta independently from their thermal Gaussian distribution.
+% Add the number of independent runs per setting, their duration, and the interval between saved configurations.
+
+\paragraph{Bubble identification.}
+At each saved configuration, we identify connected patches of true-vacuum sites.
+A patch containing $n$ sites has area $na^2$.
+We count it once, at the first saved time when its area exceeds $2A_c$, and use its centroid on the periodic lattice as the birth position.
+% Specify the true-vacuum threshold, any smoothing, the connectivity and tracking rules, and how the critical radius is obtained for these runs.
+
+\paragraph{Birth correlations.}
+We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
+For the reference counts, we sample $M$ trial positions uniformly from the region available at each recorded birth time and use the same bins as for the observed pairs.
+% Specify the available region, bin widths, M, and the method for estimating statistical uncertainty.
+
 \section{Results}
 
 
