@@ -12,7 +12,7 @@ DEFAULT = {
     "temperature": 1.4,
     "damping": 0.1,
     "runs": 32,
-    "max_steps": 2400,
+    "max_steps": 9600,
     "seed": 12340,
     "completion_fraction": 0.95,
     "radius_min": 4.0,
