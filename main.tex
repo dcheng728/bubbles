@@ -43,8 +43,6 @@ Inflation
 Bubble nucleation was used to end ``old" inflation [guth], but this has been replaced with new inflation which doesn't need bubbles.
 
 Electroweak
-
-
 QCD
 
 \section{The formation of bubbles}
@@ -114,6 +112,18 @@ To describe how thermal fluctuation produce critical bubbles and how those bubbl
 
 \section{Dynamics}
 
+We use the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$.
+\begin{equation}
+\label{eq:bubble-potential}
+V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
+\end{equation}
+For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/bubble-potential.png}
+    \caption{Scalar-field potential for $\lambda=1.5$, showing the metastable false vacuum at $\phi=\pi\phi_0$ and neighboring degenerate true vacua at $\phi=0$ and $\phi=2\pi\phi_0$. Drawn by GPT6.}
+    \label{fig:bubble-potential}
+\end{figure}
 
 \subsection{Dynamics of the scalar}
 The scalar field that we wrote down previously interacting with a heat bath of plasma, consisting of quarks, gluons, photons, neutrinos, or even other particles we haven't found yet.
@@ -214,121 +224,6 @@ which informs us how to update $\pi_i$ at $t$ to $\pi_i$ at $t+d t$.
 
 But a lattice can not resolve field fluctuations of arbitrary wavelength.
 For any given plane wave, the most rapid fluctuation occurs when it reaches its peak at $x_i$ and trough at $x_{i+1}$: the shortest wavelength resolvable on a lattice of unit separation $a$ is $2a$, corresponding to a momentum cutoff of $\pi/a$.
-For an interactive theory (Lagrangian containing nonlinear terms), fluctuations of different wavelengths couple, meaning wavelengths shorter than the cutoff interact with the fields being simulated.
-This gives rise to an effective interaction/potential that they experience, in addition to the fluctuations within the cutoff interacting under the bare potential.
-This is where renormalization enters, and the effective potential at the lattice spacing is the more appropriate potential to evolve the field configurations with.
-
-Let us consider a  $\phi^4$ example
-\begin{equation}
-V(\phi) = \frac{m^2}{2}\phi^2 + \frac{\lambda}{4}\phi^4
-\end{equation}
-at some momentum cutoff $\Lambda_{\rm UV}$.
-We split $\phi=\varphi+\chi$ into slow modes $\varphi$ with $q\le\Lambda$ and fast modes $\chi$ in the shell $\Lambda<q\le\Lambda_{\rm UV}$, where $q=|\mathbf{q}|$.
-To coarse-grain, we hold $\varphi$ fixed and sum the Boltzmann weights over configurations of $\chi$.
-\begin{equation}
-Z_{\rm fast}[\varphi] = \int \mathcal{D}\chi\, e^{-F[\varphi+\chi]/T},\quad
-F_{\rm eff}[\varphi] = -T\ln Z_{\rm fast}[\varphi].
-\end{equation}
-The slow and fast fluctuating fields occupy disjoint momentum ranges, so the quadratic cross terms vanish and $F_0[\varphi+\chi] = F_0[\varphi] + F_0[\chi]$. 
-The fast field has its own quadratic free energy,
-\begin{equation}
-F_0[\chi]=\frac12\int d^dx\left[(\nabla\chi)^2+m^2\chi^2\right].
-\end{equation}
-We denote the average with Gaussian weight proportional to $e^{-F_0[\chi]/T}$ by $\langle\cdot\rangle_\chi$.
-The quartic part $F_{\rm int}$ of the free energy contributes $-T\ln\langle e^{-F_{\rm int}[\varphi+\chi]/T}\rangle_\chi$ to $F_{\rm eff}[\varphi]$.
-Expanding this logarithm to first order in $\lambda$ gives the average of the quartic interaction, so up to a constant the effective potential is
-\begin{equation}
-V_{\rm eff}(\varphi) = \langle V(\varphi+\chi)\rangle + \mathcal{O}(\lambda^2).
-\end{equation}
-Expanding $\langle V(\varphi+\chi)\rangle$, terms odd in $\chi$ vanish, leaving
-\begin{equation}
-\begin{aligned}
-V_{\rm eff}(\varphi) &= c + \frac{1}{2}\left(m^2+3\lambda\langle\chi^2\rangle\right) \varphi^2 + \frac{\lambda}{4}\varphi^4 + \mathcal{O}(\lambda^2), \\
-c &= \frac{m^2}{2}\langle\chi^2\rangle + \frac{\lambda}{4}\langle\chi^4\rangle.
-\end{aligned}
-\end{equation}
-The only field-dependent correction at this order is a shift in $m^2$,
-\begin{equation}
-\delta m^2 = 3\lambda\langle\chi^2\rangle_\chi.
-\end{equation}
-The fast-mode variance depends on the cutoff $\Lambda$, so the mass parameter does as well.
-This is the more appropriate mass to use in the equation of motion, for evolving the lattice fields.
-
-\section{Renormalization}
-
-We use the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$.
-\begin{equation}
-\label{eq:bubble-potential}
-V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
-\end{equation}
-For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/bubble-potential.png}
-    \caption{Scalar-field potential for $\lambda=1.5$, showing the metastable false vacuum at $\phi=\pi\phi_0$ and neighboring degenerate true vacua at $\phi=0$ and $\phi=2\pi\phi_0$. Drawn by GPT6.}
-    \label{fig:bubble-potential}
-\end{figure}
-Using trig identity this potential can be written as
-\begin{equation}
-V(\phi)
-=-A_1\cos\frac{\phi}{\phi_0}
--A_2\cos\frac{2\phi}{\phi_0}
-+\text{constant},
-\qquad
-A_1=V_0,\quad A_2=\frac{V_0\lambda^2}{4}.
-\end{equation}
-Now we write $\phi =\varphi+\chi$, expanding the potential in $\chi$ gives
-\begin{equation}
-\begin{aligned}
-V(\varphi+\chi)
-&= V(\varphi) + \frac{\chi}{\phi_0}\left[A_1\sin\frac{\varphi}{\phi_0} + 2A_2\sin\frac{2\varphi}{\phi_0}\right] \\
-&\quad + \frac{\chi^2}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\chi^3).
-\end{aligned}
-\end{equation}
-As in the quartic example, we approximate the effective potential by averaging over zero-centered Gaussian fast modes at fixed $\varphi$:
-\begin{equation}
-\begin{aligned}
-V_{\rm eff}(\varphi) &\approx \langle V(\varphi+\chi)\rangle_\chi \\
-&= V(\varphi) + \frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\langle\chi^4\rangle_\chi),
-\end{aligned}
-\end{equation}
-which suggests
-\begin{equation}
-\begin{aligned}
-A_{1,\rm eff} \approx A_1\left(1-\frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\right),\quad
-A_{2,\rm eff} \approx A_2\left(1-\frac{2\langle\chi^2\rangle_\chi}{\phi_0^2}\right).
-\end{aligned}
-\end{equation}
-It remains to compute $\langle\chi^2\rangle_\chi$.
-Recall the formula
-\begin{equation}
-\langle\chi^2\rangle_\chi
-\equiv
-\frac{\int \mathcal D\chi \chi(x)^2 e^{-F_0[\chi]/T}}
-{\int \mathcal D\chi e^{-F_0[\chi]/T}}
-=
-T\int_{\Lambda<|\mathbf q|\le\Lambda_{\rm UV}}
-\frac{d^d\mathbf q}{(2\pi)^d}
-\frac{1}{|\mathbf q|^2+m_f^2},
-\end{equation}
-where $m_f^2 = V'' |_{\pi \phi_0}$ is the effective mass squared of the fast modes at the false vacuum saddle.
-This can be turned into a radial integral in $d$ dimensions:
-\begin{equation}
-\langle\chi^2\rangle_\chi
-= \frac{T\Omega_d}{(2\pi)^d}
-\int_\Lambda^{\Lambda_{\rm UV}}
-\frac{q^{d-1}}{q^2+m_f^2}dq,
-\end{equation}
-Here $\Lambda=\Lambda_{\rm UV}e^{-\ell}$, where $\ell$.
-One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^{-\Delta\ell}$ and removes a shell with variance
-\begin{equation}
-\Delta\langle\chi^2\rangle_\chi
-= \frac{T\Omega_d}{(2\pi)^d}
-\int_{\Lambda e^{-\Delta\ell}}^\Lambda
-\frac{q^{d-1}}{q^2+m_f^2}dq
-\approx \frac{T\Omega_d}{(2\pi)^d}
-\frac{\Lambda^d}{\Lambda^2+m_f^2}\Delta\ell.
-\end{equation}
 
 \section{Simulation Methods}
 \label{sec:simulation-methods}
@@ -356,12 +251,11 @@ One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^
 \subsection{Implementation Details}
 
 \paragraph{Lattice and dynamics.}
-We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble}, given in Eq.~\eqref{eq:bubble-potential}, on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
+We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} in Eq.~\eqref{eq:bubble-potential} as the bare potential on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
 We discretize the spatial Laplacian with the four nearest neighbors and integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB\footnote{
     BAOAB splits each Langevin time step into a half-step force kick (B), a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
 }
 scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
-For the thermal runs we set the lattice potential using Eq.~\eqref{eq:lattice-matching}.
 In the damping and noise step, we multiply the momentum at each site by $e^{-\gamma\Delta t}$ and add an independent Gaussian kick of mean zero and variance $(1-e^{-2\gamma\Delta t})T/a^2$.
 This choice of variance preserves the thermal momentum distribution at temperature $T$.
 Table~\ref{tab:run-settings} gives the proposed run settings.
@@ -401,7 +295,7 @@ We classify a site as true vacuum if $|\phi-\phi_t|\leq 0.1|\phi_t-\phi_f|$ for 
 We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
 To estimate $R_c$, we place a circle of true-vacuum sites on a grid filled with false vacuum and vary its initial radius from $4/\mu$ to $64/\mu$ in steps of $1/\mu$.
-We evolve each circle from rest with the same matched potential and damping as in the Langevin runs, with thermal noise turned off.
+We evolve each circle from rest with the same potential and damping as in the Langevin runs, with thermal noise turned off.
 We take $R_c$ as the smallest initial radius whose true-vacuum area at $300/\mu$ exceeds its area at both $0$ and $240/\mu$.
 We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
 A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.

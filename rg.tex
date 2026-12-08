@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{refs.bib}
+
+\title{Renormalization calculations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Coarse graining in the $\phi^4$ model}
+
+Let us consider a  $\phi^4$ example
+\begin{equation}
+V(\phi) = \frac{m^2}{2}\phi^2 + \frac{\lambda}{4}\phi^4
+\end{equation}
+at some momentum cutoff $\Lambda_{\rm UV}$.
+We split $\phi=\varphi+\chi$ into slow modes $\varphi$ with $q\le\Lambda$ and fast modes $\chi$ in the shell $\Lambda<q\le\Lambda_{\rm UV}$, where $q=|\mathbf{q}|$.
+To coarse-grain, we hold $\varphi$ fixed and sum the Boltzmann weights over configurations of $\chi$.
+\begin{equation}
+Z_{\rm fast}[\varphi] = \int \mathcal{D}\chi\, e^{-F[\varphi+\chi]/T},\quad
+F_{\rm eff}[\varphi] = -T\ln Z_{\rm fast}[\varphi].
+\end{equation}
+The slow and fast fluctuating fields occupy disjoint momentum ranges, so the quadratic cross terms vanish and $F_0[\varphi+\chi] = F_0[\varphi] + F_0[\chi]$. 
+The fast field has its own quadratic free energy,
+\begin{equation}
+F_0[\chi]=\frac12\int d^dx\left[(\nabla\chi)^2+m^2\chi^2\right].
+\end{equation}
+We denote the average with Gaussian weight proportional to $e^{-F_0[\chi]/T}$ by $\langle\cdot\rangle_\chi$.
+The quartic part $F_{\rm int}$ of the free energy contributes $-T\ln\langle e^{-F_{\rm int}[\varphi+\chi]/T}\rangle_\chi$ to $F_{\rm eff}[\varphi]$.
+Expanding this logarithm to first order in $\lambda$ gives the average of the quartic interaction, so up to a constant the effective potential is
+\begin{equation}
+V_{\rm eff}(\varphi) = \langle V(\varphi+\chi)\rangle + \mathcal{O}(\lambda^2).
+\end{equation}
+Expanding $\langle V(\varphi+\chi)\rangle$, terms odd in $\chi$ vanish, leaving
+\begin{equation}
+\begin{aligned}
+V_{\rm eff}(\varphi) &= c + \frac{1}{2}\left(m^2+3\lambda\langle\chi^2\rangle\right) \varphi^2 + \frac{\lambda}{4}\varphi^4 + \mathcal{O}(\lambda^2), \\
+c &= \frac{m^2}{2}\langle\chi^2\rangle + \frac{\lambda}{4}\langle\chi^4\rangle.
+\end{aligned}
+\end{equation}
+The only field-dependent correction at this order is a shift in $m^2$,
+\begin{equation}
+\delta m^2 = 3\lambda\langle\chi^2\rangle_\chi.
+\end{equation}
+The fast-mode variance depends on the cutoff $\Lambda$, so the mass parameter does as well.
+The shifted mass describes the modes that remain after coarse graining.
+
+\section{Renormalization of the bubble potential}
+
+We use the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$.
+\begin{equation}
+\label{eq:bubble-potential}
+V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
+\end{equation}
+For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
+
+We write the potential as two cosine terms:
+\begin{equation}
+V(\phi)
+=-A_1\cos\frac{\phi}{\phi_0}
+-A_2\cos\frac{2\phi}{\phi_0}
++\text{constant},
+\qquad
+A_1=V_0,\quad A_2=\frac{V_0\lambda^2}{4}.
+\end{equation}
+Now we write $\phi =\varphi+\chi$, expanding the potential in $\chi$ gives
+\begin{equation}
+\begin{aligned}
+V(\varphi+\chi)
+&= V(\varphi) + \frac{\chi}{\phi_0}\left[A_1\sin\frac{\varphi}{\phi_0} + 2A_2\sin\frac{2\varphi}{\phi_0}\right] \\
+&\quad + \frac{\chi^2}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\chi^3).
+\end{aligned}
+\end{equation}
+As in the quartic example, we approximate the effective potential by averaging over zero-centered Gaussian fast modes at fixed $\varphi$:
+\begin{equation}
+\begin{aligned}
+V_{\rm eff}(\varphi) &\approx \langle V(\varphi+\chi)\rangle_\chi \\
+&= V(\varphi) + \frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\left[A_1\cos\frac{\varphi}{\phi_0} + 4A_2\cos\frac{2\varphi}{\phi_0}\right] + \mathcal{O}(\langle\chi^4\rangle_\chi),
+\end{aligned}
+\end{equation}
+which suggests
+\begin{equation}
+\begin{aligned}
+A_{1,\rm eff} \approx A_1\left(1-\frac{\langle\chi^2\rangle_\chi}{2\phi_0^2}\right),\quad
+A_{2,\rm eff} \approx A_2\left(1-\frac{2\langle\chi^2\rangle_\chi}{\phi_0^2}\right).
+\end{aligned}
+\end{equation}
+It remains to compute $\langle\chi^2\rangle_\chi$.
+Recall the formula
+\begin{equation}
+\langle\chi^2\rangle_\chi
+\equiv
+\frac{\int \mathcal D\chi \chi(x)^2 e^{-F_0[\chi]/T}}
+{\int \mathcal D\chi e^{-F_0[\chi]/T}}
+=
+T\int_{\Lambda<|\mathbf q|\le\Lambda_{\rm UV}}
+\frac{d^d\mathbf q}{(2\pi)^d}
+\frac{1}{|\mathbf q|^2+m_f^2},
+\end{equation}
+where $m_f^2 = V'' |_{\pi \phi_0}$ is the effective mass squared of the fast modes at the false vacuum.
+This can be turned into a radial integral in $d$ dimensions:
+\begin{equation}
+\langle\chi^2\rangle_\chi
+= \frac{T\Omega_d}{(2\pi)^d}
+\int_\Lambda^{\Lambda_{\rm UV}}
+\frac{q^{d-1}}{q^2+m_f^2}dq,
+\end{equation}
+Here $\Lambda=\Lambda_{\rm UV}e^{-\ell}$, where $\ell$ measures how far we have lowered the cutoff.
+One RG step of size $\Delta\ell$ lowers the cutoff from $\Lambda$ to $\Lambda e^{-\Delta\ell}$ and removes a shell with variance
+\begin{equation}
+\Delta\langle\chi^2\rangle_\chi
+= \frac{T\Omega_d}{(2\pi)^d}
+\int_{\Lambda e^{-\Delta\ell}}^\Lambda
+\frac{q^{d-1}}{q^2+m_f^2}dq
+\approx \frac{T\Omega_d}{(2\pi)^d}
+\frac{\Lambda^d}{\Lambda^2+m_f^2}\Delta\ell.
+\end{equation}
+
+\printbibliography
+
+\end{document}
