@@ -129,7 +129,7 @@ For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the tr
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/bubble-potential.png}
-    \caption{Scalar-field potential for $\lambda=1.5$, showing the metastable false vacuum at $\phi=\pi\phi_0$ and neighboring degenerate true vacua at $\phi=0$ and $\phi=2\pi\phi_0$. Drawn by GPT6.}
+    \caption{The PBJ potential for $\lambda=1.5$. Green shading marks field values in a true-vacuum basin, bounded by the adjacent potential maxima; orange shading marks false-vacuum basins.}
     \label{fig:bubble-potential}
 \end{figure}
 
@@ -227,7 +227,9 @@ For any given plane wave, the most rapid fluctuation occurs when it reaches its 
 
 \begin{itemize}
     \item Evolve the scalar field on a square lattice with thermal fluctuations, using the potential in Eq.~\eqref{eq:bubble-potential} \cite{pirvu2022bubble}.
-    \item We define a bubble birth event as when a connected patch of true-vacuum sites first reaches an area greater than twice the critical area, $2A_c=2\pi R_c^2$.
+    \item A \textbf{true-vacuum basin} is the interval of field values between the two local maxima of the lattice potential adjacent to a true-vacuum minimum.
+    We consider a site to be true-vacuum if it lies within the true-vacuum basin.
+    We define a bubble birth event as when a connected patch of true-vacuum sites first reaches an area greater than twice the critical area, $2A_c=2\pi R_c^2$.
     We record the patch's centroid as its position and the time it first exceeds this area.
     \item Measure whether births occur near earlier births more or less often than expected for independent nucleation using $g(r,\tau)$, where $r$ is their separation on the periodic lattice and $\tau$ is their time difference.
     Estimate $g(r,\tau)$ by
@@ -286,17 +288,17 @@ We draw the initial momenta independently from their thermal Gaussian distributi
 We check for new bubbles every four time steps, at intervals of $2.4/\mu$.
 
 \paragraph{Bubble identification.}
-We classify a site as true vacuum if $|\phi-\phi_t|\leq 0.1|\phi_t-\phi_f|$ for a true-vacuum value $\phi_t$, where $\phi_f$ is the initial false-vacuum value.
 We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
 To estimate $R_c$, we place a circle of true-vacuum sites on a grid filled with false vacuum and vary its initial radius from $4/\mu$ to $64/\mu$ in steps of $1/\mu$.
 We evolve each circle from rest with the same potential and damping as in the Langevin runs, with thermal noise turned off.
 We take $R_c$ as the smallest initial radius whose true-vacuum area at $300/\mu$ exceeds its area at both $0$ and $240/\mu$.
 We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
+Patches already above the threshold at initialization do not count as births.
 A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.
 
 \paragraph{Completion time.}
-At each bubble check, we count a site as converted for the completion measurement if its field value lies between the two maxima of the lattice potential that bound a true vacuum.
+We measure the converted fraction by counting all sites in true-vacuum basins, regardless of patch size.
 We record $t_{95}$ at the first check where at least $95\%$ of sites are converted and stop the run there.
 We report the fraction of runs that reach this threshold and record $t_{95}>t_{\rm max}$ for runs that reach the time limit first.
 
