@@ -396,15 +396,16 @@ We draw the initial momenta independently from their thermal Gaussian distributi
 We vary the lattice spacing at fixed box size and check for new bubbles every $2.4/\mu$ units of simulated time at all three resolutions.
 
 \paragraph{Bubble identification.}
-At each saved configuration, we identify connected patches of true-vacuum sites.
+We classify a site as true vacuum if $|\phi-\phi_t|\leq 0.1|\phi_t-\phi_f|$ for a true-vacuum value $\phi_t$, where $\phi_f$ is the initial false-vacuum value.
+We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
 We count it once, at the first saved time when its area exceeds $2A_c$, and use its centroid on the periodic lattice as the birth position.
 % Specify the true-vacuum threshold, any smoothing, the connectivity and tracking rules, and how the critical radius is obtained for these runs.
 
 \paragraph{Birth correlations.}
 We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
-For the reference counts, we sample $M$ trial positions uniformly from the region available at each recorded birth time and use the same bins as for the observed pairs.
-% Specify the available region, bin widths, M, and the method for estimating statistical uncertainty.
+For the reference counts, we sample $M$ trial sites uniformly from sites that fail the true-vacuum criterion at the recorded birth time and use the same bins as for the observed pairs.
+% Specify the bin widths, M, and the method for estimating statistical uncertainty.
 
 \section{Results}
 
