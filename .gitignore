@@ -1,4 +1,7 @@
 /build/
+/results/
+__pycache__/
+*.egg-info/
 
 AGENT.md
 AGENTS.md
