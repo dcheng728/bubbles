@@ -1,5 +1,6 @@
 """Run and summarize the paper's simulation workflow."""
 
+from math import sqrt
 from statistics import mean
 
 from .analysis import empirical_completion, independent_completion, summarize_pairs
@@ -32,6 +33,7 @@ def run_experiment(config, *, progress=None):
     rate = births / exposure if exposure > 0 else None
     curve = empirical_completion(runs)
     initial_false = mean(1 - r["trace"][0][1] for r in runs)
+    birth_radius = sqrt(2) * radius
     return {
         **result,
         "status": "complete",
@@ -50,8 +52,10 @@ def run_experiment(config, *, progress=None):
         "rate": rate,
         "wall": wall,
         "initial_false_fraction": initial_false,
+        "birth_radius": birth_radius,
         "independent_t95": independent_completion(
-            rate, wall["speed"], config["completion_fraction"], initial_false=initial_false),
+            rate, wall["speed"], config["completion_fraction"],
+            initial_false=initial_false, birth_radius=birth_radius),
         "completed_fraction": len(curve["times"]) / len(runs),
         "completion_curve": curve,
         "correlations": summarize_pairs(runs, config),

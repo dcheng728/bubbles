@@ -3,14 +3,15 @@
 import numpy as np
 
 
-def independent_completion(rate, speed, fraction, *, initial_false=1.0):
+def independent_completion(rate, speed, fraction, *, initial_false=1.0, birth_radius=0.0):
     """Return the time to reach a converted fraction from the given initial state."""
     target_false = 1 - fraction
     if initial_false <= target_false:
         return 0.0
     if rate is None or speed is None or rate <= 0 or speed <= 0 or fraction >= 1:
         return None
-    return float(np.cbrt(3 * np.log(initial_false / target_false) / (np.pi * rate * speed**2)))
+    growth = 3 * speed * np.log(initial_false / target_false) / (np.pi * rate)
+    return float((np.cbrt(birth_radius**3 + growth) - birth_radius) / speed)
 
 
 def _nullable(values):
