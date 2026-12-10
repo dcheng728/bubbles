@@ -343,6 +343,8 @@ This is the Gaussian approximation about the false vacuum, not a sample from the
 We check for new bubbles every four time steps, at intervals of $2.4/\mu$.
 
 \paragraph{Bubble identification.}
+We define \textbf{true-vacuum basin} to be the interval of field values between the two local maxima of the lattice potential adjacent to a true-vacuum minimum.
+We consider a site to be true-vacuum if its field value lies within this basin.
 We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
 A patch containing $n$ sites has area $na^2$.
 To estimate $R_c$, we place a circle of true-vacuum sites on a grid filled with false vacuum and vary its initial radius from $4/\mu$ to $64/\mu$ in steps of $1/\mu$.
