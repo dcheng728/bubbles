@@ -16,7 +16,7 @@ from bubbles.simulation import advance, new_simulation
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("figures/bubble-growth.png"))
+    parser.add_argument("--output", type=Path, default=Path("paper/figures/bubble-growth.png"))
     args = parser.parse_args()
 
     result = json.loads(args.data.read_text())
@@ -51,6 +51,7 @@ def main():
     scale = fig.colorbar(image, ax=axes, location="bottom", ticks=[0, 1], shrink=0.8, aspect=35, pad=0.02)
     scale.ax.set_xticklabels(["False vacuum", "True vacuum"])
     scale.set_label("Field displacement from the false vacuum")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.output, dpi=300)
     plt.close(fig)
     seeds = ", ".join(str(run["seed"]) for run in runs)

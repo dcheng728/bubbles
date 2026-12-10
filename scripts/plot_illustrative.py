@@ -131,7 +131,7 @@ def plot_pbj(output, lam):
 def main():
     plt.rcParams.update(PLOT_STYLE)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("figures"))
+    parser.add_argument("--output-dir", type=Path, default=Path("paper/figures"))
     args = parser.parse_args()
     plot_schematic(args.output_dir / "V_phi.png")
     plot_pbj(args.output_dir / "bubble-potential.png", DEFAULT["lambda_"])
