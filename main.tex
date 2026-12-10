@@ -37,6 +37,9 @@ A bubble can form, and once it has formed, it can grow; once most of the space h
 
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
+In this work, we simulate thermal bubble nucleation on a two-dimensional lattice and ask how well independent nucleation predicts the completion time.
+We also measure how the positions and times of bubble births are correlated.
+
 
 \section{The formation of bubbles}
 What does it mean when we say ``bubble''?
@@ -51,11 +54,11 @@ F[\phi] = \int d^dx
 \frac12 (\nabla\phi)^2+V(\phi)
 \right].
 \end{equation}
-The Boltzmann weight is 
+The Boltzmann weight of a field and momentum configuration is
 \begin{equation}
-P\propto e^{-H/T} = e^{-\int \pi^2/2T}e^{-F/T},
+P[\phi,\pi]\propto e^{-H/T}=e^{-\int d^dx \pi^2/(2T)}e^{-F[\phi]/T}.
 \end{equation}
-the left factor is a Gaussian so $P\propto e^{-F/T}$.
+Integrating over the Gaussian momentum factor gives the field weight $P[\phi]\propto e^{-F[\phi]/T}$.
 We are interested in the scenario where $V(\phi)$ has two stable minima: a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuum).
 We will let $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ be the potential energy difference.
 \begin{figure}[H]
@@ -90,8 +93,7 @@ These are the ``bubbles''.
 
 \paragraph{Surface tension}
 To estimate the surface tension $\sigma$, we treat the wall as flat, so the field changes only in the perpendicular direction $z$.
-We use a reference potential $V_{\rm deg}$ whose two vacua $\phi_-$ and $\phi_+$ have equal energy, so the flat wall can be static.
-This $V_{\rm deg}$ is simply used to isolate the free energy due to pressure exerted from the difference in the two vacua, and the free energy from the wall being static and flat.
+We use a reference potential $V_{\rm deg}$ whose two vacua $\phi_-$ and $\phi_+$ have equal energy, so we can calculate the cost of a static wall.
 In practice one can separate a potential with unequal vacua into a degenerate part and a part that accounts for the energy difference between the vacua.
 The wall cost per unit area is the gradient and excess potential energy added up across the wall:
 \begin{equation}
@@ -194,14 +196,14 @@ The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that 
 
 \subsection{Independent nucleation completion time}
 To estimate the completion time, we adapt the KJMA (Kolmogorov--Johnson--Mehl--Avrami) model of nucleation and growth~\cite{avrami1940kinetics}.
-We model nucleation as a Poisson process with constant rate $\Gamma$ per unit unconverted volume per unit time.
+In the model, candidate births follow a Poisson process with rate $\Gamma$ per unit unconverted volume per unit time.
 Above the critical radius $R_c$, the free energy decreases as the bubble grows.
 Motivated by damping in the Langevin equation, we assume that the bubble growth rate will reach some terminal velocity $r_*$ and that this velocity dominates the growth of the bubbles after the birth radius $R_0$.
 The volume at time $t$ of a bubble born at time $t'$ is then
 \begin{equation}
 \text{Vol}(t,t')=\frac{\Omega_d}{d}\left[R_0+r_*(t-t')\right]^d.
 \end{equation}
-In this simple model, we allow bubbles to overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
+In this simple model, we let the candidate bubbles overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
 \begin{equation}
 N(t)=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'
 =\frac{\Gamma\Omega_d}{d(d+1)r_*}
@@ -228,7 +230,8 @@ t_{95}=\frac{1}{r_*}\left[
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
 We measure $\Gamma$ and $r_*$ in the lattice simulations and use them in the independent nucleation formula for $t_{95}$.
-We define a bubble as a connected region of space that has transitioned to the true vacuum basin, of area larger than detection threshold $R_0=\sqrt{2}R_c$.
+In two dimensions, we record a bubble birth when a connected patch of true-vacuum sites first exceeds the area threshold $2\pi R_c^2$.
+We use the radius $R_0=\sqrt{2}R_c$ of a circle with that area in the model.
 We then compare this prediction with $t_{95}$ measured directly in the simulations.
 
 \section{Lattice Simulations}
@@ -244,9 +247,11 @@ The gradients and Laplace operator are then written as
 Then we can write the Langevin equation (eq.~\eqref{eq:langevin-eq}) as
 \begin{equation}
 \dot{\pi}_i
-=\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i,
+=\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i.
 \end{equation}
-which informs us how to update $\pi_i$ at $t$ to $\pi_i$ at $t+d t$.
+This discretizes space and leaves time continuous.
+We advance the field and momentum in time using the BAOAB algorithm, which splits each time step into force, field, and damping/noise updates.
+We give the two-dimensional Laplacian and implementation details in Section~\ref{sec:simulation-methods}.
 
 \section{Simulation Methods}
 \label{sec:simulation-methods}
