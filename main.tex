@@ -192,25 +192,33 @@ Its mean and covariance are
 \end{equation}
 The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that damping and noise together preserve the thermal equilibrium distribution $P\propto e^{-H_\phi/T}$~\cite[Sec.~2]{leimkuhler2013rational}.
 
-\subsection{Completion Time}
-We now consider the time required for the transition to complete, assuming new bubbles spawn as an independent Poisson process with constant rate $\Gamma$ per unit unconverted volume of per unit time.
+\subsection{Independent nucleation completion time}
+To estimate the completion time, we adapt the KJMA (Kolmogorov--Johnson--Mehl--Avrami) model of nucleation and growth~\cite{avrami1940kinetics}.
+We model nucleation as a Poisson process with constant rate $\Gamma$ per unit unconverted volume per unit time.
 Above the critical radius $R_c$, the free energy decreases as the bubble grows.
 Motivated by damping in the Langevin equation, we assume that the bubble growth rate will reach some terminal velocity $r_*$ and that this velocity dominates the growth of the bubbles after the birth radius $R_0$.
 The volume at time $t$ of a bubble born at time $t'$ is then
 \begin{equation}
 \text{Vol}(t,t')=\frac{\Omega_d}{d}\left[R_0+r_*(t-t')\right]^d.
 \end{equation}
-We allow bubbles to overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
+In this simple model, we allow bubbles to overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
 \begin{equation}
 N(t)=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'
 =\frac{\Gamma\Omega_d}{d(d+1)r_*}
 \left[(R_0+r_*t)^{d+1}-R_0^{d+1}\right].
 \end{equation}
-We set $f_0$ to the mean fraction of sites counted as unconverted at initialization and apply the Poisson survival probability to that fraction:
+Let $f(t)$ be the expected fraction of sites still in the false vacuum at time $t$.
+We set its initial value $f_0=f(0)$.
+Consider one of those sites and count how many bubbles have reached it by time $t$.
+At any fixed time $t$, this count is Poisson with mean $N(t)$.
+The mean increases over time as more bubbles form and existing bubbles grow.
+The probability that the count is zero at time $t$ is therefore $e^{-N(t)}$.
+Only sites that start in the false vacuum and are reached by zero bubbles remain unconverted, giving the expected fraction
 \begin{equation}
-f(t)=f_0\exp[-N(t)].
+f(t)=f_0\exp[-N(t)]=f_0\exp\left[-\int_0^t\Gamma\text{Vol}(t,t') dt'\right].
 \end{equation}
-We define $t_{95}$ as the first time at which at least 95\% of space has converted.
+From the exponential form, we see that the fraction of false vacuum never reaches zero, so if we were to define the phase transition completion time as the time when all sites have converted, it would be infinite.
+We are practically motivated to define $t_{95}$ as the first time at least 95\% of space has converted.
 For $f_0>0.05$, the independent nucleation model gives
 \begin{equation}
 t_{95}=\frac{1}{r_*}\left[
@@ -220,7 +228,7 @@ t_{95}=\frac{1}{r_*}\left[
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
 We measure $\Gamma$ and $r_*$ in the lattice simulations and use them in the independent nucleation formula for $t_{95}$.
-We set $R_0=\sqrt{2}R_c$, the radius of a circle with the area threshold $2\pi R_c^2$ used to detect births in two dimensions, where $R_c$ is the critical radius.
+We define a bubble as a connected region of space that has transitioned to the true vacuum basin, of area larger than detection threshold $R_0=\sqrt{2}R_c$.
 We then compare this prediction with $t_{95}$ measured directly in the simulations.
 
 \section{Lattice Simulations}
@@ -239,9 +247,6 @@ Then we can write the Langevin equation (eq.~\eqref{eq:langevin-eq}) as
 =\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i,
 \end{equation}
 which informs us how to update $\pi_i$ at $t$ to $\pi_i$ at $t+d t$.
-
-But a lattice can not resolve field fluctuations of arbitrary wavelength.
-For any given plane wave, the most rapid fluctuation occurs when it reaches its peak at $x_i$ and trough at $x_{i+1}$: the shortest wavelength resolvable on a lattice of unit separation $a$ is $2a$, corresponding to a momentum cutoff of $\pi/a$.
 
 \section{Simulation Methods}
 \label{sec:simulation-methods}
