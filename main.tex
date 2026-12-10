@@ -50,7 +50,9 @@ A bubble can form, and once it has formed, it can grow; once most of the space h
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
 We simulate thermal bubble formation and growth on a two-dimensional lattice and ask how well an independent formation model predicts the time to reach $95\%$ conversion.
+We restrict our attention to the vacuum decay arising from thermal fluctuations, rather than quantum tunneling as well.
 The model predicts $90\%$ conversion about $6\%$ later than the simulated median and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
+This is consistent with the observation that thin walls form and persist at the late stages which the independent model can not account for.
 
 \noindent\bubblelablink{Run the simulations interactively.}
 
@@ -81,7 +83,6 @@ We will let $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ be the potential energy dif
     \label{fig:potential}
 \end{figure}
 The configuration of the scalar may be initialized near the metastable false vacuum, then it may remain there for some time due to the energy barrier separating the false and true vacua.
-But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
 Assuming that the energy from the gradient $(\nabla \phi)^2$ is small, a coherent thermal fluctuation to the top of the barrier within a region $\mathcal B$ has a relative Boltzmann weight 
 \begin{equation}
 P[\text{region } \mathcal B \text{ reaching the barrier}] \propto
@@ -137,7 +138,7 @@ Evaluating the integrals at the two endpoints gives
 \frac12\left(\frac{d\phi}{dz}\right)^2=V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-).
 \end{equation}
 Thus the gradient and excess potential energies are equal along the wall profile.
-For a monotonic wall profile, changing the integration variable from $z$ to $\phi$ then gives
+Changing the integration variable from $z$ to $\phi$ then gives
 \begin{equation}
 \sigma=\int_{\phi_-}^{\phi_+}d\phi\sqrt{2\left[V_{\rm deg}(\phi)-V_{\rm deg}(\phi_-)\right]}.
 \end{equation}
@@ -164,7 +165,7 @@ We measure $\Gamma$ directly in the simulations.
 
 \section{Dynamics}
 We now turn to the dynamics of the scalar field in the presence of a thermal bath.
-We will adopt the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.3$:
+We will adopt the scalar potential of PBJ (Pîrvu, Braden, and Johnson)~\cite{pirvu2022bubble} with $\lambda=1.3$:
 \begin{equation}
 \label{eq:bubble-potential}
 V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
@@ -282,7 +283,7 @@ The following paragraphs describe how we set up the simulations and make these m
 
 
 \paragraph{Lattice and dynamics.}
-We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} in Eq.~\eqref{eq:bubble-potential} as the bare potential on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
+We use the PBJ potential~\cite{pirvu2022bubble} in Eq.~\eqref{eq:bubble-potential} as the bare potential on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
 We label sites by $(i,j)$ and approximate the spatial Laplacian by
 \begin{equation}
 \left(\nabla^2\phi\right)_{i,j}=\frac{\phi_{i+1,j}+\phi_{i-1,j}+\phi_{i,j+1}+\phi_{i,j-1}-4\phi_{i,j}}{a^2},
