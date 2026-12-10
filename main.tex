@@ -20,7 +20,7 @@
     citecolor=blue,
 }
 
-\title{Correlated Bubbles and \\Cosmic Phase Transition Completion Time}
+\title{Predicting the Completion Time of a Cosmic Phase Transition}
 \author{Chang Cheng}
 \date{November 5 2026}
 
@@ -38,7 +38,6 @@ A bubble can form, and once it has formed, it can grow; once most of the space h
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
 In this work, we simulate thermal bubble nucleation on a two-dimensional lattice and ask how well independent nucleation predicts the completion time.
-We also measure how the positions and times of bubble births are correlated.
 
 
 \section{The formation of bubbles}
@@ -188,9 +187,12 @@ We represent these effects with a random force $\xi$ and a damping term $-\gamma
 We take $\xi$ to be Gaussian noise with zero mean, uncorrelated at distinct positions or times.
 Its mean and covariance are
 \begin{equation}
-\langle\xi(x,t)\rangle=0,\qquad
+\begin{aligned}
+\langle\xi(x,t)\rangle
+&=0,\\
 \langle\xi(x,t)\xi(x',t')\rangle
-=2\gamma T\,\delta^d(x-x')\delta(t-t').
+&=2\gamma T\,\delta^d(x-x')\delta(t-t').
+\end{aligned}
 \end{equation}
 The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that damping and noise together preserve the thermal equilibrium distribution $P\propto e^{-H_\phi/T}$~\cite[Sec.~2]{leimkuhler2013rational}.
 
@@ -205,9 +207,12 @@ The volume at time $t$ of a bubble born at time $t'$ is then
 \end{equation}
 In this simple model, we let the candidate bubbles overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
 \begin{equation}
-N(t)=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'
-=\frac{\Gamma\Omega_d}{d(d+1)r_*}
+\begin{aligned}
+N(t)
+&=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'\\
+&=\frac{\Gamma\Omega_d}{d(d+1)r_*}
 \left[(R_0+r_*t)^{d+1}-R_0^{d+1}\right].
+\end{aligned}
 \end{equation}
 Let $f(t)$ be the expected fraction of sites still in the false vacuum at time $t$.
 We set its initial value $f_0=f(0)$.
@@ -257,7 +262,7 @@ We give the two-dimensional Laplacian and describe the simulation setup in Secti
 \label{sec:simulation-methods}
 
 We evolve the scalar field on a square lattice with thermal fluctuations.
-We use the simulations to measure bubble births, correlations between births, and the time it takes the system to reach $95\%$ conversion.
+We measure the birth rate and wall speed to predict the time to reach $95\%$ conversion, then compare the prediction with the time measured directly in the simulations.
 The following paragraphs describe how we set up the simulations and make these measurements.
 
 
@@ -278,8 +283,12 @@ This combines the noise during each step into one Gaussian kick, whose variance 
 Multiplying by $e^{\gamma t}$ gives $\frac{d}{dt}(e^{\gamma t}\pi)=e^{\gamma t}\eta$.
 Integrating this from $t$ to $t+\Delta t$ gives
 \begin{equation}
-\pi(t+\Delta t)=e^{-\gamma\Delta t}\pi(t)+\eta_{\rm kick},\quad
-\eta_{\rm kick}=\int_t^{t+\Delta t}e^{-\gamma(t+\Delta t-s)}\eta(s)ds.
+\begin{aligned}
+\pi(t+\Delta t)
+&=e^{-\gamma\Delta t}\pi(t)+\eta_{\rm kick},\\
+\eta_{\rm kick}
+&=\int_t^{t+\Delta t}e^{-\gamma(t+\Delta t-s)}\eta(s)ds.
+\end{aligned}
 \end{equation}
 The kick has mean zero, so its variance is its mean square:
 \begin{equation}
@@ -351,16 +360,35 @@ We test radii from $4/\mu$ to $64/\mu$ in steps of $1/\mu$ and take $R_c$ to be 
 We measure the converted fraction by counting all sites in true-vacuum basins, regardless of patch size.
 We record $t_{95}$ at the first check where at least $95\%$ of sites are converted and stop the run there.
 We report the fraction of runs that reach this threshold and record $t_{95}>t_{\rm max}$ for runs that reach the time limit first.
+Bubbles that already exceed the threshold at initialization are ignored.
 
 \paragraph{Birth correlations.}
-We measure $r$ using the shortest displacement on the periodic lattice and $\tau$ using the difference between the recorded birth times.
-For each birth we sample $M=100$ sites uniformly with replacement from sites that fail the true-vacuum criterion at that time.
-We use bins of width $\Delta r=8/\mu$ and $\Delta\tau=24/\mu$ for both observed and reference pairs and leave $g(r,\tau)$ undefined in bins with zero reference counts.
-We resample whole runs with replacement $1000$ times and use the 2.5th and 97.5th percentiles of the defined bootstrap estimates as the uncertainty interval in each bin.
+To test whether bubble births are correlated, we design an observable based on the pair distribution of birth events.
 
 \section{Results}
 
+We now present the results of our numerical experiments on bubble nucleation and growth.
+We begin by presenting a qualitative description of the bubble birth and growth process observed in our simulations.
+Figure~\ref{fig:bubble-growth} shows how bubbles form, grow, and merge in five simulations.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/bubble-growth.png}
+    \caption{Snapshots of the $256\times256$ lattice for the first five completed runs, one seed per row.
+    The columns show approximately $25\%$, $50\%$, $75\%$, and $100\%$ of each run's $t_{95}$.
+    The last column shows the first check at which at least $95\%$ of the lattice is converted.
+    Both true vacua have the same color.}
+    \label{fig:bubble-growth}
+\end{figure}
+
+\subsection{Critical radius and wall speed}
+The noiseless radius scan gives $R_c=\textit{[report measured value]}$.
+Of the eight planted-bubble runs, $\textit{[report number]}$ provide accepted wall-speed fits, with mean speed $r_*=\textit{[report measured value]}$.
+
+\subsection{Completion time}
+By the maximum duration $t_{\rm max}$, $\textit{[report number]}$ of the $32$ runs reach $95\%$ conversion; report the remaining runs as censored at $t_{\rm max}$.
+Using the measured rate $\Gamma=\textit{[report measured value]}$ and wall speed, the independent-nucleation model predicts $t_{95}=\textit{[report value]}$.
+Compare this prediction with the measured completion-time distribution.
 
 \printbibliography
 
