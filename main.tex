@@ -29,26 +29,19 @@
 \maketitle
 
 \section{Introduction}
-After inflation, the universe was a hot, dense plasma.
+After inflation, the universe was believed to be in a hot, dense plasma.
 A scalar field $\phi$ interacting with this plasma experiences some effective potential $V(\phi,T)$, which changes as the universe cools.
-This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential.
+This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential, but not the global minimum (true vacuum).
 However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
-A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to the true vacuum, the phase transition has completed.
+A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to the true vacuum, the phase transition is considered complete.
+
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
-Applications
-
-Inflation
-
-Bubble nucleation was used to end ``old" inflation [guth], but this has been replaced with new inflation which doesn't need bubbles.
-
-Electroweak
-QCD
 
 \section{The formation of bubbles}
-Why bubbles and how do they form in a 1st order phase transition?
-
-The Hamiltonian of a scalar field in $d$ spatial dimension and the corresponding Landau-Ginzburg free energy are
+What does it mean when we say ``bubble''?
+What does metastable vacuum decay have to do with ``bubbles''?
+Consider the Hamiltonian of a scalar field in $d$ spatial dimension, the corresponding Hamiltonian and the Landau-Ginzburg free energy is
 \begin{equation}
 H=\int d^dx\left[
 \frac12\pi^2+\frac12 (\nabla\phi)^2+V(\phi)
@@ -58,9 +51,13 @@ F[\phi] = \int d^dx
 \frac12 (\nabla\phi)^2+V(\phi)
 \right].
 \end{equation}
-The Boltzmann weight is $P\propto e^{-H/T} = e^{-\int \pi^2/2T}e^{-F/T}$.
-The left factor is a Gaussian so $P\propto e^{-F/T}$.
-We are interested in the scenario where $V(\phi)$ has a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuu), and $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ is the energy difference.
+The Boltzmann weight is 
+\begin{equation}
+P\propto e^{-H/T} = e^{-\int \pi^2/2T}e^{-F/T},
+\end{equation}
+the left factor is a Gaussian so $P\propto e^{-F/T}$.
+We are interested in the scenario where $V(\phi)$ has two stable minima: a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuum).
+We will let $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ be the potential energy difference.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/V_phi.png}
