@@ -1,6 +1,6 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb}
@@ -73,6 +73,8 @@ e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}
 \end{equation}
 and thus is exponentially suppressed by the volume of the region.
 We thus expect spontaneous escape from $\phi_f$ to $\phi_t$ to occur in localized regions.
+A small patch of true vacuum can collapse.
+To grow on its own, the patch must exceed a critical size.
 
 \paragraph{Why bubbles?}
 Suppose such a transition has taken place within $\mathcal B$, what shape will the region $\mathcal B$ take?
@@ -136,21 +138,13 @@ We thus find a critical radius $R_c=(d-1)\sigma/\epsilon$, where $\Delta F$ reac
 The critical bubble at $R=R_c$ is unstable.
 A slight increase in radius makes it grow, while a slight decrease makes it collapse.
 
-Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maximum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
-$\Delta F$ is the free-energy cost of reaching such a configuration from the all false-vacuum configuration.
-The ratio of Boltzmann weights is
-\begin{equation}
-\frac{e^{-F(\text{critical bubble})/T}}{e^{-F(\text{all false vac.})/T}}
-=e^{-\Delta F(R_c)/T}.
-\end{equation}
-The bubble formation rate per unit volume per unit time is estimated as
+Forming a critical bubble from the uniform false vacuum costs free energy $\Delta F(R_c)$.
+The Boltzmann factor for this cost suppresses the bubble nucleation rate per unit volume per unit time, giving the estimate
 \begin{equation}
 \Gamma\simeq A e^{-\Delta F(R_c)/T},
 \end{equation}
-where $A$ is a prefactor with $[A]=[\text{length}]^{-d-1}$.
-
-These considerations identify the free-energy barrier to nucleation.
-To describe how thermal fluctuation produce critical bubbles and how those bubbles evolve and their potential correlations, we now specify the fields' dynamics.
+where $A$ is a prefactor.
+We measure $\Gamma$ directly in the simulations.
 
 
 \section{Dynamics}
