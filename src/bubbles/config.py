@@ -3,14 +3,14 @@
 from math import isclose, isfinite, sqrt
 
 DEFAULT = {
-    "sites": 128,
+    "sites": 256,
     "spacing": 2.0,
     "dt": 0.60,
     "check_steps": 4,
     "potential_scale": 0.008,
-    "lambda_": 1.5,
-    "temperature": 1.4,
-    "damping": 0.1,
+    "lambda_": 1.3,
+    "temperature": 0.5,
+    "damping": 0.01,
     "runs": 32,
     "max_steps": 9600,
     "seed": 12340,

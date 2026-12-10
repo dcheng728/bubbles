@@ -149,7 +149,7 @@ We measure $\Gamma$ directly in the simulations.
 
 \section{Dynamics}
 We now turn to the dynamics of the scalar field in the presence of a thermal bath.
-We will adopt the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$:
+We will adopt the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.3$:
 \begin{equation}
 \label{eq:bubble-potential}
 V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
@@ -159,7 +159,7 @@ The false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.75\linewidth]{figures/bubble-potential.png}
-    \caption{The PBJ potential for $\lambda=1.5$. Green shading marks field values in a true-vacuum basin, bounded by the adjacent potential maxima; orange shading marks false-vacuum basins.}
+    \caption{The PBJ potential for $\lambda=1.3$. Green shading marks the true-vacuum basins, which end at the adjacent potential maxima. Orange shading marks the false-vacuum basins.}
     \label{fig:bubble-potential}
 \end{figure}
 
@@ -283,24 +283,24 @@ We integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB\footnote{
 scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
 In the damping and noise step, we multiply the momentum at each site by $e^{-\gamma\Delta t}$ and add an independent Gaussian kick of mean zero and variance $(1-e^{-2\gamma\Delta t})T/a^2$.
 This choice of variance preserves the thermal momentum distribution at temperature $T$.
-Table~\ref{tab:run-settings} gives the proposed run settings.
+Table~\ref{tab:run-settings} gives the run settings.
 
 \begin{table}[htbp]
     \centering
-    \caption{Proposed run settings.
+    \caption{Simulation run settings.
     We use $\mu$ as our unit of inverse length.}
     \label{tab:run-settings}
     \begin{tabular}{lc}
         \toprule
         Setting & Value \\
         \midrule
-        Sites per side $N$ & $128$ \\
+        Sites per side $N$ & $256$ \\
         Lattice spacing $a\mu$ & $2$ \\
         Time step $\Delta t\mu$ & $0.60$ \\
         Time steps between bubble checks & $4$ \\
-        Potential parameters $\lambda$, $V_0/(\phi_0^2\mu^2)$ & $1.5$, $0.008$ \\
-        Temperature $T/\phi_0^2$ & $1.4$ \\
-        Damping $\gamma/\mu$ & $0.1$ \\
+        Potential parameters $\lambda$, $V_0/(\phi_0^2\mu^2)$ & $1.3$, $0.008$ \\
+        Temperature $T/\phi_0^2$ & $0.5$ \\
+        Damping $\gamma/\mu$ & $0.01$ \\
         Independent runs & $32$ \\
         Maximum run duration $t_{\rm max}\mu$ & $5760$ \\
         \bottomrule

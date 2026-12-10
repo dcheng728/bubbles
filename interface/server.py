@@ -15,7 +15,6 @@ from bubbles.simulation import new_simulation, plant, time, update_bath, update_
 
 SETTINGS = {"temperature", "damping", "lambda_", "seed"}
 ACTIONS = {"/api/reset", "/api/settings", "/api/advance", "/api/plant"}
-LAB_DEFAULTS = {"sites": 256, "temperature": 0.5, "damping": 0.01, "lambda_": 1.3}
 MAX_BATH_PARAMETER = 50
 MAX_TRACE_POINTS = 2048
 
@@ -141,7 +140,7 @@ def read_json(environ):
 
 def make_app():
     lab = {}
-    reset(lab, configured(**LAB_DEFAULTS), noise=True)
+    reset(lab, configured(), noise=True)
     page = Path(__file__).with_name("bubble_lab.html").read_bytes()
 
     def app(environ, start_response):

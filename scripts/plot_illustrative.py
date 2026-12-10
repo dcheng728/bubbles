@@ -85,7 +85,8 @@ def plot_schematic(output):
 
 def plot_pbj(output, lam):
     barrier = np.arccos(-1 / lam**2)
-    x = np.linspace(-2 * np.pi / 3, 8 * np.pi / 3, 1200)
+    edge = max(2 * np.pi / 3, barrier + 0.05 * np.pi)
+    x = np.linspace(-edge, 2 * np.pi + edge, 1200)
     y = -np.cos(x) + 0.5 * lam**2 * np.sin(x) ** 2
 
     fig, ax = plt.subplots(figsize=FIGURE_SIZE, layout="constrained")
@@ -107,14 +108,14 @@ def plot_pbj(output, lam):
 
     ax.scatter([0, 1, 2], [-1, 1, -1], color=[COLORS["true"], COLORS["false"], COLORS["true"]],
                s=46, zorder=4)
-    ax.annotate("true-vacuum basin", xy=(0, -0.35), xytext=(-0.30, 0.10),
+    ax.annotate("true-vacuum basin", xy=(0, 0.23), xytext=(0, 0.70),
                 arrowprops={"arrowstyle": "->", "color": COLORS["true"]},
                 color=COLORS["true_text"], ha="center", fontsize=FONT_SIZES["compact_annotation"])
     ax.text(1, 1.24, "false vacuum", color=COLORS["false_text"], ha="center",
             fontsize=FONT_SIZES["compact_annotation"])
 
-    ax.set(xlim=(-2 / 3, 8 / 3), ylim=(-1.35, 1.65),
-           xlabel=r"Field value $\phi/(\pi\phi_0)$", ylabel=r"Potential $V(\phi)/V_0$",
+    ax.set(xlim=(x[0] / np.pi, x[-1] / np.pi), ylim=(-1.35, 1.65),
+           xlabel=r"Field value $\phi/\phi_0$", ylabel=r"Potential $V(\phi)/V_0$",
            title=rf"PBJ potential ($\lambda={lam:g}$)")
     ax.set_xticks([-0.5, 0, 0.5, 1, 1.5, 2, 2.5],
                   [r"$-\pi/2$", "$0$", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$", r"$5\pi/2$"])
