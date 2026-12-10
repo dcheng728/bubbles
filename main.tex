@@ -251,34 +251,15 @@ Then we can write the Langevin equation (eq.~\eqref{eq:langevin-eq}) as
 \end{equation}
 This discretizes space and leaves time continuous.
 We advance the field and momentum in time using the BAOAB algorithm, which splits each time step into force, field, and damping/noise updates.
-We give the two-dimensional Laplacian and implementation details in Section~\ref{sec:simulation-methods}.
+We give the two-dimensional Laplacian and describe the simulation setup in Section~\ref{sec:simulation-methods}.
 
-\section{Simulation Methods}
+\section{Simulation Setup}
 \label{sec:simulation-methods}
 
-\begin{itemize}
-    \item Evolve the scalar field on a square lattice with thermal fluctuations, using the potential in Eq.~\eqref{eq:bubble-potential} \cite{pirvu2022bubble}.
-    \item A \textbf{true-vacuum basin} is the interval of field values between the two local maxima of the lattice potential adjacent to a true-vacuum minimum.
-    We consider a site to be true-vacuum if it lies within the true-vacuum basin.
-    We define a bubble birth event as when a connected patch of true-vacuum sites first reaches an area greater than twice the critical area, $2A_c=2\pi R_c^2$.
-    We record the patch's centroid as its position and the time it first exceeds this area.
-    \item Measure whether births occur near earlier births more or less often than expected for independent nucleation using $g(r,\tau)$, where $r$ is their separation on the periodic lattice and $\tau$ is their time difference.
-    Estimate $g(r,\tau)$ by
-    \begin{itemize}
-        \item For each bubble, pair it with every bubble born later in the same run.
-        For each pair, measure the distance between their birth positions and the time between their births, then group pairs by distance $r$ and time difference $\tau$.
-        For example, a pair might be 5 units apart and born 2 time units apart, so it contributes to the bin containing $r=5$ and $\tau=2$.
-        \item For each birth, draw $M$ random trial positions from sites outside previously counted patches at the preceding check.
-        Pair each trial position with every earlier birth and group these pairs into the same separation bins as the actual pairs.
-        Divide each bin's random pair count by $M$ to obtain the random-placement reference count.
-        \item Divide the observed pair count for births with eligible trial sites by the random-placement reference count to obtain $g(r,\tau)$.
-        $g=1$ corresponds to independent nucleation.
-    \end{itemize}
-    \item Check the correlation analysis on synthetic independent and clustered birth data.
-\end{itemize}
+We evolve the scalar field on a square lattice with thermal fluctuations.
+We use the simulations to measure bubble births, correlations between births, and the time it takes the system to reach $95\%$ conversion.
+The following paragraphs describe how we set up the simulations and make these measurements.
 
-
-\subsection{Implementation Details}
 
 \paragraph{Lattice and dynamics.}
 We use the potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} in Eq.~\eqref{eq:bubble-potential} as the bare potential on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
@@ -288,11 +269,25 @@ We label sites by $(i,j)$ and approximate the spatial Laplacian by
 \end{equation}
 with periodic indices.
 We integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB\footnote{
-    BAOAB splits each Langevin time step into a half-step force kick (B), a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
+    BAOAB splits each Langevin time step into a half-step force kick (B), where the force is $\nabla^2\phi - V'(\phi)$, a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
 }
 scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
-In the damping and noise step, we multiply the momentum at each site by $e^{-\gamma\Delta t}$ and add an independent Gaussian kick of mean zero and variance $(1-e^{-2\gamma\Delta t})T/a^2$.
-This choice of variance preserves the thermal momentum distribution at temperature $T$.
+At each site, the damping and noise step obeys $\dot{\pi}=-\gamma\pi+\eta$, where the noise has covariance $\langle\eta(t)\eta(t')\rangle=(2\gamma T/a^2)\delta(t-t')$.
+Because the simulation advances in finite time steps, we need an update that correctly represents the continuous damping and noise over each interval.
+This combines the noise during each step into one Gaussian kick, whose variance we calculate below.
+Multiplying by $e^{\gamma t}$ gives $\frac{d}{dt}(e^{\gamma t}\pi)=e^{\gamma t}\eta$.
+Integrating this from $t$ to $t+\Delta t$ gives
+\begin{equation}
+\pi(t+\Delta t)=e^{-\gamma\Delta t}\pi(t)+\eta_{\rm kick},\quad
+\eta_{\rm kick}=\int_t^{t+\Delta t}e^{-\gamma(t+\Delta t-s)}\eta(s)ds.
+\end{equation}
+The kick has mean zero, so its variance is its mean square:
+\begin{equation}
+\begin{aligned}
+\operatorname{Var}(\eta_{\rm kick})&=\int_t^{t+\Delta t}ds\int_t^{t+\Delta t}ds' e^{-\gamma(t+\Delta t-s)}e^{-\gamma(t+\Delta t-s')}\langle\eta(s)\eta(s')\rangle,\\
+&=\frac{2\gamma T}{a^2}\int_0^{\Delta t}e^{-2\gamma(\Delta t-s)}ds=\frac{T}{a^2}(1-e^{-2\gamma\Delta t}).
+\end{aligned}
+\end{equation}
 Table~\ref{tab:run-settings} gives the run settings.
 
 \begin{table}[htbp]
@@ -318,9 +313,33 @@ Table~\ref{tab:run-settings} gives the run settings.
 \end{table}
 
 \paragraph{Initialization and runs.}
-We draw the initial field fluctuations from the Gaussian thermal distribution of the quadratic theory about the false vacuum, using the lattice dispersion.
-These Gaussian distributions follow from the Boltzmann weight $e^{-H_0/T}$, where $H_0$ is the Hamiltonian expanded to quadratic order about the false vacuum.
-We draw the initial momenta independently from their thermal Gaussian distribution.
+At $t=0$, we sample the full field and momentum configuration from the Boltzmann distribution $P\propto e^{-H_0/T}$ of the quadratic lattice Hamiltonian about the uniform false-vacuum state.
+We write the initial field as $\phi_{i,j}=\phi_f+\delta\phi_{i,j}$, where $\delta\phi_{i,j}$ is its fluctuation from that state:
+\begin{equation}
+ \begin{aligned}
+ H_0&=\frac{a^2}{2}\sum_{i,j}\left[\pi_{i,j}^2+
+ \left(\frac{\delta\phi_{i+1,j}-\delta\phi_{i,j}}{a}\right)^2+
+ \left(\frac{\delta\phi_{i,j+1}-\delta\phi_{i,j}}{a}\right)^2+m_f^2\delta\phi_{i,j}^2\right],\\
+ m_f^2&=V''(\phi_f)=\frac{V_0}{\phi_0^2}(\lambda^2-1).
+ \end{aligned}
+\end{equation}
+The gradient terms in $H_0$ correlate field fluctuations at different sites, so we do not draw each site independently.
+Instead, we build the full fluctuation profile by adding Fourier waves.
+For each allowed wave number $q_\alpha=2\pi n_\alpha/L$, where $\alpha=x,y$ and $n_\alpha=-N/2,\ldots,N/2-1$, we draw a Gaussian Fourier coefficient with variance
+\begin{equation}
+\left\langle|\delta\tilde\phi_{\mathbf q}|^2\right\rangle=\frac{T}{L^2(\hat q^2+m_f^2)}.
+\end{equation}
+Here $\hat q^2$ is the squared wave number for the lattice mode:
+\begin{equation}
+\hat q^2=\frac{4}{a^2}\left[\sin^2\left(\frac{q_xa}{2}\right)+\sin^2\left(\frac{q_ya}{2}\right)\right].
+\end{equation}
+Because the real-space field is real, the coefficients at opposite wave numbers satisfy $\delta\tilde\phi_{-\mathbf q}=\delta\tilde\phi_{\mathbf q}^*$.
+We then superpose the modes using the inverse Fourier transform:
+\begin{equation}
+\delta\phi_{i,j}=\sum_{\mathbf q}\delta\tilde\phi_{\mathbf q}e^{ia(q_xi+q_yj)}.
+\end{equation}
+We draw each momentum independently of the field and of the other sites from a mean-zero Gaussian with variance $T/a^2$.
+This is the Gaussian approximation about the false vacuum, not a sample from the full nonlinear PBJ Boltzmann distribution.
 We check for new bubbles every four time steps, at intervals of $2.4/\mu$.
 
 \paragraph{Bubble identification.}
