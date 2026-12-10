@@ -74,6 +74,7 @@ e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}
 and thus is exponentially suppressed by the volume of the region.
 We thus expect spontaneous escape from $\phi_f$ to $\phi_t$ to occur in localized regions.
 
+\paragraph{Why bubbles?}
 Suppose such a transition has taken place within $\mathcal B$, what shape will the region $\mathcal B$ take?
 The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a boundary $\partial\mathcal B$ that interpolates between the two vacua.
 We will assume that the boundary $\partial\mathcal{B}$ is thin compared to the size of the region, so that the wall contribution to the free energy can be treated as a surface term.
@@ -85,15 +86,43 @@ At fixed volume, only the wall area depends on the shape.
 Thus assuming constant free energy cost per unit area $\sigma$, the shape that minimizes the wall contribution to the free energy is a $d$-dimensional ball.
 These are the ``bubbles''.
 
-\paragraph{Bubble growth and dilution}
+\paragraph{Surface tension}
 To estimate the surface tension $\sigma$, we treat the wall as flat, so the field changes only in the perpendicular direction $z$.
 We use a reference potential $V_{\rm deg}$ whose two vacua $\phi_-$ and $\phi_+$ have equal energy, so the flat wall can be static.
+This $V_{\rm deg}$ is simply used to isolate the free energy due to pressure exerted from the difference in the two vacua, and the free energy from the wall being static and flat.
+In practice one can separate a potential with unequal vacua into a degenerate part and a part that accounts for the energy difference between the vacua.
 The wall cost per unit area is the gradient and excess potential energy added up across the wall:
 \begin{equation}
 \sigma=\int_{-\infty}^{\infty}dz\left[
 \frac12\left(\frac{d\phi}{dz}\right)^2
 +V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-)
 \right].
+\end{equation}
+Varying this energy with respect to $\phi(z)$ gives the equation for the static wall profile:
+\begin{equation}
+\frac{d^2\phi}{dz^2}=V'_{\rm deg}(\phi),\qquad
+\phi(-\infty)=\phi_-,\qquad
+\phi(+\infty)=\phi_+.
+\end{equation}
+We multiply the static wall equation by $d\phi/dz$ so that the chain rule lets us write both sides as derivatives with respect to $z$.
+\begin{equation}
+\begin{aligned}
+\frac{d}{dz}\left[\frac12\left(\frac{d\phi}{dz}\right)^2\right]
+&=\frac{d\phi}{dz}\frac{d^2\phi}{dz^2}\\
+&=\frac{d\phi}{dz}V'_{\rm deg}(\phi(z))
+=\frac{d}{dz}V_{\rm deg}(\phi(z)).
+\end{aligned}
+\end{equation}
+We integrate from far to the left of the wall, at $z=-\infty$, to a point $z$ in the wall.
+At the left endpoint, the field approaches $\phi_-$ and its slope tends to zero.
+Evaluating the integrals at the two endpoints gives
+\begin{equation}
+\frac12\left(\frac{d\phi}{dz}\right)^2=V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-).
+\end{equation}
+Thus the gradient and excess potential energies are equal along the wall profile.
+For a monotonic wall profile, changing the integration variable from $z$ to $\phi$ then gives
+\begin{equation}
+\sigma=\int_{\phi_-}^{\phi_+}d\phi\sqrt{2\left[V_{\rm deg}(\phi)-V_{\rm deg}(\phi_-)\right]}.
 \end{equation}
 
 
