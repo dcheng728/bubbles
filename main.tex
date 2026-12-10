@@ -61,16 +61,22 @@ We will let $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ be the potential energy dif
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/V_phi.png}
-    \caption{Enter Caption}
+    \caption{Schematic asymmetric double-well potential showing the metastable false vacuum, the barrier, and the lower-energy true vacuum, with $\epsilon=V(\phi_f)-V(\phi_t)$.}
     \label{fig:potential}
 \end{figure}
-Therefore the scalar may initialize near the metastable false vacuum.
+The configuration of the scalar may be initialized near the metastable false vacuum, then it may remain there for some time due to the energy barrier separating the false and true vacua.
 But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
-Assuming that the energy from the gradient $(\nabla \phi)^2$ is small, a coherent thermal fluctuation to the top of the barrier within a region $\mathcal B$ has a relative Boltzmann weight $e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}$ and thus is exponentially suppressed by the volume of the region.
-So we expect such transitions to occur in localized small patches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
+Assuming that the energy from the gradient $(\nabla \phi)^2$ is small, a coherent thermal fluctuation to the top of the barrier within a region $\mathcal B$ has a relative Boltzmann weight 
+\begin{equation}
+P[\text{region } \mathcal B \text{ reaching the barrier}] \propto
+e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}
+\end{equation}
+and thus is exponentially suppressed by the volume of the region.
+We thus expect spontaneous escape from $\phi_f$ to $\phi_t$ to occur in localized regions.
 
-Suppose such a transition has taken place within $\mathcal B$.
-The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a thin wall along the boundary $\partial\mathcal B$.
+Suppose such a transition has taken place within $\mathcal B$, what shape will the region $\mathcal B$ take?
+The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a boundary $\partial\mathcal B$ that interpolates between the two vacua.
+We will assume that the boundary $\partial\mathcal{B}$ is thin compared to the size of the region, so that the wall contribution to the free energy can be treated as a surface term.
 Relative to uniform false vacuum, converting the interior lowers the free energy by $\epsilon$ per unit volume, while the wall costs $\sigma$ per unit area:
 \begin{equation}
 \Delta F[\mathcal B]=-\epsilon \text{Vol}(\mathcal B)+\sigma \text{Area}(\partial\mathcal B).
