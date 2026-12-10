@@ -362,8 +362,10 @@ We record $t_{95}$ at the first check where at least $95\%$ of sites are convert
 We report the fraction of runs that reach this threshold and record $t_{95}>t_{\rm max}$ for runs that reach the time limit first.
 Bubbles that already exceed the threshold at initialization are ignored.
 
-\paragraph{Birth correlations.}
-To test whether bubble births are correlated, we design an observable based on the pair distribution of birth events.
+\paragraph{Nucleation rate and wall speed.}
+We estimate $\Gamma$ by dividing the number of detected births by the total unconverted area-time across runs.
+We measure the wall speed in separate runs by planting a bubble, tracking its radius as it grows, and fitting the radius against time.
+We use the measured $\Gamma$ and wall speed in the independent nucleation prediction for $t_{95}$.
 
 \section{Results}
 
@@ -371,24 +373,100 @@ We now present the results of our numerical experiments on bubble nucleation and
 We begin by presenting a qualitative description of the bubble birth and growth process observed in our simulations.
 Figure~\ref{fig:bubble-growth} shows how bubbles form, grow, and merge in five simulations.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/bubble-growth.png}
     \caption{Snapshots of the $256\times256$ lattice for the first five completed runs, one seed per row.
-    The columns show approximately $25\%$, $50\%$, $75\%$, and $100\%$ of each run's $t_{95}$.
+    The columns show approximately $20\%$, $40\%$, $60\%$, $80\%$, and $100\%$ of each run's $t_{95}$.
     The last column shows the first check at which at least $95\%$ of the lattice is converted.
     Both true vacua have the same color.}
     \label{fig:bubble-growth}
 \end{figure}
 
+\clearpage
 \subsection{Critical radius and wall speed}
-The noiseless radius scan gives $R_c=\textit{[report measured value]}$.
-Of the eight planted-bubble runs, $\textit{[report number]}$ provide accepted wall-speed fits, with mean speed $r_*=\textit{[report measured value]}$.
+With noise turned off, the bubble planted at $19/\mu$ grows briefly before collapsing, while the one planted at $20/\mu$ continues growing through the end of the scan (Fig.~\ref{fig:bubble-calibration}).
+This gives $R_c=20/\mu$ and a detection radius of $R_0=\sqrt{2}R_c\simeq28.3/\mu$.
+None of the eight planted bubbles with noise reached the intended upper fit radius of $0.3L$.
 
+All eight trials span the shorter interval from $2R_c$ to $3R_c$, so we use their recorded radii in that interval for an exploratory estimate.
+We fit a straight line to the equivalent radius as a function of time for each trial and discard one slope that exceeds one in units with $c=1$.
+The remaining seven slopes range from $0.77$ to $0.99$ and average $0.89$.
+This measures growth over the observed interval, where the bubble may still be accelerating.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/bubble-calibration.png}
+    \caption{Equivalent bubble radius $R=\sqrt{A/\pi}$ versus time.
+    In the left panel, we vary the initial radius with noise turned off to find $R_c$.
+    The bubble planted at $19/\mu$ collapses, and the one at $20/\mu$ grows.
+    In the right panel, we plant a bubble of radius $1.5R_c$ in each of eight runs with thermal noise.
+    We estimate the wall speed used in the completion model from the slopes within the shaded band, $40/\mu\le R\le60/\mu$.}
+    \label{fig:bubble-calibration}
+\end{figure}
+
+\clearpage
 \subsection{Completion time}
-By the maximum duration $t_{\rm max}$, $\textit{[report number]}$ of the $32$ runs reach $95\%$ conversion; report the remaining runs as censored at $t_{\rm max}$.
-Using the measured rate $\Gamma=\textit{[report measured value]}$ and wall speed, the independent-nucleation model predicts $t_{95}=\textit{[report value]}$.
-Compare this prediction with the measured completion-time distribution.
+All $32$ runs reached $95\%$ conversion, with completion times between $196.8/\mu$ and $376.8/\mu$ and a median of $264/\mu$ (Fig.~\ref{fig:completion-times}).
+We detected $206$ births over a total unconverted area integrated over time of $9.84\times10^8/\mu^3$, giving $\Gamma=2.09\times10^{-7}\mu^3$.
+The mean initial unconverted fraction was $f_0=0.919$.
+Using these values and the exploratory speed estimate, the independent model gives $t_{95}\simeq224/\mu$, about $15\%$ earlier than the simulated median.
+Only eight runs had reached completion by that time.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/completion.png}
+    \caption{Fraction of the $32$ simulations that have reached $95\%$ conversion by time $t$.
+    The dotted line marks the simulated median and the dashed line shows the independent model using the exploratory wall speed.}
+    \label{fig:completion-times}
+\end{figure}
+
+Using the smallest and largest retained wall speeds gives predictions from $211/\mu$ to $245/\mu$, both earlier than the simulated median.
+The comparison is limited by the short interval over which we measure wall growth and by the model's assumptions of constant nucleation rate and constant wall speed.
+
+\begin{table}[H]
+    \centering
+    \caption{Times to reach three conversion thresholds in units of $1/\mu$.
+    The simulation column gives the median first crossing time and its $95\%$ confidence interval in brackets, using the 2.5th and 97.5th percentiles from $10{,}000$ bootstrap resamples of the $32$ runs.
+    The independent model uses the wall speed from the shorter fit interval.}
+    \label{tab:conversion-times}
+    \begin{tabular}{lrr}
+        \toprule
+        Conversion & Simulation & Independent model \\
+        \midrule
+        $50\%$ & $121.2\ [117.6,124.8]$ & $120.5$ \\
+        $90\%$ & $190.8\ [187.2,200.4]$ & $202.0$ \\
+        $\mathbf{95\%}$ & $\mathbf{264.0}\ [234.0,292.8]$ & $\mathbf{224.1}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Conversion over time}
+Figure~\ref{fig:conversion-history} compares the history of each simulation with the converted fraction $1-f(t)$ from the independent model.
+The model and the simulations reach $50\%$ conversion at nearly the same time (Table~\ref{tab:conversion-times}).
+The model overestimates the time to reach $90\%$ conversion and underestimates the time to reach $95\%$ conversion.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/conversion-history.png}
+    \caption{Converted fraction in all $32$ simulations and in the independent model.
+    Each simulation trace ends at its first check at or above $95\%$ conversion.
+    The model curve uses the same rate and wall speed as the completion time prediction.}
+    \label{fig:conversion-history}
+\end{figure}
+
+Watching the field evolve in the simulation interface, we observed that narrow strips of field near the false vacuum sometimes persisted after growing bubbles met.
+The late snapshots in Fig.~\ref{fig:bubble-growth} show similar narrow boundaries.
+If these strips take time to convert, they could explain part of the slower approach to $95\%$ conversion in the simulations.
+In the independent model, bubbles grow through one another at a prescribed speed and a site counts as converted as soon as a bubble reaches it, so the model has no mechanism for these boundaries to persist.
+
+\section{Conclusion}
+We used two-dimensional lattice simulations to test how well an independent nucleation model predicts the completion time of a phase transition.
+The model gave nearly the same time to reach $50\%$ conversion as the simulated median, but predicted $95\%$ conversion at $224/\mu$, about $15\%$ earlier than the simulated median of $264/\mu$.
+Across the range of retained wall speeds, the predicted completion time stayed below the simulated median.
+Persistent boundaries between bubbles are one possible explanation for the late slowdown, and this is primarily an interaction effect that the independent model does not capture.
+Measuring how long those boundaries persist and tracking wall speeds over a wider range of bubble sizes would help distinguish their effects on completion time.
 
 \section*{AI Statement}
 I used OpenAI's GPT-6 through Codex to explore the project, work through derivations, revise the manuscript, and help write and check the simulation, analysis, and plotting code.
