@@ -154,13 +154,14 @@ To describe how thermal fluctuation produce critical bubbles and how those bubbl
 
 
 \section{Dynamics}
-
-We use the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$.
+We now turn to the dynamics of the scalar field in the presence of a thermal bath.
+We will adopt the scalar potential of Pîrvu, Braden, and Johnson~\cite{pirvu2022bubble} with $\lambda=1.5$:
 \begin{equation}
 \label{eq:bubble-potential}
 V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
 \end{equation}
-For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
+Here $\phi_0$ is some characteristic field scale.
+The false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.75\linewidth]{figures/bubble-potential.png}
@@ -168,43 +169,34 @@ For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the tr
     \label{fig:bubble-potential}
 \end{figure}
 
-\subsection{Dynamics of the scalar}
-The scalar field that we wrote down previously interacting with a heat bath of plasma, consisting of quarks, gluons, photons, neutrinos, or even other particles we haven't found yet.
-It is thus part of an open subsystem of a larger closed system, consisting of the plasma:
+\subsection{Langevin Dynamics}
+The scalar field that we wrote down previously interacts with a heat bath of plasma consisting of quarks, gluons, photons, neutrinos, and perhaps unknown particles like dark matter.
+The Hamiltonian of the combined system is
 \begin{equation}
-H_{tot} = H_{\phi} + H_{plasma} + H_{int}.
+H_{\rm tot} = H_{\phi} + H_{\rm plasma} + H_{\rm int},
 \end{equation}
+where $H_{\rm int}$ describes the interaction between the field and the plasma.
 Hamilton's equations then give
 \begin{equation}
-\dot\pi = \nabla^2\phi-V'_{bare}(\phi)-\frac{\delta H_{int}}{\delta\phi},
+\dot\pi = \nabla^2\phi-V'_{\rm bare}(\phi)-\frac{\delta H_{\rm int}}{\delta\phi},
 \end{equation}
-where the last term contains interactions between the plasma and the scalar.
-In the absence of a precise knowledge of the interactions between the scalar and the plasms $\frac{\delta H_{int}}{\delta \phi}$, we can postulate that the plasma can kick the scalar field around, in random directions, and can cause it to lose energy. 
-In the Langevin dynamics formalism \cite{Borrill:1996uq}, these effects can be modeled with an effective random kick $\xi$ and dissipation $\gamma\pi$ in the equation of motion:
+where $V_{\rm bare}$ is the scalar potential in $H_\phi$.
+
+We do not know the precise form of $H_{\rm int}$, but we can imagine that the plasma kicks the scalar field at random and causes it to lose energy.
+We represent these effects with a random force $\xi$ and a damping term $-\gamma\pi$ in the Langevin equation~\cite{Borrill:1996uq}
 \begin{equation}
-\dot\pi = \nabla^2\phi-V'-\gamma\pi+\xi,\quad
-\pi=\dot\phi
+\dot\pi = \nabla^2\phi-V'_{\rm bare}(\phi)-\gamma\pi+\xi,\quad
+\pi=\dot\phi.
 \label{eq:langevin-eq}
 \end{equation}
-
-\subsection{Langevin Dynamics}
-We now provide some background on Langevin dynamics.
-
-The Langevin equation models the scalar field's interaction with the plasma through two additional terms in the equation for $\dot\pi$: a damping force $-\gamma\pi$ and a fluctuating force $\xi$.
-
-
-The damping force describes the dissipation of the scalar's energy into the plasma.
-The fluctuation $\xi$ term is a Gaussian random noise, which accounts for how the scalar field may be kicked by the plasma particles in random directions, due to thermal fluctuations.
-We assume the noise is uncorrelated at distinct positions or times.
+We take $\xi$ to be Gaussian noise with zero mean, uncorrelated at distinct positions or times.
+Its mean and covariance are
 \begin{equation}
 \langle\xi(x,t)\rangle=0,\qquad
 \langle\xi(x,t)\xi(x',t')\rangle
 =2\gamma T\,\delta^d(x-x')\delta(t-t').
 \end{equation}
-The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that the Gibbs distribution at temperature $T$ is stationary~\cite[Sec.~2]{leimkuhler2013rational}.
-
-Thermal fluctuations can therefore carry the field across the free-energy barrier between the false and true vacuum.
-The noise strength depends on the temperature and damping coefficient, while the free-energy barrier will control how rare these events are.
+The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that damping and noise together preserve the thermal equilibrium distribution $P\propto e^{-H_\phi/T}$~\cite[Sec.~2]{leimkuhler2013rational}.
 
 \subsection{Completion Time}
 We now consider the time required for the transition to complete, assuming new bubbles spawn as an independent Poisson process with constant rate $\Gamma$ per unit unconverted volume of per unit time.
