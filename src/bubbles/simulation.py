@@ -14,19 +14,26 @@ def new_simulation(config, *, seed=None, thermal_initial=True, noise=True):
         field, momentum = thermal_state(config, rng)
     else:
         field, momentum = np.full(shape, FALSE_VACUUM), np.zeros(shape)
-    damping = config["damping"] * config["dt"]
-    noise_scale = np.sqrt(-np.expm1(-2 * damping) * config["temperature"]) / config["spacing"]
     sim = {
         "config": config, "field": field, "momentum": momentum, "force": np.empty_like(field),
-        "seed": seed, "rng": rng, "step": 0, "decay": np.exp(-damping),
-        "noise_scale": noise_scale if noise else 0.0,
+        "seed": seed, "rng": rng, "step": 0,
     }
+    update_bath(sim, noise=noise)
     update_force(sim)
     return sim
 
 
 def time(sim):
     return sim["step"] * sim["config"]["dt"]
+
+
+def update_bath(sim, *, noise):
+    """Use the current temperature and damping for subsequent steps."""
+    config = sim["config"]
+    damping = config["damping"] * config["dt"]
+    sim["decay"] = np.exp(-damping)
+    noise_scale = np.sqrt(-np.expm1(-2 * damping) * config["temperature"]) / config["spacing"]
+    sim["noise_scale"] = noise_scale if noise else 0.0
 
 
 def update_force(sim):

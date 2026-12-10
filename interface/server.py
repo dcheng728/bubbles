@@ -9,20 +9,53 @@ import numpy as np
 
 from bubbles.calibration import advance_growth_trial, start_growth_trial
 from bubbles.config import DEFAULT, box_length, configured
-from bubbles.measurements import advance_and_measure, finished, new_measurements
+from bubbles.measurements import advance_and_measure, new_measurements, observe
 from bubbles.model import converted_sites, potential
-from bubbles.simulation import new_simulation, plant, time
+from bubbles.simulation import new_simulation, plant, time, update_bath, update_force
 
 SETTINGS = {"temperature", "damping", "lambda_", "seed"}
-ACTIONS = {"/api/reset", "/api/advance", "/api/plant", "/api/apply-radius"}
+ACTIONS = {"/api/reset", "/api/settings", "/api/advance", "/api/plant"}
+LAB_DEFAULTS = {"sites": 256, "temperature": 0.5, "damping": 0.01, "lambda_": 1.3}
+MAX_BATH_PARAMETER = 50
+MAX_TRACE_POINTS = 2048
 
 
 def reset(lab, config, *, noise):
     if lab and config != lab["sim"]["config"]:
-        lab.update(critical_radius=None, tried={})
+        lab["tried"] = {}
     sim = new_simulation(config, thermal_initial=noise, noise=noise)
-    lab.update(sim=sim, noise=noise, growth=None,
-               measurements=new_measurements(sim, lab.get("critical_radius")))
+    lab.update(sim=sim, noise=noise, growth=None, measurements=new_measurements(sim))
+
+
+def checked_settings(settings):
+    config = configured(**settings)
+    if max(config["temperature"], config["damping"]) > MAX_BATH_PARAMETER:
+        raise ValueError(f"Temperature and damping must be at most {MAX_BATH_PARAMETER}.")
+    if config["seed"] > 2**53 - 1:
+        raise ValueError("The seed is too large for the lab.")
+    return config
+
+
+def update_run_settings(lab, settings):
+    if settings.keys() - SETTINGS:
+        raise ValueError("Unrecognized lab setting.")
+    sim = lab["sim"]
+    old = sim["config"]
+    config = checked_settings(old | settings)
+    changed = {key for key in settings if old[key] != config[key]}
+    sim["config"] = config
+    if "seed" in changed:
+        sim.update(seed=config["seed"], rng=np.random.default_rng(config["seed"]))
+    if changed & {"temperature", "damping"}:
+        update_bath(sim, noise=lab["noise"])
+    if "lambda_" in changed:
+        update_force(sim)
+    if changed & {"damping", "lambda_"}:
+        lab["tried"] = {}
+        if lab["growth"] is not None:
+            lab.update(growth=None, measurements=new_measurements(sim))
+        elif "lambda_" in changed:
+            observe(sim, lab["measurements"])
 
 
 def snapshot(lab):
@@ -33,12 +66,10 @@ def snapshot(lab):
         "config": sim["config"], "noise": lab["noise"], "step": sim["step"], "time": time(sim),
         "field": sim["field"].round(4).ravel().tolist(),
         "trace": obs["trace"] if obs is not None else [],
-        "births": obs["births"] if obs is not None else [],
         "converted": (obs["trace"][-1][1] if obs is not None else
                       float(converted_sites(sim["config"], sim["field"]).mean())),
-        "critical_radius": lab.get("critical_radius"),
         "t_completion": obs["t_completion"] if obs is not None else None,
-        "finished": trial["grows"] is not None if trial is not None else finished(sim, obs),
+        "finished": trial is not None and trial["grows"] is not None,
         "trial": trial, "tried": sorted(lab.get("tried", {}).items()),
     }
 
@@ -71,16 +102,21 @@ def apply_action(lab, path, data):
         noise = data.get("noise", True)
         if type(noise) is not bool:
             raise ValueError("Noise must be on or off.")
-        config = configured(**{key: data[key] for key in SETTINGS if key in data})
-        if config["seed"] > 2**53 - 1 or max(config["temperature"], config["damping"]) > 10:
-            raise ValueError("The settings exceed the lab limits.")
+        settings = {key: data[key] for key in SETTINGS if key in data}
+        config = checked_settings(sim["config"] | settings)
         reset(lab, config, noise=noise)
+    elif path == "/api/settings":
+        update_run_settings(lab, data)
     elif path == "/api/advance":
         steps = data.get("steps")
         if type(steps) is not int or not 1 <= steps <= 64:
             raise ValueError("Advance must request 1 to 64 steps.")
         if growth is None:
-            advance_and_measure(sim, lab["measurements"], steps)
+            obs = lab["measurements"]
+            advance_and_measure(sim, obs, steps, respect_run_limits=False)
+            trace = obs["trace"]
+            if len(trace) > MAX_TRACE_POINTS:
+                trace[:] = trace[:-1:2] + trace[-1:]
         else:
             advance_growth_trial(growth, steps)
             result = growth["result"]
@@ -88,11 +124,6 @@ def apply_action(lab, path, data):
                 lab.setdefault("tried", {})[result["radius"]] = result["grows"]
     elif path == "/api/plant":
         plant_in_lab(lab, data)
-    elif path == "/api/apply-radius":
-        if growth is None or not growth["result"]["grows"]:
-            raise ValueError("Finish a growing trial before using its radius.")
-        lab["critical_radius"] = growth["result"]["radius"]
-        reset(lab, sim["config"], noise=True)
     return snapshot(lab)
 
 
@@ -110,7 +141,7 @@ def read_json(environ):
 
 def make_app():
     lab = {}
-    reset(lab, DEFAULT, noise=True)
+    reset(lab, configured(**LAB_DEFAULTS), noise=True)
     page = Path(__file__).with_name("bubble_lab.html").read_bytes()
 
     def app(environ, start_response):

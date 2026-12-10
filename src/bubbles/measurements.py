@@ -148,11 +148,11 @@ def finished(sim, obs):
     return obs["t_completion"] is not None or sim["step"] >= sim["config"]["max_steps"]
 
 
-def advance_and_measure(sim, obs, steps):
+def advance_and_measure(sim, obs, steps, *, respect_run_limits=True):
     """Advance up to the requested step budget, observing on the paper's schedule."""
     c = sim["config"]
-    remaining = min(steps, c["max_steps"] - sim["step"])
-    while remaining > 0 and not finished(sim, obs):
+    remaining = min(steps, c["max_steps"] - sim["step"]) if respect_run_limits else steps
+    while remaining > 0 and (not respect_run_limits or not finished(sim, obs)):
         to_check = c["check_steps"] - sim["step"] % c["check_steps"]
         chunk = min(to_check, remaining)
         advance(sim, chunk)

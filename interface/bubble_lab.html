@@ -30,8 +30,9 @@ header p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
 .field { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #0d3a4a; touch-action: none; cursor: crosshair; }
 .field canvas { width: 100%; height: 100%; display: block; }
 .hint { position: absolute; left: 10px; bottom: 10px; font: 500 0.75rem var(--mono); color: #f4f6f7; background: rgba(13,30,38,0.55); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
-.legend { display: flex; align-items: center; gap: 10px; margin-top: 8px; font: 0.78rem var(--mono); color: var(--muted); max-width: 640px; }
-.legend .bar { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #b06fce, #185577 50%, #f19d4d); }
+.legend { margin-top: 8px; font: 0.78rem var(--mono); color: var(--muted); max-width: 640px; }
+.legend .bar { height: 8px; margin-bottom: 4px; border-radius: 4px; }
+.legend .labels { display: flex; justify-content: space-between; gap: 8px; }
 .rack { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 button { font: 500 0.88rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
@@ -59,12 +60,12 @@ input[type=range] { width: 100%; accent-color: var(--cool); }
 .muted { color: var(--muted); }
 </style>
 <style>
-.ctl input, .ctl select { max-width: 8.5rem; box-sizing: border-box; }
+.ctl input:not([type="range"]), .ctl select { max-width: 8.5rem; box-sizing: border-box; }
 .ctl label { align-items: center; gap: 8px; }
 button:disabled { cursor: default; opacity: 0.55; }
 #trialHelp, #trialHistory, #error { font-size: 0.8rem; margin: 0; }
 .field canvas { image-rendering: pixelated; }
-.legend { justify-content: center; }
+.ctl p { margin: 0; }
 </style>
 </head>
 <body>
@@ -75,16 +76,22 @@ button:disabled { cursor: default; opacity: 0.55; }
   </header>
   <div class="bench">
     <div>
-      <div class="field"><canvas id="view" aria-label="Scalar field on a periodic lattice"></canvas></div>
-      <div class="legend"><span>True, φ = 0</span><span class="bar"></span><span>True, φ = 2π</span></div>
-      <p class="legend">Blue marks the false vacuum at φ = π.</p>
+      <div class="field">
+        <canvas id="view" aria-label="Continuous scalar field on a periodic lattice"></canvas>
+        <span class="hint">Click to plant a bubble</span>
+      </div>
+      <div class="legend">
+        <div class="bar" id="fieldLegend"></div>
+        <div class="labels"><span>True, φ = 0</span><span>False, φ = π</span><span>True, φ = 2π</span></div>
+      </div>
       <div class="potwrap">
         <h2 class="eyebrow">PBJ potential V(φ), from 0 to 2π</h2>
         <canvas class="pot" id="potential" aria-label="Bare PBJ potential"></canvas>
       </div>
       <div class="potwrap">
-        <h2 class="eyebrow">Converted fraction over time</h2>
-        <canvas class="trace" id="trace" aria-label="Converted fraction versus simulated time"></canvas>
+        <h2 class="eyebrow">Live field histogram</h2>
+        <canvas class="pot" id="histogram" aria-label="Fraction of lattice sites in each field value bin"></canvas>
+        <small class="muted">Fraction of sites per field value bin</small>
       </div>
     </div>
     <aside class="rack">
@@ -93,33 +100,41 @@ button:disabled { cursor: default; opacity: 0.55; }
         <button id="advance">Advance one check</button>
         <button id="reset">Restart</button>
       </div>
+      <div class="ctl">
+        <label for="speed">Playback speed <output id="speedValue">1×</output></label>
+        <input id="speed" type="range" min="1" max="8" step="1" value="1">
+      </div>
       <form id="settings" class="ctl">
-        <label>Temperature T/φ₀² <input name="temperature" type="number" min="0" max="10" step="0.01" required></label>
-        <label>Damping γ/μ <input name="damping" type="number" min="0" max="10" step="0.01" required></label>
-        <label>Potential shape λ <input name="lambda_" type="number" min="1.01" step="0.01" required></label>
+        <label>Temperature T/φ₀² <input name="temperature" type="number" min="0" max="50" step="0.01" required></label>
+        <label>Damping γ/μ <input name="damping" type="number" min="0" max="50" step="0.001" required></label>
+        <label>Potential shape λ <input name="lambda_" type="number" min="1.001" step="0.001" required></label>
         <label>Random seed <input name="seed" type="number" min="0" step="1" required></label>
-        <div class="row"><button type="submit">Apply run settings</button><button id="defaults" type="button">Paper defaults</button></div>
+        <small>Edits apply to the current run. A new seed changes future random kicks.</small>
+        <p id="settingsError" role="status" class="muted"></p>
+        <div class="row"><button id="defaults" type="button">Paper parameters</button></div>
       </form>
       <div class="ctl">
         <label for="noise">Thermal noise <input id="noise" type="checkbox" checked></label>
-        <label for="brush">Planted radius × μ <input id="brush" type="number" min="1" value="24" step="1"></label>
+        <label for="brush">Planted radius × μ <output id="brushValue">24</output></label>
+        <input id="brush" type="range" min="1" max="127" step="1" value="24">
         <label for="vacuum">Plant true vacuum <select id="vacuum"><option value="0">φ = 0</option><option value="1">φ = 2π</option></select></label>
         <div class="row"><button type="button" id="plant">Plant at center</button></div>
       </div>
       <dl class="readouts">
+        <dt>Grid</dt><dd id="gridSize">–</dd>
         <dt>Simulated time tμ</dt><dd id="time">–</dd>
         <dt>Converted area</dt><dd id="converted">–</dd>
-        <dt>Detected births</dt><dd id="births">–</dd>
         <dt>Completion time t₉₅μ</dt><dd id="completion">–</dd>
       </dl>
+      <section class="ctl">
+        <h2 class="eyebrow">Converted fraction over time</h2>
+        <canvas class="trace" id="trace" aria-label="Converted fraction versus simulated time"></canvas>
+      </section>
       <section class="ctl">
         <h2 class="eyebrow">Critical radius</h2>
         <p id="trialHelp" class="muted"></p>
         <output id="trialStatus" aria-live="polite"></output>
         <p id="trialHistory" class="muted"></p>
-        <h3 class="eyebrow">Planted area × μ² vs. time tμ</h3>
-        <canvas class="trace" id="growth" aria-label="True-vacuum area over time for the selected radius"></canvas>
-        <div class="row"><button id="applyRadius" disabled>Use this radius for detection</button></div>
       </section>
       <p id="error" role="alert" class="muted"></p>
     </aside>
@@ -132,26 +147,38 @@ const el = id => document.getElementById(id);
 const form = el("settings");
 const canvas = el("view");
 const field = canvas.getContext("2d", { alpha: false });
+// Ordered from the false vacuum to either neighboring true vacuum.
+const fieldColors = [[24, 85, 119], [235, 232, 225], [226, 128, 42]];
+const legendColors = [2, 1, 0, 1, 2].map(i => "rgb(" + fieldColors[i].join(", ") + ")");
+el("fieldLegend").style.background = "linear-gradient(to right, " + legendColors.join(", ") + ")";
+const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const runSettings = ["temperature", "damping", "lambda_", "seed"];
 let state, defaults, potential;
+let settingsTimer;
 let playing = false;
 let pending = Promise.resolve();
 let busy = 0;
 
 async function api(path, data) {
-  const response = await fetch("/api/" + path, data === undefined ? {} : {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-  });
+  let response;
+  try {
+    response = await fetch("/api/" + path, data === undefined ? {} : {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+    });
+  } catch {
+    throw new Error("Lab server unreachable. Start it and reload this page.");
+  }
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error);
   return payload;
 }
 
 function forms(config) {
-  for (const key of ["temperature", "damping", "lambda_", "seed"]) form.elements[key].value = config[key];
+  for (const key of runSettings) form.elements[key].value = config[key];
   el("brush").max = config.sites * config.spacing / 2 - 1;
 }
 
-function fillPlot(target, series, { maxX, maxY, guides = [], tickValues = null } = {}) {
+function fillPlot(target, series, { minX = 0, maxX, maxY, tickValues = null, binWidth = 0 } = {}) {
   const width = Math.max(180, target.clientWidth);
   const height = Math.max(100, target.clientHeight);
   const scale = devicePixelRatio || 1;
@@ -168,18 +195,21 @@ function fillPlot(target, series, { maxX, maxY, guides = [], tickValues = null }
   const ymax = maxY ?? Math.max(...ys);
   const ymin = maxY === undefined ? Math.min(0, ...ys) : 0;
   const xmax = maxX ?? Math.max(0.1, series[series.length - 1][0]);
-  const x = t => x0 + w * t / xmax;
+  const x = t => x0 + w * (t - minX) / (xmax - minX);
   const y = z => y0 + h * (ymax - z) / (ymax - ymin || 1);
-  context.setLineDash([4, 4]);
-  for (const g of guides) {
-    context.beginPath(); context.moveTo(x(g), y0); context.lineTo(x(g), y0 + h); context.stroke();
+  if (binWidth) {
+    const barWidth = w * binWidth / (xmax - minX);
+    for (const [left, fraction, color] of series) {
+      context.fillStyle = color;
+      context.fillRect(x(left), y(fraction), barWidth, y(0) - y(fraction));
+    }
+  } else {
+    context.strokeStyle = styles.getPropertyValue("--cool");
+    context.lineWidth = 2;
+    context.beginPath();
+    series.forEach(([t, z], i) => i === 0 ? context.moveTo(x(t), y(z)) : context.lineTo(x(t), y(z)));
+    context.stroke();
   }
-  context.setLineDash([]);
-  context.strokeStyle = styles.getPropertyValue("--cool");
-  context.lineWidth = 2;
-  context.beginPath();
-  series.forEach(([t, z], i) => i === 0 ? context.moveTo(x(t), y(z)) : context.lineTo(x(t), y(z)));
-  context.stroke();
   context.fillStyle = styles.getPropertyValue("--muted");
   context.font = "11px system-ui";
   context.textAlign = "right";
@@ -190,18 +220,49 @@ function fillPlot(target, series, { maxX, maxY, guides = [], tickValues = null }
     context.fillText(label, x(t), y0 + h + 16);
 }
 
+function writeFieldColor(phi, rgb, index) {
+  const period = 2 * Math.PI;
+  const offset = phi - Math.PI;
+  const distanceFromFalse = Math.abs(offset - period * Math.round(offset / period));
+  const level = 2 * distanceFromFalse / Math.PI;
+  const band = level < 1 ? 0 : 1;
+  const blend = level - band;
+  const start = fieldColors[band], end = fieldColors[band + 1];
+  for (let c = 0; c < 3; c++) rgb[index + c] = start[c] + blend * (end[c] - start[c]);
+}
+
+function drawHistogram(values) {
+  let low = -Math.PI, high = 3 * Math.PI;
+  for (const value of values) {
+    low = Math.min(low, value);
+    high = Math.max(high, value);
+  }
+  const lo = Math.floor(low / Math.PI), hi = Math.ceil(high / Math.PI);
+  const minX = lo * Math.PI, maxX = hi * Math.PI;
+  const bins = new Uint32Array(64);
+  const binWidth = (maxX - minX) / bins.length;
+  for (const value of values) {
+    const bin = Math.min(bins.length - 1, Math.floor((value - minX) / binWidth));
+    bins[bin]++;
+  }
+  const ticks = [lo, 0, 1, 2, hi].map(k =>
+    [k * Math.PI, k === 0 ? "0" : k === 1 ? "π" : k === -1 ? "−π" : k + "π"]);
+  const rgb = new Uint8ClampedArray(3);
+  const series = Array.from(bins, (count, i) => {
+    const left = minX + i * binWidth;
+    writeFieldColor(left + binWidth / 2, rgb, 0);
+    return [left, count / values.length, "rgb(" + rgb.join(", ") + ")"];
+  });
+  fillPlot(el("histogram"), series, { minX, maxX, binWidth, tickValues: ticks });
+}
+
 function render() {
   if (!state) return;
   const n = state.config.sites;
   if (canvas.width !== n || canvas.height !== n) canvas.width = canvas.height = n;
   const pixels = field.createImageData(n, n);
-  const colors = [[176, 111, 206], [24, 85, 119], [241, 157, 77]];
   for (let i = 0; i < state.field.length; i++) {
-    const z = ((state.field[i] + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    // Keep the two true wells on opposite sides of the false vacuum in the visible range.
-    const branch = state.field[i] <= Math.PI ? 0 : 2;
-    const w = 1 - Math.abs(z) / Math.PI;
-    for (let c = 0; c < 3; c++) pixels.data[4 * i + c] = colors[1][c] * (1 - w) + colors[branch][c] * w;
+    writeFieldColor(state.field[i], pixels.data, 4 * i);
     pixels.data[4 * i + 3] = 255;
   }
   field.putImageData(pixels, 0, 0);
@@ -209,16 +270,16 @@ function render() {
   el("play").textContent = playing ? "Pause" : "Run";
   el("play").disabled = el("advance").disabled = state.finished;
   el("noise").checked = state.noise;
+  el("brushValue").value = el("brush").value;
+  el("gridSize").textContent = n + " × " + n;
   el("time").textContent = state.time.toFixed(1);
   el("converted").textContent = (100 * state.converted).toFixed(1) + "%";
-  el("births").textContent = state.trial ? "–" :
-    state.critical_radius === null ? "Set R₍c₎ first" : state.births.length;
-  el("completion").textContent = state.trial ? "–" : state.t_completion === null ?
-    (state.finished ? "> " + state.time.toFixed(1) : "–") : state.t_completion.toFixed(1);
+  el("completion").textContent = state.t_completion === null ? "–" : state.t_completion.toFixed(1);
   fillPlot(el("trace"), state.trace, { maxY: 1 });
   if (potential) fillPlot(el("potential"), potential, {
     tickValues: [[0, "0"], [Math.PI, "π"], [2 * Math.PI, "2π"]]
   });
+  drawHistogram(state.field);
   showTrial();
 }
 
@@ -230,16 +291,10 @@ function showTrial() {
     "Choose a radius, plant one bubble, and press Run. Try smaller and larger circles to bracket R₍c₎.";
   el("trialStatus").textContent = !trial ? "" : trial.grows === null ?
     "Trial radius: " + trial.radius + "/μ. Growth checked at tμ = " + c.growth_end_time + "." :
-    trial.radius + "/μ: " + (trial.grows ? "grew" : "did not pass the growth test") +
-    ". Compare the final area with the areas at tμ = 0 and " + c.growth_check_time + ".";
+    trial.radius + "/μ: " + (trial.grows ? "grew" : "did not pass the growth test") + ".";
   el("trialHistory").textContent = state.tried.length ?
     "Tried: " + state.tried.map(([radius, grows]) => radius + "/μ " +
       (grows ? "grew" : "did not pass")).join(", ") : "";
-  el("applyRadius").disabled = trial?.grows !== true;
-  if (!trial) { fillPlot(el("growth"), []); return; }
-  fillPlot(el("growth"), trial.times.map((t, i) => [t, trial.areas[i]]), {
-    maxX: c.growth_end_time, guides: [c.growth_check_time]
-  });
 }
 
 function action(job) {
@@ -254,10 +309,31 @@ function action(job) {
 
 async function reset(config, noise = state.noise) {
   playing = false;
-  const settings = Object.fromEntries(["temperature", "damping", "lambda_", "seed"].map(k => [k, config[k]]));
+  const settings = Object.fromEntries(runSettings.map(k => [k, config[k]]));
   state = await api("reset", { ...settings, noise });
   forms(state.config);
+  el("settingsError").textContent = "";
   potential = await api("potential");
+}
+
+function applySettings() {
+  clearTimeout(settingsTimer);
+  if (!state) return;
+  const inputs = runSettings.map(key => form.elements[key]);
+  const invalid = inputs.find(input => !input.validity.valid);
+  const valid = inputs.filter(input => input.validity.valid)
+    .map(input => [input.name, input.valueAsNumber]);
+  action(async () => {
+    el("settingsError").textContent = invalid?.validationMessage ?? "";
+    const changes = Object.fromEntries(valid.filter(([key, value]) => state.config[key] !== value));
+    if (!Object.keys(changes).length) return;
+    try {
+      state = await api("settings", changes);
+      if ("lambda_" in changes) potential = await api("potential");
+    } catch (error) {
+      el("settingsError").textContent = error.message;
+    }
+  });
 }
 
 async function plant(position = {}) {
@@ -272,15 +348,33 @@ el("advance").onclick = () => action(async () => {
   playing = false;
   state = await api("advance", { steps: state.config.check_steps });
 });
-el("reset").onclick = () => action(() => reset(state.config));
-el("defaults").onclick = () => action(() => reset(defaults, true));
+el("reset").onclick = () => {
+  applySettings();
+  action(async () => {
+    const replay = playing;
+    await reset(state.config);
+    playing = state.noise && replay;
+  });
+};
+el("defaults").onclick = () => {
+  forms(defaults);
+  applySettings();
+};
+el("speed").oninput = () => { el("speedValue").value = el("speed").value + "×"; };
+el("brush").oninput = () => { el("brushValue").value = el("brush").value; };
 el("noise").onchange = ({ target }) => {
   const noise = target.checked;
+  applySettings();
   action(() => reset(state.config, noise));
 };
+form.oninput = () => {
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(applySettings, 180);
+};
+form.onchange = applySettings;
 form.onsubmit = event => {
   event.preventDefault();
-  action(() => reset(Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, Number(v)]))));
+  applySettings();
 };
 el("plant").onclick = () => action(() => plant());
 canvas.onpointerdown = event => {
@@ -289,15 +383,10 @@ canvas.onpointerdown = event => {
                      y: (event.clientY - bounds.top) / bounds.height };
   action(() => plant(position));
 };
-el("applyRadius").onclick = () => action(async () => {
-  playing = false;
-  state = await api("apply-radius", {});
-  el("brush").value = state.critical_radius;
-});
 window.addEventListener("resize", render);
 setInterval(() => {
   if (playing && !busy) action(async () => {
-    const steps = state.trial ? 2 * state.config.check_steps : 32;
+    const steps = state.config.check_steps * Number(el("speed").value);
     state = await api("advance", { steps });
   });
 }, 100);
@@ -305,6 +394,7 @@ setInterval(() => {
 action(async () => {
   [state, defaults, potential] = await Promise.all([api("state"), api("defaults"), api("potential")]);
   forms(state.config);
+  playing = autoplay && state.noise && !state.finished;
 });
 </script>
 </body>
