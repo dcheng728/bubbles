@@ -172,10 +172,10 @@ Thermal fluctuations can therefore carry the field across the free-energy barrie
 The noise strength depends on the temperature and damping coefficient, while the free-energy barrier will control how rare these events are.
 
 \subsection{Completion Time}
-We now consider the time required for the transition to complete, assuming new bubbles spawn independently at some constant Poisson rate $\Gamma$ per unit volume per unit time.
+We now consider the time required for the transition to complete, assuming new bubbles spawn as an independent Poisson process with constant rate $\Gamma$ per unit unconverted volume of per unit time.
 Above the critical radius $R_c$, the free energy decreases as the bubble grows.
-We approximate the growth by a constant wall speed $r_*$ and neglect the initial bubble radius, this is motivated by the damping force in the Langevin equation.
-The volume at time $t$ of a bubble formed at time $t'$ is then
+Motivated by damping in the Langevin equation, we assume that the bubble growth rate will reach some terminal velocity $r_*$ and that this velocity dominates the growth of the bubbles after the birth radius $R_0$.
+The volume at time $t$ of a bubble born at time $t'$ is then
 \begin{equation}
 \text{Vol}(t,t')=\frac{\Omega_d}{d}\left[R_0+r_*(t-t')\right]^d.
 \end{equation}
@@ -199,7 +199,7 @@ t_{95}=\frac{1}{r_*}\left[
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
 We measure $\Gamma$ and $r_*$ in the lattice simulations and use them in the independent nucleation formula for $t_{95}$.
-We set $R_0=\sqrt{2}R_c$, the radius of a circle with the area threshold $2\pi R_c^2$ used to detect births in two dimensions.
+We set $R_0=\sqrt{2}R_c$, the radius of a circle with the area threshold $2\pi R_c^2$ used to detect births in two dimensions, where $R_c$ is the critical radius.
 We then compare this prediction with $t_{95}$ measured directly in the simulations.
 
 \section{Lattice Simulations}
