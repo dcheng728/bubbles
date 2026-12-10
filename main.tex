@@ -22,13 +22,19 @@
 }
 \newcommand{\bubblelablink}[1]{\href{http://dcheng728.github.io/bubbles}{\faGithub\enspace #1}}
 
-\title{Predicting the Completion Time of a Cosmic Phase Transition}
+\title{Bubble Growth and the Final Stage of a Thermal Phase Transition}
 \author{Chang Cheng}
 \date{November 5 2026}
 
 \begin{document}
 
 \maketitle
+
+\begin{abstract}
+We test a model of independent bubble formation against $32$ thermal simulations on a two-dimensional lattice.
+The model predicts $50\%$ completion time accurately, $90\%$ conversion about $6\%$ later than the simulated median but $95\%$ conversion about $15\%$ earlier.
+This may be attributed to thin walls of false vacuum forming and persisting for long periods before finally converting to true vacuum at late stages of the phase transition.
+\end{abstract}
 
 \section{Introduction}
 After inflation, the universe was believed to be in a hot, dense plasma.
@@ -39,7 +45,7 @@ A bubble can form, and once it has formed, it can grow; once most of the space h
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
 We simulate thermal bubble formation and growth on a two-dimensional lattice and ask how well an independent formation model predicts the time to reach $95\%$ conversion.
-The model predicts $90\%$ conversion later than the simulations and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
+The model predicts $90\%$ conversion about $6\%$ later than the simulated median and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
 
 \noindent\bubblelablink{Run the simulations interactively.}
 
@@ -201,7 +207,8 @@ The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that 
 
 \subsection{Independent nucleation completion time}
 To estimate the completion time, we adapt the KJMA (Kolmogorov--Johnson--Mehl--Avrami) model of nucleation and growth~\cite{avrami1940kinetics}.
-In the model, candidate births follow a Poisson process with rate $\Gamma$ per unit unconverted volume per unit time.
+In the model, candidate births follow a Poisson process throughout the box with rate $\Gamma$ per unit volume per unit time.
+For $\Gamma$ we use the rate measured per unit unconverted area per unit time in the two-dimensional simulations.
 Above the critical radius $R_c$, the free energy decreases as the bubble grows.
 Motivated by damping in the Langevin equation, we assume that the bubble growth rate will reach some terminal velocity $r_*$ and that this velocity dominates the growth of the bubbles after the birth radius $R_0$.
 The volume at time $t$ of a bubble born at time $t'$ is then
