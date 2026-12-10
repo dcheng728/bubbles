@@ -11,6 +11,7 @@
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
 \addbibresource{refs.bib}
 
+\usepackage{fontawesome5}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -19,6 +20,7 @@
     urlcolor=blue,
     citecolor=blue,
 }
+\newcommand{\bubblelablink}[1]{\href{http://dcheng728.github.io/bubbles}{\faGithub\enspace #1}}
 
 \title{Predicting the Completion Time of a Cosmic Phase Transition}
 \author{Chang Cheng}
@@ -39,6 +41,7 @@ It has been postulated that baryonic asymmetry occurred during such a phase tran
 We simulate thermal bubble formation and growth on a two-dimensional lattice and ask how well an independent formation model predicts the time to reach $95\%$ conversion.
 The model predicts $90\%$ conversion later than the simulations and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
 
+\noindent\bubblelablink{Run the simulations interactively.}
 
 \section{The formation of bubbles}
 What does it mean when we say ``bubble''?
@@ -456,7 +459,7 @@ The model overestimates the time to reach $90\%$ conversion and underestimates t
     \label{fig:conversion-history}
 \end{figure}
 
-Watching the field evolve in the simulation interface, we observed that narrow strips of field near the false vacuum sometimes persisted after growing bubbles met.
+Watching the field evolve in the \bubblelablink{interactive simulation}, we observed that narrow strips of field near the false vacuum sometimes persisted after growing bubbles met.
 The late snapshots in Fig.~\ref{fig:bubble-growth} show similar narrow boundaries.
 If these strips take time to convert, they could explain part of the slower approach to $95\%$ conversion in the simulations.
 In the independent model, bubbles grow through one another at a prescribed speed and a site counts as converted as soon as a bubble reaches it, so the model has no mechanism for these boundaries to persist.
