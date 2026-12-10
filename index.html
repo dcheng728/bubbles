@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bubble Nucleation Lab</title>
+<title>Bubbles in 1st Order Phase Transitions</title>
 <style>
 /* Layout: a lab bench — the field fills the left, the control rack and live trace sit to the right; stacks on phones. */
 :root {
   --bg: #f4f6f7; --panel: #ffffff; --fg: #15232b; --muted: #5a6b74; --line: #d6dee2;
-  --cool: #1f6f8b; --warm: #d9771f; --focus: #1f6f8b;
+  --cool: #2c728e; --focus: #2c728e;
   --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f1619; --panel: #162126; --fg: #e3eaed; --muted: #93a6ae; --line: #2a3a41;
-  --cool: #5fb0cf; --warm: #f0a050; --focus: #5fb0cf; color-scheme: dark } }
+  --cool: #5fb0cf; --focus: #5fb0cf; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f1619; --panel: #162126; --fg: #e3eaed; --muted: #93a6ae; --line: #2a3a41;
-  --cool: #5fb0cf; --warm: #f0a050; --focus: #5fb0cf; color-scheme: dark }
+  --cool: #5fb0cf; --focus: #5fb0cf; color-scheme: dark }
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
@@ -27,7 +27,7 @@ header h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; ma
 header p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
 @media (max-width: 820px) { .bench { grid-template-columns: minmax(0, 1fr); } }
-.field { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #0d3a4a; touch-action: none; cursor: crosshair; }
+.field { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #440154; touch-action: none; cursor: crosshair; }
 .field canvas { width: 100%; height: 100%; display: block; }
 .hint { position: absolute; left: 10px; bottom: 10px; font: 500 0.75rem var(--mono); color: #f4f6f7; background: rgba(13,30,38,0.55); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
 .legend { margin-top: 8px; font: 0.78rem var(--mono); color: var(--muted); max-width: 640px; }
@@ -71,8 +71,9 @@ button:disabled { cursor: default; opacity: 0.55; }
 <body>
 <main class="wrap">
   <header>
-    <h1>Bubble Nucleation Lab</h1>
+    <h1>Bubbles in 1st Order Phase Transitions</h1>
     <p>Explore the same PBJ lattice model used in the paper. Run the field with thermal noise or click the grid to plant a bubble.</p>
+    <p id="loading" role="status">Loading simulation…</p>
   </header>
   <div class="bench">
     <div>
@@ -147,9 +148,14 @@ const el = id => document.getElementById(id);
 const form = el("settings");
 const canvas = el("view");
 const field = canvas.getContext("2d", { alpha: false });
-// Ordered from the false vacuum to either neighboring true vacuum.
-const fieldColors = [[24, 85, 119], [235, 232, 225], [226, 128, 42]];
-const legendColors = [2, 1, 0, 1, 2].map(i => "rgb(" + fieldColors[i].join(", ") + ")");
+// Viridis samples from the false vacuum to either neighboring true vacuum.
+const palette = [
+  "#440154", "#48186a", "#472d7b", "#424086", "#3b528b", "#33638d",
+  "#2c728e", "#26828e", "#21918c", "#1fa088", "#28ae80", "#3fbc73",
+  "#5ec962", "#84d44b", "#addc30", "#d8e219", "#fde725",
+];
+const fieldColors = palette.map(hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+const legendColors = [...palette.slice(1).reverse(), ...palette];
 el("fieldLegend").style.background = "linear-gradient(to right, " + legendColors.join(", ") + ")";
 const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const runSettings = ["temperature", "damping", "lambda_", "seed"];
@@ -159,18 +165,32 @@ let playing = false;
 let pending = Promise.resolve();
 let busy = 0;
 
-async function api(path, data) {
-  let response;
-  try {
-    response = await fetch("/api/" + path, data === undefined ? {} : {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-    });
-  } catch {
-    throw new Error("Lab server unreachable. Start it and reload this page.");
-  }
-  const payload = await response.json();
-  if (!response.ok) throw new Error(payload.error);
-  return payload;
+const controls = document.querySelectorAll(".rack button, .rack input, .rack select");
+controls.forEach(control => { control.disabled = true; });
+const worker = new Worker("./interface/lab-worker.js");
+const requests = new Map();
+let requestId = 0;
+let workerError;
+worker.onmessage = ({ data: { id, result, error } }) => {
+  const request = requests.get(id);
+  if (!request) return;
+  requests.delete(id);
+  if (error !== undefined) request.reject(new Error(error));
+  else request.resolve(result);
+};
+worker.onerror = () => {
+  workerError = new Error("The simulation could not start. Reload to try again.");
+  for (const request of requests.values()) request.reject(workerError);
+  requests.clear();
+};
+
+function api(path, data) {
+  if (workerError) return Promise.reject(workerError);
+  return new Promise((resolve, reject) => {
+    const id = requestId++;
+    requests.set(id, { resolve, reject });
+    worker.postMessage({ id, path, data });
+  });
 }
 
 function forms(config) {
@@ -224,8 +244,9 @@ function writeFieldColor(phi, rgb, index) {
   const period = 2 * Math.PI;
   const offset = phi - Math.PI;
   const distanceFromFalse = Math.abs(offset - period * Math.round(offset / period));
-  const level = 2 * distanceFromFalse / Math.PI;
-  const band = level < 1 ? 0 : 1;
+  const last = fieldColors.length - 1;
+  const level = Math.min(last, last * distanceFromFalse / Math.PI);
+  const band = Math.min(last - 1, Math.floor(level));
   const blend = level - band;
   const start = fieldColors[band], end = fieldColors[band + 1];
   for (let c = 0; c < 3; c++) rgb[index + c] = start[c] + blend * (end[c] - start[c]);
@@ -378,6 +399,7 @@ form.onsubmit = event => {
 };
 el("plant").onclick = () => action(() => plant());
 canvas.onpointerdown = event => {
+  if (!state) return;
   const bounds = canvas.getBoundingClientRect();
   const position = { x: (event.clientX - bounds.left) / bounds.width,
                      y: (event.clientY - bounds.top) / bounds.height };
@@ -392,8 +414,13 @@ setInterval(() => {
 }, 100);
 
 action(async () => {
-  [state, defaults, potential] = await Promise.all([api("state"), api("defaults"), api("potential")]);
+  try {
+    [state, defaults, potential] = await Promise.all([api("state"), api("defaults"), api("potential")]);
+  } finally {
+    el("loading").hidden = true;
+  }
   forms(state.config);
+  controls.forEach(control => { control.disabled = false; });
   playing = autoplay && state.noise && !state.finished;
 });
 </script>

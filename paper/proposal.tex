@@ -9,7 +9,7 @@
 
 \usepackage[english]{babel}
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
-\addbibresource{refs.bib}
+\IfFileExists{paper/refs.bib}{\addbibresource{paper/refs.bib}}{\addbibresource{refs.bib}}
 
 \usepackage{hyperref}
 \hypersetup{
