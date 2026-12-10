@@ -340,19 +340,12 @@ We then superpose the modes using the inverse Fourier transform:
 \end{equation}
 We draw each momentum independently of the field and of the other sites from a mean-zero Gaussian with variance $T/a^2$.
 This is the Gaussian approximation about the false vacuum, not a sample from the full nonlinear PBJ Boltzmann distribution.
-We check for new bubbles every four time steps, at intervals of $2.4/\mu$.
 
 \paragraph{Bubble identification.}
-We define \textbf{true-vacuum basin} to be the interval of field values between the two local maxima of the lattice potential adjacent to a true-vacuum minimum.
-We consider a site to be true-vacuum if its field value lies within this basin.
-We group sites assigned to the same vacuum into patches using the four nearest neighbors, with connections across periodic boundaries.
-A patch containing $n$ sites has area $na^2$.
-To estimate $R_c$, we place a circle of true-vacuum sites on a grid filled with false vacuum and vary its initial radius from $4/\mu$ to $64/\mu$ in steps of $1/\mu$.
-We evolve each circle from rest with the same potential and damping as in the Langevin runs, with thermal noise turned off.
-We take $R_c$ as the smallest initial radius whose true-vacuum area at $300/\mu$ exceeds its area at both $0$ and $240/\mu$.
-We record a birth at the patch centroid when its area first exceeds $2\pi R_c^2$.
-Patches already above the threshold at initialization do not count as births.
-A patch that overlaps an already counted patch of the same vacuum in the previous frame is counted as the same bubble.
+We define a true-vacuum basin as the interval between the two potential maxima surrounding a true-vacuum minimum (Fig.~\ref{fig:bubble-potential}).
+When a connected set of sites (4-neighbor) has an area exceeding $2\pi R_c^2$, it is counted as a bubble.
+We determine $R_c$ by evolving discretized circles of true-vacuum sites in a false-vacuum grid, with noise off and the potential and damping in Table~\ref{tab:run-settings}.
+We test radii from $4/\mu$ to $64/\mu$ in steps of $1/\mu$ and take $R_c$ to be the smallest radius whose area at $300/\mu$ exceeds its areas at both $0$ and $240/\mu$.
 
 \paragraph{Completion time.}
 We measure the converted fraction by counting all sites in true-vacuum basins, regardless of patch size.
