@@ -1,6 +1,6 @@
 # Bubble Growth and the Final Stage of a Thermal Phase Transition
 
-This repository contains the [paper](paper/main.tex), the two-dimensional lattice simulations, and an interactive lab for exploring bubble formation and growth.
+This repository contains the [paper](writing/main.tex), the two-dimensional lattice simulations, and an interactive lab for exploring bubble formation and growth.
 
 ## Bubbles in 1st Order Phase Transitions
 
@@ -25,13 +25,13 @@ python -m pip install numpy scipy matplotlib
 PYTHONPATH=src python -m scripts.run_experiment --output results/paper-256/experiment.json
 PYTHONPATH=src python -m scripts.plot_bubble_snapshots results/paper-256/experiment.json
 PYTHONPATH=src python -m scripts.plot_results results/paper-256/experiment.json \
-  --output paper/figures --completion-only --growth-diagnostics
-(cd paper && latexmk -pdf main.tex)
+  --output writing/figures --completion-only --growth-diagnostics
+(cd writing && latexmk -pdf main.tex)
 ```
 
 The batch script saves the run settings, birth events, wall trajectories, and conversion histories as JSON. It accepts `--runs`, `--seed`, and `--config` to override the defaults. To run just the critical radius scan, use `PYTHONPATH=src python -m scripts.find_critical_radius`.
 
-The manuscript, proposal, bibliography, and figures are in [`paper/`](paper/). For Overleaf, select `paper/main.tex` as the main document.
+The manuscript, proposal, bibliography, and figures are in [`writing/`](writing/). For Overleaf, select `writing/main.tex` as the main document.
 
 ## Publish to GitHub Pages
 

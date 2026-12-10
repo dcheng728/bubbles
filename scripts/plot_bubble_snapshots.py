@@ -16,7 +16,7 @@ from bubbles.simulation import advance, new_simulation
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("paper/figures/bubble-growth.png"))
+    parser.add_argument("--output", type=Path, default=Path("writing/figures/bubble-growth.png"))
     args = parser.parse_args()
 
     result = json.loads(args.data.read_text())
