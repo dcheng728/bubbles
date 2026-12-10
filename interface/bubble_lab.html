@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Nucleation Lab</title>
+<style>
+/* Layout: a lab bench — the field fills the left, the control rack and live trace sit to the right; stacks on phones. */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --fg: #15232b; --muted: #5a6b74; --line: #d6dee2;
+  --cool: #1f6f8b; --warm: #d9771f; --focus: #1f6f8b;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1619; --panel: #162126; --fg: #e3eaed; --muted: #93a6ae; --line: #2a3a41;
+  --cool: #5fb0cf; --warm: #f0a050; --focus: #5fb0cf; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1619; --panel: #162126; --fg: #e3eaed; --muted: #93a6ae; --line: #2a3a41;
+  --cool: #5fb0cf; --warm: #f0a050; --focus: #5fb0cf; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+header h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.field { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #0d3a4a; touch-action: none; cursor: crosshair; }
+.field canvas { width: 100%; height: 100%; display: block; }
+.hint { position: absolute; left: 10px; bottom: 10px; font: 500 0.75rem var(--mono); color: #f4f6f7; background: rgba(13,30,38,0.55); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
+.legend { margin-top: 8px; font: 0.78rem var(--mono); color: var(--muted); max-width: 640px; }
+.legend .bar { height: 8px; margin-bottom: 4px; border-radius: 4px; }
+.legend .labels { display: flex; justify-content: space-between; gap: 8px; }
+.rack { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: 500 0.88rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button.primary { background: var(--cool); border-color: var(--cool); color: #fff; }
+button:hover { border-color: var(--cool); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ctl { display: grid; gap: 4px; }
+.ctl label { display: flex; justify-content: space-between; font-size: 0.86rem; }
+.ctl output { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ctl small { color: var(--muted); font-size: 0.76rem; }
+input[type=range] { width: 100%; accent-color: var(--cool); }
+.eyebrow { font: 600 0.7rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.readouts { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.84rem; }
+.readouts dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.readouts dt { color: var(--muted); }
+.trace { width: 100%; height: 120px; display: block; }
+.potwrap { max-width: 640px; margin-top: 14px; display: grid; gap: 6px; }
+.pot { width: 100%; height: 180px; display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.notes section { min-width: 0; }
+.notes h2 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0 0 6px; }
+.notes p, .notes li { color: var(--fg); font-size: 0.92rem; max-width: 65ch; }
+.notes ul { padding-left: 1.1em; margin: 0; display: grid; gap: 4px; }
+.eq { font-family: var(--mono); font-size: 0.86rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+.muted { color: var(--muted); }
+</style>
+<style>
+.ctl input:not([type="range"]), .ctl select { max-width: 8.5rem; box-sizing: border-box; }
+.ctl label { align-items: center; gap: 8px; }
+button:disabled { cursor: default; opacity: 0.55; }
+#trialHelp, #trialHistory, #error { font-size: 0.8rem; margin: 0; }
+.field canvas { image-rendering: pixelated; }
+.ctl p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Bubble Nucleation Lab</h1>
+    <p>Explore the same PBJ lattice model used in the paper. Run the field with thermal noise or click the grid to plant a bubble.</p>
+  </header>
+  <div class="bench">
+    <div>
+      <div class="field">
+        <canvas id="view" aria-label="Continuous scalar field on a periodic lattice"></canvas>
+        <span class="hint">Click to plant a bubble</span>
+      </div>
+      <div class="legend">
+        <div class="bar" id="fieldLegend"></div>
+        <div class="labels"><span>True, φ = 0</span><span>False, φ = π</span><span>True, φ = 2π</span></div>
+      </div>
+      <div class="potwrap">
+        <h2 class="eyebrow">PBJ potential V(φ), from 0 to 2π</h2>
+        <canvas class="pot" id="potential" aria-label="Bare PBJ potential"></canvas>
+      </div>
+      <div class="potwrap">
+        <h2 class="eyebrow">Live field histogram</h2>
+        <canvas class="pot" id="histogram" aria-label="Fraction of lattice sites in each field value bin"></canvas>
+        <small class="muted">Fraction of sites per field value bin</small>
+      </div>
+    </div>
+    <aside class="rack">
+      <div class="row">
+        <button class="primary" id="play">Run</button>
+        <button id="advance">Advance one check</button>
+        <button id="reset">Restart</button>
+      </div>
+      <div class="ctl">
+        <label for="speed">Playback speed <output id="speedValue">1×</output></label>
+        <input id="speed" type="range" min="1" max="8" step="1" value="1">
+      </div>
+      <form id="settings" class="ctl">
+        <label>Temperature T/φ₀² <input name="temperature" type="number" min="0" max="50" step="0.01" required></label>
+        <label>Damping γ/μ <input name="damping" type="number" min="0" max="50" step="0.001" required></label>
+        <label>Potential shape λ <input name="lambda_" type="number" min="1.001" step="0.001" required></label>
+        <label>Random seed <input name="seed" type="number" min="0" step="1" required></label>
+        <small>Edits apply to the current run. A new seed changes future random kicks.</small>
+        <p id="settingsError" role="status" class="muted"></p>
+        <div class="row"><button id="defaults" type="button">Paper parameters</button></div>
+      </form>
+      <div class="ctl">
+        <label for="noise">Thermal noise <input id="noise" type="checkbox" checked></label>
+        <label for="brush">Planted radius × μ <output id="brushValue">24</output></label>
+        <input id="brush" type="range" min="1" max="127" step="1" value="24">
+        <label for="vacuum">Plant true vacuum <select id="vacuum"><option value="0">φ = 0</option><option value="1">φ = 2π</option></select></label>
+        <div class="row"><button type="button" id="plant">Plant at center</button></div>
+      </div>
+      <dl class="readouts">
+        <dt>Grid</dt><dd id="gridSize">–</dd>
+        <dt>Simulated time tμ</dt><dd id="time">–</dd>
+        <dt>Converted area</dt><dd id="converted">–</dd>
+        <dt>Completion time t₉₅μ</dt><dd id="completion">–</dd>
+      </dl>
+      <section class="ctl">
+        <h2 class="eyebrow">Converted fraction over time</h2>
+        <canvas class="trace" id="trace" aria-label="Converted fraction versus simulated time"></canvas>
+      </section>
+      <section class="ctl">
+        <h2 class="eyebrow">Critical radius</h2>
+        <p id="trialHelp" class="muted"></p>
+        <output id="trialStatus" aria-live="polite"></output>
+        <p id="trialHistory" class="muted"></p>
+      </section>
+      <p id="error" role="alert" class="muted"></p>
+    </aside>
+  </div>
+</main>
+<script>
+"use strict";
+
+const el = id => document.getElementById(id);
+const form = el("settings");
+const canvas = el("view");
+const field = canvas.getContext("2d", { alpha: false });
+// Ordered from the false vacuum to either neighboring true vacuum.
+const fieldColors = [[24, 85, 119], [235, 232, 225], [226, 128, 42]];
+const legendColors = [2, 1, 0, 1, 2].map(i => "rgb(" + fieldColors[i].join(", ") + ")");
+el("fieldLegend").style.background = "linear-gradient(to right, " + legendColors.join(", ") + ")";
+const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const runSettings = ["temperature", "damping", "lambda_", "seed"];
+let state, defaults, potential;
+let settingsTimer;
+let playing = false;
+let pending = Promise.resolve();
+let busy = 0;
+
+async function api(path, data) {
+  let response;
+  try {
+    response = await fetch("/api/" + path, data === undefined ? {} : {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+    });
+  } catch {
+    throw new Error("Lab server unreachable. Start it and reload this page.");
+  }
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error);
+  return payload;
+}
+
+function forms(config) {
+  for (const key of runSettings) form.elements[key].value = config[key];
+  el("brush").max = config.sites * config.spacing / 2 - 1;
+}
+
+function fillPlot(target, series, { minX = 0, maxX, maxY, tickValues = null, binWidth = 0 } = {}) {
+  const width = Math.max(180, target.clientWidth);
+  const height = Math.max(100, target.clientHeight);
+  const scale = devicePixelRatio || 1;
+  target.width = width * scale;
+  target.height = height * scale;
+  const context = target.getContext("2d");
+  context.scale(scale, scale);
+  const styles = getComputedStyle(document.documentElement);
+  const x0 = 37, y0 = 12, w = width - x0 - 16, h = height - y0 - 22;
+  context.strokeStyle = styles.getPropertyValue("--line");
+  context.strokeRect(x0, y0, w, h);
+  if (!series.length) return;
+  const ys = series.map(p => p[1]);
+  const ymax = maxY ?? Math.max(...ys);
+  const ymin = maxY === undefined ? Math.min(0, ...ys) : 0;
+  const xmax = maxX ?? Math.max(0.1, series[series.length - 1][0]);
+  const x = t => x0 + w * (t - minX) / (xmax - minX);
+  const y = z => y0 + h * (ymax - z) / (ymax - ymin || 1);
+  if (binWidth) {
+    const barWidth = w * binWidth / (xmax - minX);
+    for (const [left, fraction, color] of series) {
+      context.fillStyle = color;
+      context.fillRect(x(left), y(fraction), barWidth, y(0) - y(fraction));
+    }
+  } else {
+    context.strokeStyle = styles.getPropertyValue("--cool");
+    context.lineWidth = 2;
+    context.beginPath();
+    series.forEach(([t, z], i) => i === 0 ? context.moveTo(x(t), y(z)) : context.lineTo(x(t), y(z)));
+    context.stroke();
+  }
+  context.fillStyle = styles.getPropertyValue("--muted");
+  context.font = "11px system-ui";
+  context.textAlign = "right";
+  context.fillText(ymax.toPrecision(2), x0 - 5, y0 + 5);
+  context.fillText(ymin.toPrecision(2), x0 - 5, y0 + h);
+  context.textAlign = "center";
+  for (const [t, label] of (tickValues || [[0, "0"], [xmax, xmax.toFixed(1)]]))
+    context.fillText(label, x(t), y0 + h + 16);
+}
+
+function writeFieldColor(phi, rgb, index) {
+  const period = 2 * Math.PI;
+  const offset = phi - Math.PI;
+  const distanceFromFalse = Math.abs(offset - period * Math.round(offset / period));
+  const level = 2 * distanceFromFalse / Math.PI;
+  const band = level < 1 ? 0 : 1;
+  const blend = level - band;
+  const start = fieldColors[band], end = fieldColors[band + 1];
+  for (let c = 0; c < 3; c++) rgb[index + c] = start[c] + blend * (end[c] - start[c]);
+}
+
+function drawHistogram(values) {
+  let low = -Math.PI, high = 3 * Math.PI;
+  for (const value of values) {
+    low = Math.min(low, value);
+    high = Math.max(high, value);
+  }
+  const lo = Math.floor(low / Math.PI), hi = Math.ceil(high / Math.PI);
+  const minX = lo * Math.PI, maxX = hi * Math.PI;
+  const bins = new Uint32Array(64);
+  const binWidth = (maxX - minX) / bins.length;
+  for (const value of values) {
+    const bin = Math.min(bins.length - 1, Math.floor((value - minX) / binWidth));
+    bins[bin]++;
+  }
+  const ticks = [lo, 0, 1, 2, hi].map(k =>
+    [k * Math.PI, k === 0 ? "0" : k === 1 ? "π" : k === -1 ? "−π" : k + "π"]);
+  const rgb = new Uint8ClampedArray(3);
+  const series = Array.from(bins, (count, i) => {
+    const left = minX + i * binWidth;
+    writeFieldColor(left + binWidth / 2, rgb, 0);
+    return [left, count / values.length, "rgb(" + rgb.join(", ") + ")"];
+  });
+  fillPlot(el("histogram"), series, { minX, maxX, binWidth, tickValues: ticks });
+}
+
+function render() {
+  if (!state) return;
+  const n = state.config.sites;
+  if (canvas.width !== n || canvas.height !== n) canvas.width = canvas.height = n;
+  const pixels = field.createImageData(n, n);
+  for (let i = 0; i < state.field.length; i++) {
+    writeFieldColor(state.field[i], pixels.data, 4 * i);
+    pixels.data[4 * i + 3] = 255;
+  }
+  field.putImageData(pixels, 0, 0);
+  if (state.finished) playing = false;
+  el("play").textContent = playing ? "Pause" : "Run";
+  el("play").disabled = el("advance").disabled = state.finished;
+  el("noise").checked = state.noise;
+  el("brushValue").value = el("brush").value;
+  el("gridSize").textContent = n + " × " + n;
+  el("time").textContent = state.time.toFixed(1);
+  el("converted").textContent = (100 * state.converted).toFixed(1) + "%";
+  el("completion").textContent = state.t_completion === null ? "–" : state.t_completion.toFixed(1);
+  fillPlot(el("trace"), state.trace, { maxY: 1 });
+  if (potential) fillPlot(el("potential"), potential, {
+    tickValues: [[0, "0"], [Math.PI, "π"], [2 * Math.PI, "2π"]]
+  });
+  drawHistogram(state.field);
+  showTrial();
+}
+
+function showTrial() {
+  const trial = state.trial;
+  const c = state.config;
+  el("trialHelp").textContent = state.noise ?
+    "Turn off thermal noise to try one radius at a time." :
+    "Choose a radius, plant one bubble, and press Run. Try smaller and larger circles to bracket R₍c₎.";
+  el("trialStatus").textContent = !trial ? "" : trial.grows === null ?
+    "Trial radius: " + trial.radius + "/μ. Growth checked at tμ = " + c.growth_end_time + "." :
+    trial.radius + "/μ: " + (trial.grows ? "grew" : "did not pass the growth test") + ".";
+  el("trialHistory").textContent = state.tried.length ?
+    "Tried: " + state.tried.map(([radius, grows]) => radius + "/μ " +
+      (grows ? "grew" : "did not pass")).join(", ") : "";
+}
+
+function action(job) {
+  busy++;
+  pending = pending.then(async () => {
+    el("error").textContent = "";
+    try { await job(); }
+    catch (error) { playing = false; el("error").textContent = error.message; }
+    finally { busy--; render(); }
+  });
+}
+
+async function reset(config, noise = state.noise) {
+  playing = false;
+  const settings = Object.fromEntries(runSettings.map(k => [k, config[k]]));
+  state = await api("reset", { ...settings, noise });
+  forms(state.config);
+  el("settingsError").textContent = "";
+  potential = await api("potential");
+}
+
+function applySettings() {
+  clearTimeout(settingsTimer);
+  if (!state) return;
+  const inputs = runSettings.map(key => form.elements[key]);
+  const invalid = inputs.find(input => !input.validity.valid);
+  const valid = inputs.filter(input => input.validity.valid)
+    .map(input => [input.name, input.valueAsNumber]);
+  action(async () => {
+    el("settingsError").textContent = invalid?.validationMessage ?? "";
+    const changes = Object.fromEntries(valid.filter(([key, value]) => state.config[key] !== value));
+    if (!Object.keys(changes).length) return;
+    try {
+      state = await api("settings", changes);
+      if ("lambda_" in changes) potential = await api("potential");
+    } catch (error) {
+      el("settingsError").textContent = error.message;
+    }
+  });
+}
+
+async function plant(position = {}) {
+  if (!state.noise) playing = false;
+  state = await api("plant", {
+    ...position, radius: Number(el("brush").value), vacuum: Number(el("vacuum").value)
+  });
+}
+
+el("play").onclick = () => { playing = !playing; render(); };
+el("advance").onclick = () => action(async () => {
+  playing = false;
+  state = await api("advance", { steps: state.config.check_steps });
+});
+el("reset").onclick = () => {
+  applySettings();
+  action(async () => {
+    const replay = playing;
+    await reset(state.config);
+    playing = state.noise && replay;
+  });
+};
+el("defaults").onclick = () => {
+  forms(defaults);
+  applySettings();
+};
+el("speed").oninput = () => { el("speedValue").value = el("speed").value + "×"; };
+el("brush").oninput = () => { el("brushValue").value = el("brush").value; };
+el("noise").onchange = ({ target }) => {
+  const noise = target.checked;
+  applySettings();
+  action(() => reset(state.config, noise));
+};
+form.oninput = () => {
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(applySettings, 180);
+};
+form.onchange = applySettings;
+form.onsubmit = event => {
+  event.preventDefault();
+  applySettings();
+};
+el("plant").onclick = () => action(() => plant());
+canvas.onpointerdown = event => {
+  const bounds = canvas.getBoundingClientRect();
+  const position = { x: (event.clientX - bounds.left) / bounds.width,
+                     y: (event.clientY - bounds.top) / bounds.height };
+  action(() => plant(position));
+};
+window.addEventListener("resize", render);
+setInterval(() => {
+  if (playing && !busy) action(async () => {
+    const steps = state.config.check_steps * Number(el("speed").value);
+    state = await api("advance", { steps });
+  });
+}, 100);
+
+action(async () => {
+  [state, defaults, potential] = await Promise.all([api("state"), api("defaults"), api("potential")]);
+  forms(state.config);
+  playing = autoplay && state.noise && !state.finished;
+});
+</script>
+</body>
+</html>

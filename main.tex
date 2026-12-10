@@ -1,16 +1,21 @@
 \documentclass{article}
 \usepackage{graphicx} % Required for inserting images
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
 
 \usepackage[english]{babel}
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
 \addbibresource{refs.bib}
 
+\usepackage{fontawesome5}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -19,38 +24,42 @@
     urlcolor=blue,
     citecolor=blue,
 }
+\newcommand{\bubblelablink}[1]{\href{http://dcheng728.github.io/bubbles}{\faGithub\enspace #1}}
 
-\title{Correlated Bubbles and \\Cosmic Phase Transition Completion Time}
+\title{Bubble Growth and the Final Stage of a Thermal Phase Transition}
 \author{Chang Cheng}
-\date{November 5 2026}
+\date{November 9, 2026}
 
 \begin{document}
 
 \maketitle
 
+\begin{abstract}
+We test a model of independent bubble formation against $32$ thermal simulations on a two-dimensional lattice.
+The model closely predicts the time to reach $50\%$ conversion.
+It predicts $90\%$ conversion about $6\%$ later than the simulated median and $95\%$ conversion about $15\%$ earlier.
+This may be attributed to thin walls of false vacuum forming and persisting for long periods before finally converting to true vacuum at late stages of the phase transition.
+\end{abstract}
+
 \section{Introduction}
-After inflation, the universe was a hot, dense plasma.
+After inflation, the universe was believed to be in a hot, dense plasma.
 A scalar field $\phi$ interacting with this plasma experiences some effective potential $V(\phi,T)$, which changes as the universe cools.
-This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential.
+This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential, but not the global minimum (true vacuum).
 However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
-A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to some region inside a bubble, the phase transition has completed.
-It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological detects \cite{rajantie2003phase}.
+A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to the true vacuum, the phase transition is considered complete.
+It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
-Applications
+We simulate thermal bubble formation and growth on a two-dimensional lattice and ask how well an independent formation model predicts the time to reach $95\%$ conversion.
+We restrict our attention to the vacuum decay arising from thermal fluctuations, rather than quantum tunneling as well.
+The model predicts $90\%$ conversion about $6\%$ later than the simulated median and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
+This is consistent with the observation that thin walls form and persist at the late stages which the independent model can not account for.
 
-Inflation
-
-Bubble nucleation was used to end ``old" inflation [guth], but this has been replaced with new inflation which doesn't need bubbles.
-
-Electroweak
-
-
-QCD
+\noindent\bubblelablink{Run the simulations interactively.}
 
 \section{The formation of bubbles}
-Why bubbles and how do they form in a 1st order phase transition?
-
-The Hamiltonian of a scalar field in $d$ spatial dimension and the corresponding Landau-Ginzburg free energy are
+What does it mean when we say ``bubble''?
+What does metastable vacuum decay have to do with ``bubbles''?
+Consider the Hamiltonian of a scalar field in $d$ spatial dimension, the corresponding Hamiltonian and the Landau-Ginzburg free energy is
 \begin{equation}
 H=\int d^dx\left[
 \frac12\pi^2+\frac12 (\nabla\phi)^2+V(\phi)
@@ -60,141 +69,191 @@ F[\phi] = \int d^dx
 \frac12 (\nabla\phi)^2+V(\phi)
 \right].
 \end{equation}
-The Boltzmann weight is $P\propto e^{-H/T} = e^{-\int \pi^2/2T}e^{-F/T}$.
-The left factor is a Gaussian so $P\propto e^{-F/T}$.
-We are interested in the scenario where $V(\phi)$ has a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuu), and $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ is the energy difference.
-\begin{figure}[H]
+The Boltzmann weight of a field and momentum configuration is
+\begin{equation}
+P[\phi,\pi]\propto e^{-H/T}=e^{-\int d^dx \pi^2/(2T)}e^{-F[\phi]/T}.
+\end{equation}
+Integrating over the Gaussian momentum factor gives the field weight $P[\phi]\propto e^{-F[\phi]/T}$.
+We are interested in the scenario where $V(\phi)$ has two stable minima: a local minimum $\phi_f$ (false vacuum) and a global minimum $\phi_t$ (true vacuum).
+We will let $\epsilon \equiv V(\phi_f)-V(\phi_t) >0$ be the potential energy difference.
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/V_phi.png}
-    \caption{Enter Caption}
+    \includegraphics[width=0.72\linewidth]{figures/V_phi.png}
+    \caption{Schematic asymmetric double-well potential showing the metastable false vacuum, the barrier, and the lower-energy true vacuum, with $\epsilon=V(\phi_f)-V(\phi_t)$.}
     \label{fig:potential}
 \end{figure}
-Therefore the scalar may initialize at the stable equilibrium around the false vacuum.
-But thermal fluctuations and quantum tunneling may allow certain regions of the false vacuum to transition to the true vacuum.
-The probability of such a transition taking place within region $\Omega$ is proportional to $e^{-(V_{\text{barrier}}-V(\phi_f)) \text{Vol}(\Omega)/T}$ and thus is exponentially suppressed by the volume of the region.
-So we expect such transitions to occur in localized small parches of space: spontaneous escape from $\phi_f$ to $\phi_t$ is localized.
-
-Suppose such a transition has taken place within a region $\Omega$.
-We can separate the space into three regions: $\Omega$ where $\phi(\Omega) = \phi_t$, the surrounding space filled with false vacuum $\phi_f$, and a shell $\partial \Omega$ which interpolates $\phi_t$ and $\phi_f$.
-The free energy of the three regions relative to all-false vacuum is given by
+The configuration of the scalar may be initialized near the metastable false vacuum, then it may remain there for some time due to the energy barrier separating the false and true vacua.
+Assuming that the energy from the gradient $(\nabla \phi)^2$ is small, a coherent thermal fluctuation to the top of the barrier within a region $\mathcal B$ has a relative Boltzmann weight 
 \begin{equation}
-\Delta F[\Omega] = -\epsilon \text{Vol}(\Omega) + \sigma \text{Area}(\partial\Omega),\quad
-\sigma\equiv\int_{\phi_f}^{\phi_t}d\phi \sqrt{2(V(\phi)-V(\phi_f)},
+P[\text{region } \mathcal B \text{ reaching the barrier}] \propto
+e^{-(V_{\text{barrier}}-V(\phi_f))\text{Vol}(\mathcal B)/T}
 \end{equation}
-where $\sigma$ is the free energy per unit area of the shell.
-Here we are approximating it with a thin, flat, wall that separates $\phi_f, \phi_t$ on two sides.
-For a fixed volume of $\Omega$, $\text{Area}(\partial \Omega)$ is minimized when $\Omega$ is a $d-1$-sphere: the true-vacuum region forms a ``bubble".
-Letting $R$ be the radius of such a sphere, substituting the sphere's volume and area, we obtain
+and thus is exponentially suppressed by the volume of the region.
+We thus expect spontaneous escape from $\phi_f$ to $\phi_t$ to occur in localized regions.
+A small patch of true vacuum can collapse.
+To grow on its own, the patch must exceed a critical size.
+
+\paragraph{Why bubbles?}
+Suppose such a transition has taken place within $\mathcal B$, what shape will the region $\mathcal B$ take?
+The field is near $\phi_t$ inside $\mathcal B$ and near $\phi_f$ outside, with a boundary $\partial\mathcal B$ that interpolates between the two vacua.
+We will assume that the boundary $\partial\mathcal{B}$ is thin compared to the size of the region, so that the wall contribution to the free energy can be treated as a surface term.
+Relative to uniform false vacuum, converting the interior lowers the free energy by $\epsilon$ per unit volume, while the wall costs $\sigma$ per unit area:
+\begin{equation}
+\Delta F[\mathcal B]=-\epsilon \text{Vol}(\mathcal B)+\sigma \text{Area}(\partial\mathcal B).
+\end{equation}
+At fixed volume, only the wall area depends on the shape.
+Thus assuming constant free energy cost per unit area $\sigma$, the shape that minimizes the wall contribution to the free energy is a $d$-dimensional ball.
+These are the ``bubbles''.
+
+\paragraph{Surface tension}
+To estimate the surface tension $\sigma$, we treat the wall as flat, so the field changes only in the perpendicular direction $z$.
+We use a reference potential $V_{\rm deg}$ whose two vacua $\phi_-$ and $\phi_+$ have equal energy, so we can calculate the cost of a static wall.
+In practice one can separate a potential with unequal vacua into a degenerate part and a part that accounts for the energy difference between the vacua.
+The wall cost per unit area is the gradient and excess potential energy added up across the wall:
+\begin{equation}
+\sigma=\int_{-\infty}^{\infty}dz\left[
+\frac12\left(\frac{d\phi}{dz}\right)^2
++V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-)
+\right].
+\end{equation}
+Varying this energy with respect to $\phi(z)$ gives the equation for the static wall profile:
+\begin{equation}
+\frac{d^2\phi}{dz^2}=V'_{\rm deg}(\phi),\qquad
+\phi(-\infty)=\phi_-,\qquad
+\phi(+\infty)=\phi_+.
+\end{equation}
+We multiply the static wall equation by $d\phi/dz$ so that the chain rule lets us write both sides as derivatives with respect to $z$.
+\begin{equation}
+\begin{aligned}
+\frac{d}{dz}\left[\frac12\left(\frac{d\phi}{dz}\right)^2\right]
+&=\frac{d\phi}{dz}\frac{d^2\phi}{dz^2}\\
+&=\frac{d\phi}{dz}V'_{\rm deg}(\phi(z))
+=\frac{d}{dz}V_{\rm deg}(\phi(z)).
+\end{aligned}
+\end{equation}
+We integrate from far to the left of the wall, at $z=-\infty$, to a point $z$ in the wall.
+At the left endpoint, the field approaches $\phi_-$ and its slope tends to zero.
+Evaluating the integrals at the two endpoints gives
+\begin{equation}
+\frac12\left(\frac{d\phi}{dz}\right)^2=V_{\rm deg}(\phi(z))-V_{\rm deg}(\phi_-).
+\end{equation}
+Thus the gradient and excess potential energies are equal along the wall profile.
+Changing the integration variable from $z$ to $\phi$ then gives
+\begin{equation}
+\sigma=\int_{\phi_-}^{\phi_+}d\phi\sqrt{2\left[V_{\rm deg}(\phi)-V_{\rm deg}(\phi_-)\right]}.
+\end{equation}
+
+
+\paragraph{Critical radius}
+Let $R$ be the radius of the ball and $\Omega_d$ the surface area of the unit $(d-1)$-sphere.
+Substituting the volume of the ball and the area of its boundary gives
 \begin{equation}
 \Delta F(R)=-\epsilon\frac{\Omega_d}{d}R^d+\sigma\Omega_dR^{d-1}.
 \end{equation}
 We thus find a critical radius $R_c=(d-1)\sigma/\epsilon$, where $\Delta F$ reaches a local maximum $\Delta F(R_c) = \frac{\Omega_d}{d}\sigma R_c^{d-1}$.
-Bubbles of $R<R_c$ thus will shrink to lower $\Delta F$, and later vanish, while bubbles of $R > R_c$ can grow.
-Thus bubbles of size $R_c$ may persist and we will call bubbles of such a size critical bubble.
+The critical bubble at $R=R_c$ is unstable.
+A slight increase in radius makes it grow, while a slight decrease makes it collapse.
 
-Assuming that our potential takes on a form as in Fig.~\ref{fig:potential}, where there is a single local maxmum between the false and true vacuum, the field configuration at $R_c$ is a saddle point of $F$ that is unstable in the $R$ direction.
-$\Delta F$ is the free-energy cost of reaching such a configuration from the all false-vacuum configuration.
-We can thus write
+Forming a critical bubble from the uniform false vacuum costs free energy $\Delta F(R_c)$.
+The Boltzmann factor for this cost suppresses the bubble nucleation rate per unit volume per unit time, giving the estimate
 \begin{equation}
-e^{-\left[F(\text{critical bubble}) - F(\text{all false vac.})\right]/T}
-=
-\frac{P[\text{critical bubble}]}{P[\text{all false vac.}]}
-=
-e^{-\Delta F(R_c)/T}.
+\Gamma\simeq A e^{-\Delta F(R_c)/T},
 \end{equation}
-Thus the bubble formation rate per unit volume per unit time is given by
-\begin{equation}
-\Gamma = Ae^{-\Delta F(R_c)/T},    
-\end{equation}
-where $[A]=[\text{length}]^{-d-1}$.
-
-These considerations identify the free-energy barrier to nucleation.
-To describe how thermal fluctuation produce critical bubbles and how those bubbles evolve and their potential correlations, we now specify the fields' dynamics.
+where $A$ is a prefactor.
+We measure $\Gamma$ directly in the simulations.
 
 
 \section{Dynamics}
-
-
-\subsection{Dynamics of the scalar}
-The scalar field that we wrote down previously is interacting with a heat bath of plasma.
-The scalar $\phi$ is part of an open subsystem of a larger closed system, consisting of the plasma
+We now turn to the dynamics of the scalar field in the presence of a thermal bath.
+We will adopt the scalar potential of PBJ (Pîrvu, Braden, and Johnson)~\cite{pirvu2022bubble} with $\lambda=1.3$:
 \begin{equation}
-H_{tot} = H_{\phi} + H_{plasma} + H_{int}
+\label{eq:bubble-potential}
+V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
 \end{equation}
-Hamilton's equations then give
-\begin{equation}
-\dot\pi = \nabla^2\phi-V'_{bare}(\phi)-\frac{\delta H_{int}}{\delta\phi}
-\end{equation}
-Where the last term contains interactions between the plasma and the scalar.
-The plasma consists of quarks, gluons, photons, neutrino, etc.
-They can kick the scalar field around, in random directions, and can cause it to lose energy.
-We consider the $\frac{\delta H}{\delta \phi}$ term as giving rise to an effective random kick $\xi$ and dissipation $\gamma\pi$ in the equation of motion, this gives the Langevin equation \cite{Borrill:1996uq}
-\begin{equation}
-\dot\pi = \nabla^2\phi-V'-\gamma\pi+\xi,\quad
-\pi=\dot\phi
-\label{eq:langevin-eq}
-\end{equation}
-\begin{equation}
-\langle\xi(x,t)\xi(x',t')\rangle
-=2\gamma T\delta^d(x-x')\delta(t-t').
-\end{equation}
+Here $\phi_0$ is some characteristic field scale.
+The false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.72\linewidth]{figures/bubble-potential.png}
+    \caption{The PBJ potential for $\lambda=1.3$. Green shading marks the true-vacuum basins, which end at the adjacent potential maxima. Orange shading marks the false-vacuum basins.}
+    \label{fig:bubble-potential}
+\end{figure}
 
 \subsection{Langevin Dynamics}
-We now provide some background on Langevin dynamics.
-
-The Langevin equation models the scalar field's interaction with the plasma through two additional terms in the equation for $\dot\pi$: a damping force $-\gamma\pi$ and a fluctuating force $\xi$.
-
-
-The damping force describes the dissipation of the scalar's energy into the plasma.
-The fluctuation $\xi$ term is a Gaussian random noise, which accounts for how the scalar particle may be kick by the plasma particles in random directions, due to thermal fluctuations.
-Therefore it has no spatial or temporal correlations.
+The scalar field that we wrote down previously interacts with a heat bath of plasma consisting of quarks, gluons, photons, neutrinos, and perhaps unknown particles like dark matter.
+The Hamiltonian of the combined system is
 \begin{equation}
-\langle\xi(x,t)\rangle=0,\qquad
+H_{\rm tot} = H_{\phi} + H_{\rm plasma} + H_{\rm int},
+\end{equation}
+where $H_{\rm int}$ describes the interaction between the field and the plasma.
+Hamilton's equations then give
+\begin{equation}
+\dot\pi = \nabla^2\phi-V'_{\rm bare}(\phi)-\frac{\delta H_{\rm int}}{\delta\phi},
+\end{equation}
+where $V_{\rm bare}$ is the scalar potential in $H_\phi$.
+
+We do not know the precise form of $H_{\rm int}$, but we can imagine that the plasma kicks the scalar field at random and causes it to lose energy.
+We represent these effects with a random force $\xi$ and a damping term $-\gamma\pi$ in the Langevin equation~\cite{Borrill:1996uq}
+\begin{equation}
+\dot\pi = \nabla^2\phi-V'_{\rm bare}(\phi)-\gamma\pi+\xi,\quad
+\pi=\dot\phi.
+\label{eq:langevin-eq}
+\end{equation}
+We take $\xi$ to be Gaussian noise with zero mean, uncorrelated at distinct positions or times.
+Its mean and covariance are
+\begin{equation}
+\begin{aligned}
+\langle\xi(x,t)\rangle
+&=0,\\
 \langle\xi(x,t)\xi(x',t')\rangle
-=2\gamma T\,\delta^d(x-x')\delta(t-t').
+&=2\gamma T\,\delta^d(x-x')\delta(t-t').
+\end{aligned}
 \end{equation}
-The fluctuation--dissipation relation fixes the coefficient $2\gamma T$, which ensures that damping and noise together produce thermal equilibrium at temperature $T$.
+The fluctuation--dissipation relation fixes the coefficient $2\gamma T$ so that damping and noise together preserve the thermal equilibrium distribution $P\propto e^{-H_\phi/T}$~\cite[Sec.~2]{leimkuhler2013rational}.
 
-The strength of such a random kick is given by the determined by the temperature, as well as the \textbf{fluctuation-dissipation} relation, which fixes the coefficient $2\gamma T$.
-\url{https://web.stanford.edu/~peastman/statmech/friction.html}.
-
-
-Thermal fluctuations can therefore carry the field across the free-energy barrier between the false and true vacuum.
-The noise strength depends on the temperature and damping coefficient, while the free-energy barrier will control how rare these events are.
-
-\subsection{Completion Time}
-We now consider the time required for the transition to complete, assuming new bubbles spawn independently at some constant Poisson rate $\Gamma$ per unit volume per unit time.
-As we have seen earlier, once bubbles reach the critical radius $R_c$, they will keep growing due to $\frac{d\Delta F}{dR}<0$. 
-The damping force $\dot \pi = ...-\gamma \pi$ will let the bubble's growth to reach some terminal growth rate $r_*$.
-We will assume that bubbles grow at this rate, thus the volume at time $t$ of a bubble formed at time $t'$ is 
+\subsection{Independent nucleation completion time}
+To estimate the completion time, we adapt the KJMA (Kolmogorov--Johnson--Mehl--Avrami) model of nucleation and growth~\cite{avrami1940kinetics}.
+In the model, candidate births follow a Poisson process throughout the box with rate $\Gamma$ per unit volume per unit time.
+For $\Gamma$ we use the rate measured per unit unconverted area per unit time in the two-dimensional simulations.
+Above the critical radius $R_c$, the free energy decreases as the bubble grows.
+Motivated by damping in the Langevin equation, we assume that the bubble growth rate will reach some terminal velocity $r_*$ and that this velocity dominates the growth of the bubbles after the birth radius $R_0$.
+The volume at time $t$ of a bubble born at time $t'$ is then
 \begin{equation}
-Vol(t,t_0)=\frac{\Omega_d}{d}
-\left[r_*(t-t')
-\right]^d.
+\text{Vol}(t,t')=\frac{\Omega_d}{d}\left[R_0+r_*(t-t')\right]^d.
 \end{equation}
-In this coarse model, we are allowing bubble overlapping, thus $N(t)$, the the expected number of bubbles that cover a spatial point at time $t$ can thus be written as
+In this simple model, we let the candidate bubbles overlap, so the expected number $N(t)$ that cover a spatial point at time $t$ is
 \begin{equation}
-N(t) = \int_0^t dt' \frac{\Gamma\Omega_d}{d}[r_*(t-t')]^d
-=\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}.
+\begin{aligned}
+N(t)
+&=\frac{\Gamma\Omega_d}{d}\int_0^t\left[R_0+r_*(t-t')\right]^d dt'\\
+&=\frac{\Gamma\Omega_d}{d(d+1)r_*}
+\left[(R_0+r_*t)^{d+1}-R_0^{d+1}\right].
+\end{aligned}
 \end{equation}
-Therefore the expected fraction of space in false vacuum (not covered by any bubble) is
+Let $f(t)$ be the expected fraction of sites still in the false vacuum at time $t$.
+We set its initial value $f_0=f(0)$.
+Consider one of those sites and count how many bubbles have reached it by time $t$.
+At any fixed time $t$, this count is Poisson with mean $N(t)$.
+The mean increases over time as more bubbles form and existing bubbles grow.
+The probability that the count is zero at time $t$ is therefore $e^{-N(t)}$.
+Only sites that start in the false vacuum and are reached by zero bubbles remain unconverted, giving the expected fraction
 \begin{equation}
-\exp [-N(t)] = \exp \left[-\frac{\Gamma\Omega_dr_*^dt^{d+1}}{d(d+1)}\right].
+f(t)=f_0\exp[-N(t)]=f_0\exp\left[-\int_0^t\Gamma\text{Vol}(t,t') dt'\right].
 \end{equation}
-For our simulations we would like to measure the completion time, but the independent-bubble-spawning model would always predict infinity because of the exponential decay.
-Therefore we define the 99\% completion time $t_{99}$ as the amount of time it takes for 99\% of space to transition to the true vacuum.
-We thus have, from the independent nucleation model's prediction
+From the exponential form, we see that the fraction of false vacuum never reaches zero, so if we were to define the phase transition completion time as the time when all sites have converted, it would be infinite.
+We are practically motivated to define $t_{95}$ as the first time at least 95\% of space has converted.
+For $f_0>0.05$, the independent nucleation model gives
 \begin{equation}
-t_{99}
-=
-\left[
-\frac{d(d+1)\ln 100}{\Omega_d\Gamma r_*^d}
-\right]^{1/(d+1)},\quad
-f(t_{99}) = 0.01.
+t_{95}=\frac{1}{r_*}\left[
+\left(R_0^{d+1}+\frac{d(d+1)r_*}{\Omega_d\Gamma}\ln\frac{f_0}{0.05}\right)^{1/(d+1)}-R_0
+\right].
 \end{equation}
 This is a very simple model of independent bubble nucleation.
 The actual bubble nucleation, is in fact not independent \cite{pirvu2022bubble}.
-In a later section we will attempt to model the system's time-evolution with higher-fidelity via lattice simulations, and we will see how the 99\% completion time deviates from the coarse, independent-nucleation model's predictions.
+We measure $\Gamma$ and $r_*$ in the lattice simulations and use them in the independent nucleation formula for $t_{95}$.
+In two dimensions, we record a bubble birth when a connected patch of true-vacuum sites first exceeds the area threshold $2\pi R_c^2$.
+We use the radius $R_0=\sqrt{2}R_c$ of a circle with that area in the model.
+We then compare this prediction with $t_{95}$ measured directly in the simulations.
 
 \section{Lattice Simulations}
 For complicated interactions we may not be able to evaluate all quantities of interested in analytically.
@@ -209,186 +268,230 @@ The gradients and Laplace operator are then written as
 Then we can write the Langevin equation (eq.~\eqref{eq:langevin-eq}) as
 \begin{equation}
 \dot{\pi}_i
-=\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i,
+=\frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{a^2} -V'(\phi_i) -\gamma\pi_i+\xi_i.
 \end{equation}
-which informs us how to update $\pi_i$ at $t$ to $\pi_i$ at $t+d t$.
+This discretizes space and leaves time continuous.
+We advance the field and momentum in time using the BAOAB algorithm, which splits each time step into force, field, and damping/noise updates.
+We give the two-dimensional Laplacian and describe the simulation setup in Section~\ref{sec:simulation-methods}.
 
-But a lattice can not resolve field fluctuations of arbitrary wavelength.
-For any given plane wave, the most rapid fluctuation occurs when it reaches its peak at $x_i$ and trough at $x_{i+1}$: the shortest wavelength resolvable on a lattice of unit separation $a$ is $2a$, corresponding to a momentum cutoff of $\pi/a$.
-For an interactive theory (Lagrangian containing nonlinear terms), fluctuations of different wavelengths couple, meaning wavelengths shorter than the cutoff interact with the fields being simulated.
-This gives rise to an effective interaction/potential that they experience, in addition to the fluctuations within the cutoff interacting under the bare potential.
-This is where renormalization enters, and the effective potential at the lattice spacing is the more appropriate potential to evolve the field configurations with.
+\section{Simulation Setup}
+\label{sec:simulation-methods}
 
-Let us consider a  $\phi^4$ example
-\begin{equation}
-V(\phi) = \frac{m^2}{2}\phi^2 + \frac{\lambda}{4}\phi^4
-\end{equation}
-at some momentum cutoff $\Lambda$.
-We split $\phi$ into $\phi =\phi_<(q\le\Lambda) + \phi_>(\Lambda < q \le \Lambda_{\rm UV} )$, and let us compute the effective potential by integrating out modes above $\Lambda$:
-\begin{equation}
-V_{\rm eff}(\phi_>) \equiv \langle V(\phi_<+\phi_>)\rangle_{\Lambda < q \le \Lambda_{\rm UV}}.
-\end{equation}
-Expanding the terms, under the assumption that $\phi_>$ fluctuations are centered at 0 and even, all odd powers cancel and we are left with
-\begin{equation}
-V_{\rm eff}(\phi_<)=c + \frac{1}{2}\left(m^2+3\lambda\langle\phi_>^2\rangle\right) \phi_<^2 + \frac{\lambda}{4}\phi_<^4,\quad
-c = \frac{m^2}{2}\langle\phi_>^2\rangle
-+\frac{\lambda}{4}\langle\phi_>^4\rangle.
-\end{equation}
-The constant term does not enter the equation of motion, thus the effect from eliminating short-wavelength fluctuation is a modification to $m^2$:
-\begin{equation}
-\delta m ^2 = 3\lambda \langle \phi_>^2\rangle.
-\end{equation}
-When evolving the fields on the lattice, this is the more appropriate coupling to use in the equation of motion.
+We evolve the scalar field on a square lattice with thermal fluctuations.
+We measure the birth rate and wall speed to predict the time to reach $95\%$ conversion, then compare the prediction with the time measured directly in the simulations.
+The following paragraphs describe how we set up the simulations and make these measurements.
 
 
-\section{Renormalization}
-
-We will work with the potential from \cite{pirvu2022bubble}:
+\paragraph{Lattice and dynamics.}
+We use the PBJ potential~\cite{pirvu2022bubble} in Eq.~\eqref{eq:bubble-potential} as the bare potential on a periodic $N\times N$ lattice with spacing $a$ and side length $L=Na$.
+We label sites by $(i,j)$ and approximate the spatial Laplacian by
 \begin{equation}
-V(\phi)=V_0\Big[-\cos\frac{\phi}{\phi_0}+\frac{\lambda^2}{2}\sin^2\frac{\phi}{\phi_0}\Big].
+\left(\nabla^2\phi\right)_{i,j}=\frac{\phi_{i+1,j}+\phi_{i-1,j}+\phi_{i,j+1}+\phi_{i,j-1}-4\phi_{i,j}}{a^2},
 \end{equation}
-For $\lambda > 1$, the false vacuum is at $\phi_f = (2n+1)\pi\phi_0$, and the true vacuum at $\phi_t = 2n\pi\phi_0.$
-\begin{figure}[h]
+with periodic indices.
+We integrate Eq.~\eqref{eq:langevin-eq} with the BAOAB\footnote{
+    BAOAB splits each Langevin time step into a half-step force kick (B), where the force is $\nabla^2\phi - V'(\phi)$, a half-step field update (A), a full step that damps the momentum and adds thermal noise (O), then another half-step field update (A) and force kick (B).
+}
+scheme~\cite{leimkuhler2013rational} at time step $\Delta t$.
+At each site, the damping and noise step obeys $\dot{\pi}=-\gamma\pi+\eta$, where the noise has covariance $\langle\eta(t)\eta(t')\rangle=(2\gamma T/a^2)\delta(t-t')$.
+Because the simulation advances in finite time steps, we need an update that correctly represents the continuous damping and noise over each interval.
+This combines the noise during each step into one Gaussian kick, whose variance we calculate below.
+Multiplying by $e^{\gamma t}$ gives $\frac{d}{dt}(e^{\gamma t}\pi)=e^{\gamma t}\eta$.
+Integrating this from $t$ to $t+\Delta t$ gives
+\begin{equation}
+\begin{aligned}
+\pi(t+\Delta t)
+&=e^{-\gamma\Delta t}\pi(t)+\eta_{\rm kick},\\
+\eta_{\rm kick}
+&=\int_t^{t+\Delta t}e^{-\gamma(t+\Delta t-s)}\eta(s)ds.
+\end{aligned}
+\end{equation}
+The kick has mean zero, so its variance is its mean square:
+\begin{equation}
+\begin{aligned}
+\operatorname{Var}(\eta_{\rm kick})&=\int_t^{t+\Delta t}ds\int_t^{t+\Delta t}ds' e^{-\gamma(t+\Delta t-s)}e^{-\gamma(t+\Delta t-s')}\langle\eta(s)\eta(s')\rangle,\\
+&=\frac{2\gamma T}{a^2}\int_0^{\Delta t}e^{-2\gamma(\Delta t-s)}ds=\frac{T}{a^2}(1-e^{-2\gamma\Delta t}).
+\end{aligned}
+\end{equation}
+Table~\ref{tab:run-settings} gives the run settings.
+
+\begin{table}[htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/bubble-potential.png}
-    \caption{Scalar-field potential for $\lambda=1.5$, showing the metastable false vacuum at $\phi=\pi\phi_0$ and neighboring degenerate true vacua at $\phi=0$ and $\phi=2\pi\phi_0$. Drawn by GPT6.}
-    \label{fig:bubble-potential}
-\end{figure}
-Using trig identity this potential can be written as
+    \caption{Simulation run settings.
+    We use $\mu$ as our unit of inverse length.}
+    \label{tab:run-settings}
+    \begin{tabular}{lc}
+        \toprule
+        Setting & Value \\
+        \midrule
+        Sites per side $N$ & $256$ \\
+        Lattice spacing $a\mu$ & $2$ \\
+        Time step $\Delta t\mu$ & $0.60$ \\
+        Time steps between bubble checks & $4$ \\
+        Potential parameters $\lambda$, $V_0/(\phi_0^2\mu^2)$ & $1.3$, $0.008$ \\
+        Temperature $T/\phi_0^2$ & $0.5$ \\
+        Damping $\gamma/\mu$ & $0.01$ \\
+        Independent runs & $32$ \\
+        Maximum run duration $t_{\rm max}\mu$ & $5760$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Initialization and runs.}
+At $t=0$, we sample the full field and momentum configuration from the Boltzmann distribution $P\propto e^{-H_0/T}$ of the quadratic lattice Hamiltonian about the uniform false-vacuum state.
+We write the initial field as $\phi_{i,j}=\phi_f+\delta\phi_{i,j}$, where $\delta\phi_{i,j}$ is its fluctuation from that state:
 \begin{equation}
-V(\phi)
-=-A_1\cos\frac{\phi}{\phi_0}
--A_2\cos\frac{2\phi}{\phi_0}
-+\text{constant},
-\qquad
-A_1=V_0,\quad A_2=\frac{V_0\lambda^2}{4}.
+ \begin{aligned}
+ H_0&=\frac{a^2}{2}\sum_{i,j}\left[\pi_{i,j}^2+
+ \left(\frac{\delta\phi_{i+1,j}-\delta\phi_{i,j}}{a}\right)^2+
+ \left(\frac{\delta\phi_{i,j+1}-\delta\phi_{i,j}}{a}\right)^2+m_f^2\delta\phi_{i,j}^2\right],\\
+ m_f^2&=V''(\phi_f)=\frac{V_0}{\phi_0^2}(\lambda^2-1).
+ \end{aligned}
 \end{equation}
-
-
-
-
-
+The gradient terms in $H_0$ correlate field fluctuations at different sites, so we do not draw each site independently.
+Instead, we build the full fluctuation profile by adding Fourier waves.
+For each allowed wave number $q_\alpha=2\pi n_\alpha/L$, where $\alpha=x,y$ and $n_\alpha=-N/2,\ldots,N/2-1$, we draw a Gaussian Fourier coefficient with variance
 \begin{equation}
-V(\phi) = \frac{\lambda}{4}(\phi^2-v^2)^2-h\phi
-=\frac{t}{2}\phi^2+\frac{u}{4!}\phi^4-h\phi,\quad
-t=-\lambda\phi_0^2,u=6\lambda
+\left\langle|\delta\tilde\phi_{\mathbf q}|^2\right\rangle=\frac{T}{L^2(\hat q^2+m_f^2)}.
 \end{equation}
-
+Here $\hat q^2$ is the squared wave number for the lattice mode:
 \begin{equation}
-\epsilon\approx 2h\phi_0,\quad
-\sigma = \frac{2\sqrt{2}}{3}\sqrt{\lambda}\phi_0^3.
+\hat q^2=\frac{4}{a^2}\left[\sin^2\left(\frac{q_xa}{2}\right)+\sin^2\left(\frac{q_ya}{2}\right)\right].
 \end{equation}
-
+Because the real-space field is real, the coefficients at opposite wave numbers satisfy $\delta\tilde\phi_{-\mathbf q}=\delta\tilde\phi_{\mathbf q}^*$.
+We then superpose the modes using the inverse Fourier transform:
 \begin{equation}
-Z = \int_{|q|<\Lambda} D\phi e^{-F_\Lambda /T},\quad
-\Lambda \sim \pi/dx
+\delta\phi_{i,j}=\sum_{\mathbf q}\delta\tilde\phi_{\mathbf q}e^{ia(q_xi+q_yj)}.
 \end{equation}
+We draw each momentum independently of the field and of the other sites from a mean-zero Gaussian with variance $T/a^2$.
+This is the Gaussian approximation about the false vacuum, not a sample from the full nonlinear PBJ Boltzmann distribution.
 
-We begin with
-\begin{equation}
-H = \int d^dx\left[
-\frac{1}{2}(\nabla m)^2+U(m)
-\right],\quad
-U=\frac{t}{2}m^2+\frac{u}{4!}m^4-hm,
-\end{equation}
-and we will consider a cutoff $|q|<\Lambda$.
+\paragraph{Bubble identification.}
+We define a true-vacuum basin as the interval between the two potential maxima surrounding a true-vacuum minimum (Fig.~\ref{fig:bubble-potential}).
+When a connected set of sites (4-neighbor) has an area exceeding $2\pi R_c^2$, it is counted as a bubble.
+We determine $R_c$ by evolving discretized circles of true-vacuum sites in a false-vacuum grid, with noise off and the potential and damping in Table~\ref{tab:run-settings}.
+We test radii from $4/\mu$ to $64/\mu$ in steps of $1/\mu$ and take $R_c$ to be the smallest radius whose area at $300/\mu$ exceeds its areas at both $0$ and $240/\mu$.
 
-Coarse-grain by $b$: we split $m = \bar{m}(q<\Lambda/b) + \sigma(\Lambda/b<q<\Lambda)$
+\paragraph{Completion time.}
+We measure the converted fraction by counting all sites in true-vacuum basins, regardless of patch size.
+We record $t_{95}$ at the first check where at least $95\%$ of sites are converted and stop the run there.
+We report the fraction of runs that reach this threshold and record $t_{95}>t_{\rm max}$ for runs that reach the time limit first.
+Bubbles that already exceed the threshold at initialization are ignored.
 
-\begin{equation}
-\delta V(\bar{m})=\frac{T}{2}\int_{\Lambda/b < |q|<\Lambda}
-\frac{d^dq}{(2\pi)^d}\ln (q^2 + V''(\bar{m})\approx 
-c \ln b \ln (1 + V''(\bar{m})).
-\end{equation}
-
-to quadratic order in $\sigma$, the shell sees $\bar{m}$ as roughly constant,so the integral is Gaussian with mass $U''(\bar{m})$, we find
-\begin{equation}
-U(\bar{m}) \to U(\bar{m}) + c\ln b\ln (1 + U''(\bar{m}),\quad
-c=\frac{T\Omega_d}{2(2\pi)^D}
-\end{equation}
-
-expanding the log to order $\bar{m}^4$, and matching to $\frac{t}{2}\bar{m}^2 + \frac{u}{4!}\bar{m}^4-h\bar{m}$, we find
-\begin{equation}
-t \to t+ c\ln b\frac{u}{1+t},\quad
-u\to u-3c \ln b \frac{u^2}{(1+t)^2},\quad
-h \to h.
-\end{equation}
-
-Rescale: with $x = bx'$
-
-\begin{equation}
-\int d^dx
-\left[
-\frac{1}{2}(\nabla\bar{m})^2 + U(\bar{m})
-\right]
-=\int d^dx'b^d
-\left[
-\frac{1}{2}b^{-2}(\nabla'\bar{m})^2+U(\bar{m})
-\right].
-\end{equation}
-
-Renormalize: $\bar{m} = b^{1-d/2}m'$, 
-
-\begin{equation}
-t'=b^2\left[
-t+c\ln b\frac{u}{1+t}
-\right],\quad
-u' = b^{4-d}\left[
-u-3c\ln b\frac{u^2}{(1+t)^2}
-\right],\quad
-h' = b^{(d+2)/2}h.
-\end{equation}
-
-Flow equations, with $b=e^l$
-\begin{equation}
-\frac{dt}{dl}=2t + \frac{cu}{1+t},\quad
-\frac{du}{dl} = (4-d)u-\frac{3cu^2}{(1+t)^2},\quad
-\frac{dh}{dl} = \frac{d+2}{2}h.
-\end{equation}
-
-
-\subsection{Fixed points}
-Gaussian: $t^*=u^*=0$. Linearize about WF:
-\begin{equation}
-y_t=2-\tfrac{\varepsilon}{3}\Rightarrow\nu=\tfrac12+\tfrac{\varepsilon}{12},\quad
-y_u=-\varepsilon\ (\text{irrelevant}),\quad y_h=\tfrac{d+2}{2}\ (\text{relevant}).
-\end{equation}
-
-set $dt/dl = du/dl=0$, with $\varepsilon=4-d$:
-
-\begin{equation}
-u^*=\frac{\varepsilon(1+t^*)^2}{3c},\quad
-t^* = -\frac{\varepsilon}{6+\varepsilon}.
-\end{equation}
-
-Flow diagram:
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/rg-flow.png}
-    \caption{Enter Caption}
-    \label{fig:placeholder}
-\end{figure}
-
-
-\subsection{Lattice}
-\begin{equation}
-t_\Lambda = t - \frac{u}{2}\langle\phi^2\rangle_\Lambda,\qquad
-\langle\phi^2\rangle_\Lambda = T\int_{|q|<\Lambda}\frac{d^dq}{(2\pi)^d}\frac{1}{q^2+m^2}
-\quad(\log\text{-divergent in } d=2).
-\end{equation}
-
-\section{Simulations}
-\begin{itemize}
-    \item Lattice: space is replaced by a grid of points $dx$ apart, the field is stored as one number $\phi_i$ per grid point, and $\nabla^2\phi$ becomes a finite difference, for example $(\phi_{i+1}-2\phi_i+\phi_{i-1})/dx^2$ in 1d.
-    \item periodic: the edges wrap around, so the box has no walls.
-    \item Observables: bubble births, with an exclusion radius larger than the critical bubble, $\Gamma(t), and f(t)$, clustering $P_{obs}/P_{null}$, plus a positive control.
-\end{itemize}
-
+\paragraph{Birth rate and wall speed.}
+We estimate $\Gamma$ by dividing the number of detected births by the total unconverted area-time across runs.
+We measure the wall speed in separate runs by planting a bubble, tracking its radius as it grows, and fitting the radius against time.
+We use the measured $\Gamma$ and wall speed in the independent nucleation prediction for $t_{95}$.
 
 \section{Results}
 
+We now present the results of our numerical experiments on bubble nucleation and growth.
+We begin by presenting a qualitative description of the bubble birth and growth process observed in our simulations.
+Figure~\ref{fig:bubble-growth} shows how bubbles form, grow, and merge in five simulations.
 
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.69\textheight,keepaspectratio]{figures/bubble-growth.png}
+    \caption{Snapshots of the $256\times256$ lattice for the first five completed runs, one seed per row.
+    The columns show approximately $20\%$, $40\%$, $60\%$, $80\%$, and $100\%$ of each run's $t_{95}$.
+    The last column shows the first check at which at least $95\%$ of the lattice is converted.
+    Both true vacua have the same color.}
+    \label{fig:bubble-growth}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\subsection{Critical radius and wall speed}
+With noise turned off, the bubble planted at $19/\mu$ grows briefly before collapsing, while the one planted at $20/\mu$ continues growing through the end of the scan (Fig.~\ref{fig:bubble-calibration}).
+This gives $R_c=20/\mu$ and a detection radius of $R_0=\sqrt{2}R_c\simeq28.3/\mu$.
+None of the eight planted bubbles with noise reached the intended upper fit radius of $0.3L$.
+
+All eight trials span the shorter interval from $2R_c$ to $3R_c$, so we use their recorded radii in that interval for an exploratory estimate.
+We fit a straight line to the equivalent radius as a function of time for each trial and discard one slope that exceeds one in units with $c=1$.
+The remaining seven slopes range from $0.77$ to $0.99$ and average $0.89$.
+This measures growth over the observed interval, where the bubble may still be accelerating.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/bubble-calibration.png}
+    \caption{Equivalent bubble radius $R=\sqrt{A/\pi}$ versus time.
+    In the left panel, we vary the initial radius with noise turned off to find $R_c$.
+    The bubble planted at $19/\mu$ collapses, and the one at $20/\mu$ grows.
+    In the right panel, we plant a bubble of radius $1.5R_c$ in each of eight runs with thermal noise.
+    We estimate the wall speed used in the completion model from the slopes within the shaded band, $40/\mu\le R\le60/\mu$.}
+    \label{fig:bubble-calibration}
+\end{figure}
+
+\subsection{Completion time}
+All $32$ runs reached $95\%$ conversion, with completion times between $196.8/\mu$ and $376.8/\mu$ and a median of $264/\mu$ (Fig.~\ref{fig:completion-times}).
+We detected $206$ births over a total unconverted area integrated over time of $9.84\times10^8/\mu^3$, giving $\Gamma=2.09\times10^{-7}\mu^3$.
+The mean initial unconverted fraction was $f_0=0.919$.
+Using these values and the exploratory speed estimate, the independent model gives $t_{95}\simeq224/\mu$, about $15\%$ earlier than the simulated median.
+Only eight runs had reached completion by that time.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/completion.png}
+    \caption{Fraction of the $32$ simulations that have reached $95\%$ conversion by time $t$.
+    The dotted line marks the simulated median and the dashed line shows the independent model using the exploratory wall speed.}
+    \label{fig:completion-times}
+\end{figure}
+
+Using the smallest and largest retained wall speeds gives predictions from $211/\mu$ to $245/\mu$, both earlier than the simulated median.
+The comparison is limited by the short interval over which we measure wall growth and by the model's assumptions of constant nucleation rate and constant wall speed.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Times to reach three conversion thresholds in units of $1/\mu$.
+    The simulation column gives the median first crossing time and its $95\%$ confidence interval in brackets, using the 2.5th and 97.5th percentiles from $10{,}000$ bootstrap resamples of the $32$ runs.
+    The independent model uses the wall speed from the shorter fit interval.}
+    \label{tab:conversion-times}
+    \begin{tabular}{lrr}
+        \toprule
+        Conversion & Simulation & Independent model \\
+        \midrule
+        $50\%$ & $121.2\ [117.6,124.8]$ & $120.5$ \\
+        $90\%$ & $190.8\ [187.2,200.4]$ & $202.0$ \\
+        $\mathbf{95\%}$ & $\mathbf{264.0}\ [234.0,292.8]$ & $\mathbf{224.1}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Conversion over time}
+Figure~\ref{fig:conversion-history} compares the history of each simulation with the converted fraction $1-f(t)$ from the independent model.
+The model and the simulations reach $50\%$ conversion at nearly the same time (Table~\ref{tab:conversion-times}).
+The model overestimates the time to reach $90\%$ conversion and underestimates the time to reach $95\%$ conversion.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/conversion-history.png}
+    \caption{Converted fraction in all $32$ simulations and in the independent model.
+    Each simulation trace ends at its first check at or above $95\%$ conversion.
+    The model curve uses the same rate and wall speed as the completion time prediction.}
+    \label{fig:conversion-history}
+\end{figure}
+
+Watching the field evolve in the \bubblelablink{interactive simulation}, we observed that narrow strips of field near the false vacuum sometimes persisted after growing bubbles met.
+The late snapshots in Fig.~\ref{fig:bubble-growth} show similar narrow boundaries.
+If these strips take time to convert, they could explain part of the slower approach to $95\%$ conversion in the simulations.
+In the independent model, bubbles grow through one another at a prescribed speed and a site counts as converted as soon as a bubble reaches it, so the model has no mechanism for these boundaries to persist.
+
+\FloatBarrier
+\section{Conclusion}
+We used two-dimensional lattice simulations to test how well an independent nucleation model predicts the completion time of a phase transition.
+The model predicted $90\%$ conversion at $202/\mu$, later than the simulated median of $190.8/\mu$.
+It predicted $95\%$ conversion at $224/\mu$, about $15\%$ earlier than the simulated median of $264/\mu$.
+The model therefore takes about $22/\mu$ to go from $90\%$ to $95\%$ conversion, while the simulated median crossing times are about $73/\mu$ apart.
+Across the range of retained wall speeds, the predicted completion time stayed below the simulated median.
+Persistent boundaries between bubbles are one possible explanation for the late slowdown.
+Measuring how long those boundaries persist and tracking wall speeds over a wider range of bubble sizes would help distinguish their effects on completion time.
+
+\section*{AI Statement}
+\begingroup
+\setlength{\emergencystretch}{1em}
+I used OpenAI's GPT-6 through Codex to explore the project, work through derivations, revise the manuscript, and help write and check the simulation, analysis, and plotting code.
+I also used Anthropic's Claude to write earlier versions of the simulation and renormalization group code.
+\par
+\endgroup
 
 \printbibliography
 
