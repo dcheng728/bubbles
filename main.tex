@@ -34,10 +34,10 @@ A scalar field $\phi$ interacting with this plasma experiences some effective po
 This can leave the scalar in a metastable state (false vacuum) corresponding to a local minimum of the effective potential, but not the global minimum (true vacuum).
 However, thermal fluctuations and quantum tunneling can cause the scalar to escape from the metastable state to the true vacuum state, through the formation of ``bubbles" \cite{mazumdar2018cosmic}.
 A bubble can form, and once it has formed, it can grow; once most of the space has transitioned from the metastable state to the true vacuum, the phase transition is considered complete.
-
 It has been postulated that baryonic asymmetry occurred during such a phase transition and that these bubbles may leave detectable footprints, including gravitational waves and formation of topological defects \cite{rajantie2003phase}.
 
-In this work, we simulate thermal bubble nucleation on a two-dimensional lattice and ask how well independent nucleation predicts the completion time.
+We simulate thermal bubble formation and growth on a two-dimensional lattice and ask how well an independent formation model predicts the time to reach $95\%$ conversion.
+The model predicts $90\%$ conversion later than the simulations and $95\%$ conversion about $15\%$ earlier, so it underestimates how long the last stage takes.
 
 
 \section{The formation of bubbles}
@@ -463,7 +463,9 @@ In the independent model, bubbles grow through one another at a prescribed speed
 
 \section{Conclusion}
 We used two-dimensional lattice simulations to test how well an independent nucleation model predicts the completion time of a phase transition.
-The model gave nearly the same time to reach $50\%$ conversion as the simulated median, but predicted $95\%$ conversion at $224/\mu$, about $15\%$ earlier than the simulated median of $264/\mu$.
+The model predicted $90\%$ conversion at $202/\mu$, later than the simulated median of $190.8/\mu$.
+It predicted $95\%$ conversion at $224/\mu$, about $15\%$ earlier than the simulated median of $264/\mu$.
+The model therefore takes about $22/\mu$ to go from $90\%$ to $95\%$ conversion, while the simulated median crossing times are about $73/\mu$ apart.
 Across the range of retained wall speeds, the predicted completion time stayed below the simulated median.
 Persistent boundaries between bubbles are one possible explanation for the late slowdown, and this is primarily an interaction effect that the independent model does not capture.
 Measuring how long those boundaries persist and tracking wall speeds over a wider range of bubble sizes would help distinguish their effects on completion time.
